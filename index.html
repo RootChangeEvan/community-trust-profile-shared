@@ -1071,7 +1071,7 @@
       <section class="panel evidence-panel bgx-panel" id="bgx-panel">
         <p class="section-kicker">Who tells which story</p>
         <h2>Explore by Background</h2>
-        <p class="sub">Select one or more background values to see the stories from that group. Within a variable, choices combine with OR; across variables, with AND. Numbers on each choice show how many stories match given your other selections. Dots outside the group fade in the cube.</p>
+        <p class="sub">Select one or more background values to highlight that group in the cube: dots outside the group fade. Within a variable, choices combine with OR; across variables, with AND. Numbers on each choice show how many stories match given your other selections.</p>
         <div id="bgx-content"><div class="mech-empty">Add stories to explore them by background.</div></div>
       </section>
 
@@ -1529,45 +1529,11 @@
     const active = activeFilterCount();
     const sub = currentSubset();
     bgSubsetIds = active ? new Set(sub.map(p => p.id)) : null;
-    const desc = active ? Object.keys(bgFilter).filter(k => bgFilter[k].size).map(k => `${escapeHtml(BG_BY_KEY[k].label)}: ${[...bgFilter[k]].map(v => escapeHtml(bgLabel(k, v))).join(' or ')}`).join(' · ') : 'No filter: all stories';
-    const inferredN = sub.filter(p => p.backgroundSource === 'inferred').length;
 
-    let body = '';
-    if(!sub.length){
-      body = `<p class="change-note">No stories match this combination. Loosen a filter.</p>`;
-    }else{
-      const S = subsetStats(sub), A = subsetStats(profiles);
-      const cmpRow = (label, subV, allV, color, unit) => {
-        if(subV === null || allV === null) return `<div class="bgx-cmp"><div>${escapeHtml(label)}</div><div class="trk"></div><div class="v">not enough evidence</div></div>`;
-        const d = subV - allV, cls = Math.abs(d) >= 5 ? (d > 0 ? 'up' : 'down') : '';
-        return `<div class="bgx-cmp"><div>${escapeHtml(label)}</div><div class="trk"><span class="all" style="left:${allV}%"></span><span class="sub" style="left:${subV}%;background:${color}"></span></div><div class="v ${cls}">${Math.round(subV)}${unit || ''} (${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}${unit ? ' pts' : ''})</div></div>`;
-      };
-      const domRows = DOMAIN_ORDER.map(k => cmpRow(DOMAINS[k].label, S.dom[k].n ? S.dom[k].mean : null, A.dom[k].mean, DOMAINS[k].color)).join('');
-      const mechRows = MECH_ORDER.map(k => {
-        const s1 = S.mech[k].n ? S.mech[k].broken / S.mech[k].n * 100 : null, a1 = A.mech[k].n ? A.mech[k].broken / A.mech[k].n * 100 : null;
-        return cmpRow(`${MECHANISMS[k].label} broken`, s1, a1, 'var(--rust)', '%');
-      }).join('');
-      const small = sub.length < 3 ? `<p class="bgx-warn">Only ${sub.length} ${sub.length === 1 ? 'story' : 'stories'}: too few to call a pattern. Read ${sub.length === 1 ? 'it' : 'them'} individually below.</p>`
-        : sub.length < 5 ? `<p class="bgx-warn">Small group (${sub.length} stories): treat this as a lead to check in the field, not a finding.</p>` : '';
-      const examples = sub.map(p => {
-        const d = DOMAINS[p.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
-        return `<button class="bgx-ex" data-bgx-open="${escapeHtml(p.id)}" style="border-left-color:${d.color}"><span class="nm">${escapeHtml(p.name || 'Unnamed')}</span><span class="meta">${p.panelCode ? escapeHtml(p.panelCode) + ' · ' : ''}${escapeHtml(d.label)}${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''}</span><span class="st">${escapeHtml(p.trustStory || p.personaSummary || String(p.desc || '').slice(0, 180))}</span></button>`;
-      }).join('');
-      body = `
-        <div class="bgx-k">Pattern in this group</div>
-        <p class="bgx-summary">${sub.length < 3 ? '' : patternSentences(S, A)}</p>${small}
-        <div class="bgx-ai-row"><button class="btn-secondary" id="bgx-ai-btn"${sub.length < 3 ? ' disabled' : ''}>Summarize what these stories share</button><span id="bgx-ai-status">${sub.length < 3 ? 'Needs at least 3 stories.' : 'A short AI reading of these stories; the numbers stay as computed.'}</span></div>
-        <div id="bgx-ai-out"></div>
-        <div class="bgx-k">This group compared with everyone</div>
-        ${domRows}
-        <p class="bgx-legend"><i style="width:2px;height:12px;background:#c9cfe3"></i>everyone<i style="width:10px;height:10px;border-radius:50%;border:1.5px solid var(--parchment-2);background:#6b7590"></i>this group (difference in brackets)</p>
-        <div class="bgx-k">Trust mechanisms, share of stories broken</div>
-        ${mechRows}
-        <div class="bgx-k">The stories (${sub.length}) · click to read in full</div>
-        <div class="bgx-examples">${examples}</div>`;
-    }
+    // The pattern summary, AI summary, comparisons and story list were removed (Dec 2026).
+    const body = sub.length ? '' : `<p class="change-note">No stories match this combination. Loosen a filter.</p>`;
     els.bgxContent.innerHTML = `<div class="bgx-groups">${groups}</div>
-      <div class="bgx-bar"><span>Showing <b>${sub.length}</b> of ${profiles.length} stories</span><span>${desc}</span>${inferredN ? `<span class="bg-source inferred" title="Background read from the story text for the demo">${inferredN} with inferred background</span>` : ''}${active ? '<button class="clear-link" id="bgx-clear">Clear filters</button>' : ''}</div>
+      <div class="bgx-bar"><span>Showing <b>${sub.length}</b> of ${profiles.length} stories</span>${active ? '<button class="clear-link" id="bgx-clear">Clear filters</button>' : ''}</div>
       ${body}`;
     els.bgxContent.querySelectorAll('[data-bgx-key]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.bgxKey, v = b.dataset.bgxVal;
