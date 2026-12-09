@@ -29,6 +29,9 @@ with sync_playwright() as pw:
     pg.route('https://lqlxszrjmmnjpmvamete.supabase.co/rest/v1/**', rest)
     pg.route('**/functions/v1/anthropic-proxy', claude)
     pg.goto('file://' + page)
+    # The panel is removed from the page (Dec 2026) but its code is kept; show it so its numbers stay checked.
+    print('panel hidden on the page:', pg.locator('#change-panel').is_hidden())
+    pg.evaluate("document.getElementById('change-panel').hidden = false")
     print('before load:', pg.locator('#change-content').inner_text())
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     pg.select_option('#db-community', label=[o for o in pg.locator('#db-community option').all_inner_texts() if 'Wave 2' in o][0])
