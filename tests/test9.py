@@ -69,6 +69,7 @@ with sync_playwright() as pw:
     pg.locator('[data-bg-for="r3"] select[data-bg-edit="area"]').select_option('Coast'); pg.wait_for_timeout(150)
     print('edited Priya area -> Coast:', pg.locator('[data-bg-for="r3"] select[data-bg-edit="area"]').input_value(), '| source tag:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('h4').inner_text())
     # add a new story with background
+    pg.evaluate("document.querySelector('section.profile-step').hidden = false")  # Add Profile panel hidden Dec 2026; the code still works
     pg.locator('#bg-entry summary').click()
     pg.locator('#bg-entry-grid select[data-bg-new="age_band"]').select_option('18_29'); pg.locator('#bg-entry-grid select[data-bg-new="housing"]').select_option('rent')
     pg.fill('#p-name', 'Test, renter'); pg.fill('#p-desc', 'A young renter talks about the clinic.'); pg.click('#analyze-btn'); pg.wait_for_timeout(600)

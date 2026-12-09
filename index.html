@@ -948,7 +948,7 @@
         <input type="text" id="community-name" class="community-input" placeholder="e.g. Riverside Heights, or a specific neighborhood, county, or constituency">
       </section>
 
-      <section class="panel workflow-step profile-step">
+      <section class="panel workflow-step profile-step" hidden>
         <p class="step-kicker">2 · Listen to residents</p>
         <div class="panel-head">
           <h2>Add an Individual Profile</h2>
@@ -988,7 +988,7 @@
       </section>
 
       <section class="panel workflow-step roster-panel">
-        <p class="step-kicker">3 · Build the evidence base</p>
+        <p class="step-kicker">2 · Build the evidence base</p>
         <div class="panel-head">
           <h2>Resident Roster</h2>
           <div class="panel-head-actions">
@@ -1410,7 +1410,7 @@
   // free:true lets the person type an "Other (specify)" answer.
   const BACKGROUND_VARS = [
     { key:'age_band', label:'Age', options:[['18_29','18–29'],['30_44','30–44'],['45_64','45–64'],['65_plus','65+']] },
-    { key:'gender', label:'Gender', options:[['woman','Woman'],['man','Man'],['another','Another identity']] },
+    { key:'gender', label:'Gender', free:true, otherLabel:'Prefer to self-describe', options:[['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['trans_woman','Transgender woman'],['trans_man','Transgender man'],['genderqueer','Genderqueer or gender non-conforming'],['two_spirit','Two-Spirit']] },
     { key:'years_here', label:'Years in community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
     { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['hs_diploma','High school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
@@ -1422,6 +1422,7 @@
   ];
   // Older answers carried over to the current options.
   const BG_LEGACY = {
+    gender: { another:'Another identity' },
     education: { ba_plus:'college_degree', hs_or_less:'hs_diploma' },
     language: { vietnamese:'Vietnamese' },
     work: { not_paid: BG_NS }
@@ -1455,7 +1456,7 @@
     const vals = bgValuesFor(key);
     if(current && current !== BG_NS && !vals.includes(current)) vals.push(current);
     const opts = [`<option value="${BG_NS}">Not stated</option>`].concat(vals.map(x => `<option value="${escapeHtml(x)}"${x === current ? ' selected' : ''}>${escapeHtml(bgLabel(key, x))}</option>`));
-    if(BG_BY_KEY[key].free) opts.push(`<option value="__other__">Other (specify)…</option>`);
+    if(BG_BY_KEY[key].free) opts.push(`<option value="__other__">${escapeHtml(BG_BY_KEY[key].otherLabel || 'Other (specify)')}…</option>`);
     return `<select ${attr}="${key}" aria-label="${escapeHtml(BG_BY_KEY[key].label)}">${opts.join('')}</select>`;
   }
   function wireOtherOption(container, attr){
@@ -1567,7 +1568,7 @@
       const vals = v.options.map(o => o[0]).concat(v.free ? [BG_OTHER] : [], [BG_NS]);
       const chips = vals.map(val => {
         const n = bgs.filter(bg => val === BG_OTHER ? bgIsOther(v.key, bg[v.key]) : bg[v.key] === val).length;
-        const label = val === BG_OTHER ? 'Other' : bgLabel(v.key, val);
+        const label = val === BG_OTHER ? (v.otherLabel || 'Other') : bgLabel(v.key, val);
         const others = val === BG_OTHER ? [...new Set(bgs.map(bg => bg[v.key]).filter(x => bgIsOther(v.key, x)))] : [];
         const tip = others.length ? ` title="${escapeHtml(others.join(', '))}"` : '';
         return `<button type="button" class="bgx-chip${sel.has(val) ? ' on' : ''}${n ? '' : ' zero'}${val === BG_NS ? ' ns' : ''}" data-bgx-key="${v.key}" data-bgx-val="${escapeHtml(val)}" aria-pressed="${sel.has(val)}"${tip}>${escapeHtml(label)}<small>${n}</small></button>`;
@@ -1580,7 +1581,7 @@
     bgSubsetIds = active ? new Set(sub.map(p => p.id)) : null;
     const joiner = bgMode === 'or' ? 'or' : 'and';
     const picked = Object.keys(bgFilter).filter(k => bgFilter[k].size).map(k => {
-      const vals = [...bgFilter[k]].map(v => `<button type="button" class="bgx-pick" data-bgx-key="${k}" data-bgx-val="${escapeHtml(v)}" aria-label="Remove ${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? 'Other' : bgLabel(k, v))}">${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? 'Other' : bgLabel(k, v))} <span aria-hidden="true">×</span></button>`);
+      const vals = [...bgFilter[k]].map(v => `<button type="button" class="bgx-pick" data-bgx-key="${k}" data-bgx-val="${escapeHtml(v)}" aria-label="Remove ${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? (BG_BY_KEY[k].otherLabel || 'Other') : bgLabel(k, v))}">${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? (BG_BY_KEY[k].otherLabel || 'Other') : bgLabel(k, v))} <span aria-hidden="true">×</span></button>`);
       return vals.join('<span class="bgx-or">or</span>');
     }).join(`<span class="bgx-join">${joiner}</span>`);
 
@@ -1756,7 +1757,7 @@ Return ONLY this JSON object:
         </div>
         <div class="story-k">Trust by domain, with the evidence</div>
         ${doms}
-        ${mechs ? `<div class="story-k">Trust mechanisms</div><div class="story-mechs">${mechs}</div>` : ''}
+        ${mechs && SHOW_MECHANISMS ? `<div class="story-k">Trust mechanisms</div><div class="story-mechs">${mechs}</div>` : ''}
         ${p.personaSummary ? `<div class="story-k">Reading</div><div class="story-lines"><p>${escapeHtml(p.personaSummary)}</p></div>` : ''}
       </div>
       <div class="story-foot"><span class="note">A reading of one account at one moment, not a label for the person.</span>
@@ -2058,7 +2059,10 @@ Code ONLY the trust mechanisms for this resident, using the TRUST MECHANISMS rub
     if(failed) showError(`${failed} profile${failed===1?'':'s'} could not be coded for mechanisms. Try again.`);
   }
 
+  // Trust mechanisms are hidden from every screen (Dec 2026). The coded data is kept.
+  const SHOW_MECHANISMS = false;
   function mechanismReviewHtml(p){
+    if(!SHOW_MECHANISMS) return '';
     if(!p.mechanisms) return `<p class="roster-detail-meta" style="margin-top:12px;">Mechanisms are not yet coded for this profile. </p>`;
     const rows = MECH_ORDER.map(k=>{
       const m = p.mechanisms[k];
@@ -2553,8 +2557,8 @@ Return ONLY this JSON object:
       });
       p.mechanisms = mechs;
       const piv = detail.querySelector('[data-review-pivotal]'), bas = detail.querySelector('[data-review-basis]');
-      p.pivotalMechanism = (piv && mechs[piv.value] && mechs[piv.value].status !== 'absent') ? piv.value : (MECH_ORDER.find(k => mechs[k].status !== 'absent') || null);
-      p.trustBasis = (bas && MECHANISMS[bas.value]) ? bas.value : null;
+      if(piv) p.pivotalMechanism = (mechs[piv.value] && mechs[piv.value].status !== 'absent') ? piv.value : (MECH_ORDER.find(k => mechs[k].status !== 'absent') || null);
+      if(bas) p.trustBasis = MECHANISMS[bas.value] ? bas.value : null;
     }
     p.humanReview={status:'revised',note:detail.querySelector('[data-review-note]').value.trim(),reviewedAt:new Date().toISOString()};
     invalidateCommunitySynthesis();
@@ -2656,7 +2660,7 @@ Return ONLY this JSON object:
             <span class="roster-dot" style="background:${d.color}"></span>
             <div class="roster-info">
               <div class="roster-name">${escapeHtml(p.name || 'Unnamed resident')}${p.panelCode ? ` <span class="panel-code">${escapeHtml(p.panelCode)}</span>` : ''}</div>
-              <div class="roster-meta">${escapeHtml(d.label)} focus${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
+              <div class="roster-meta">${escapeHtml(d.label)} focus${p.pivotalMechanism && SHOW_MECHANISMS ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
             </div>
             <span class="roster-chevron">&#9656;</span>
             <button class="roster-remove" data-remove="${p.id}" title="Remove">&times;</button>

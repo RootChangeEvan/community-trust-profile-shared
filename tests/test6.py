@@ -62,6 +62,7 @@ with sync_playwright() as pw:
     print('named:', pg.locator('.fl-card.named .nm-title').all_inner_texts(), '| rec h3:', pg.locator('.rec-section h3').all_inner_texts())
     print('scope pill:', [t for t in pg.locator('.coord-pill').all_inner_texts() if 'SCOPE' in t], '| button:', pg.locator('#generate-btn').inner_text())
     # add a new profile through the AI path
+    pg.evaluate("document.querySelector('section.profile-step').hidden = false")  # Add Profile panel hidden Dec 2026; the code still works
     pg.fill('#p-name', 'Test, tester'); pg.fill('#p-desc', 'A resident with a story about a clinic.')
     pg.click('#analyze-btn'); pg.wait_for_timeout(600)
     last = pg.locator('.roster-row').last.inner_text().replace('\n', ' | ')
