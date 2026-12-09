@@ -13,10 +13,9 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
-## (date when posted) · rev10 · Beryl
+## 2026-12-08 · rev10 · Beryl
 
-*Written ahead on branch `beryl/autoload-demo`. Not live yet: fill in the date when it is merged into `main`, after Evan and Beryl agree.*
-
+- Evan and Beryl agreed to replace the live app with this version.
 - **Opens with the demo loaded.** The app now opens with the Carmel demo (Wave 1, 25 stories) already in the roster, with a "Demo data: invented community" note above it. If the database can't be reached, it opens empty as before.
 - **New cube axes.** X is the storyteller's age band (youth to senior). Y is a new background question, connection to community (isolated to deeply embedded). Both are asked of the resident, never guessed. An unanswered question puts the dot in the middle of that axis, drawn hollow.
 - **Carmel's connection values are demo placeholders** built into `index.html`, read from each invented story. Each Carmel story got one closing paragraph showing the basis (in `data/` and the rebuild script). **The live database is not changed yet**, so the app shows the stories without the new paragraph until the update script `supabase/2026-12-09_connection_story_lines.sql` is run (needs Evan and Beryl to agree, and its own entry here).
