@@ -599,7 +599,8 @@
   .domain-bars{ gap:15px; }
 
   @media (max-width:900px){
-    .grid{ grid-template-columns:1fr; gap:34px; }
+    .grid{ grid-template-columns:minmax(0,1fr); gap:34px; }
+    .left-col,.right-col{ min-width:0; }
     .left-col{ border-right:0; padding-right:0; border-bottom:1px solid rgba(245,245,245,.18); padding-bottom:28px; }
   }
 
@@ -717,6 +718,7 @@
   .db-picker .btn-secondary{ width:auto; margin:0; padding:7px 12px; font-size:12.5px; }
   .db-picker-status{ font:12px 'IBM Plex Mono',monospace; color:#9aa3c0; margin-top:6px; min-height:1em; }
   .db-picker-status.err{ color:#f0b8ab; }
+  .demo-note{ font-size:13px; color:var(--brass-2); border:1px solid rgba(245,245,245,.16); background:rgba(255,255,255,.03); padding:7px 10px; margin:0 0 12px; line-height:1.5; }
   .panel-code{ font:10.5px 'IBM Plex Mono',monospace; letter-spacing:.04em; color:#9aa3c0; border:1px solid rgba(245,245,245,.18); padding:0 4px; margin-left:4px; vertical-align:1px; }
 
   /* ---------- Change over time ---------- */
@@ -962,6 +964,7 @@
         </div>
         <p class="sub">Review the residents included in this provisional picture. Aim for difference in experience, perspective, and relationship to institutions.</p>
         <input type="file" id="import-file" accept="application/json,.json" style="display:none;">
+        <p class="demo-note" id="demo-note" hidden></p>
         <div class="db-picker" id="db-picker" hidden>
           <label for="db-community">Community and wave in Supabase</label>
           <div class="db-picker-row">
@@ -2653,6 +2656,7 @@ Return ONLY this JSON object:
     fieldValidation = null;
     expandedProfileId = null;
     currentWave = null;
+    setDemoNote(null);
     renderRoster();
     clearOutputPanels();
   });
@@ -2710,6 +2714,7 @@ Return ONLY this JSON object:
     });
 
     expandedProfileId = null;
+    setDemoNote(null);
     profiles = data.profiles.map(p => ({
       id: p.id || ('r' + (nextId++)),
       name: p.name || '',
@@ -2776,7 +2781,7 @@ Return ONLY this JSON object:
     }
   }
 
-  els.importBtn.addEventListener('click', () => els.importFile.click());
+  els.importBtn.addEventListener('click', () => { autoDemoCancelled = true; els.importFile.click(); });
   els.importFile.addEventListener('change', () => {
     const file = els.importFile.files[0];
     if(!file) return;
@@ -2814,6 +2819,13 @@ Return ONLY this JSON object:
     return res.json();
   }
   function setDbStatus(msg, isErr){ dbStatus.textContent = msg || ''; dbStatus.classList.toggle('err', !!isErr); }
+  // Label demo data clearly. The public API only serves communities marked is_demo.
+  const demoNote = document.getElementById('demo-note');
+  function setDemoNote(community){
+    if(!community || community.is_demo === false){ demoNote.hidden = true; demoNote.textContent = ''; return; }
+    demoNote.textContent = `Demo data: ${community.name} is an invented community. These stories and their background values are made up, not real residents.`;
+    demoNote.hidden = false;
+  }
 
   function rowsToPayload(community, wave, rows){
     return {
@@ -2856,7 +2868,7 @@ Return ONLY this JSON object:
   async function loadWaveFromDb(opt){
     const { community, wave } = opt;
     const n = waveCount(wave);
-    if(profiles.length && !confirm(`Loading ${community.name}, ${wave.label} will replace the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} currently in the roster. Continue?`)) return;
+    if(profiles.length && JSON.stringify(profiles) !== autoDemoSnapshot && !confirm(`Loading ${community.name}, ${wave.label} will replace the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} currently in the roster. Continue?`)) return;
     hideError();
     dbLoadBtn.disabled = true;
     setDbStatus(`Loading ${community.name}, ${wave.label} (${n} stories)…`);
@@ -2864,6 +2876,7 @@ Return ONLY this JSON object:
       const rows = await dbGet(`ctp_profiles?wave_id=eq.${encodeURIComponent(wave.id)}&select=*&order=sort_order.asc`);
       if(!rows.length) throw new Error(`${wave.label} has no stories yet.`);
       loadExportPayload(rowsToPayload(community, wave, rows));
+      setDemoNote(community);
       setupChangePanel(community, wave);
       dbPicker.hidden = true;
       setDbStatus('');
@@ -2877,13 +2890,14 @@ Return ONLY this JSON object:
   let dbOptions = [];
   function describeOption(o){ return o ? (o.community.description || '') + (o.wave.notes ? ' — ' + o.wave.notes : '') : ''; }
   els.demoBtn.addEventListener('click', async () => {
+    autoDemoCancelled = true;
     hideError();
     dbPicker.hidden = false;
     dbSelect.innerHTML = '';
     dbLoadBtn.disabled = true;
     setDbStatus('Fetching communities…');
     try{
-      const comms = await dbGet('ctp_communities?select=id,name,description,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&order=name.asc');
+      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&order=name.asc');
       dbOptions = [];
       comms.forEach(c => (c.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number).forEach(w => dbOptions.push({ community: c, wave: w })));
       if(!dbOptions.length){ setDbStatus('No community waves are available in Supabase yet.', true); return; }
@@ -2902,6 +2916,28 @@ Return ONLY this JSON object:
   dbSelect.addEventListener('change', () => setDbStatus(describeOption(dbOptions[+dbSelect.value])));
   dbLoadBtn.addEventListener('click', () => { const o = dbOptions[+dbSelect.value]; if(o) loadWaveFromDb(o); });
   document.getElementById('db-cancel-btn').addEventListener('click', () => { dbPicker.hidden = true; setDbStatus(''); });
+
+  // ---- open with the Carmel demo (Wave 1) already loaded ----
+  // Runs once when the page opens. It steps aside if the person has already
+  // started (added a story, opened the picker or imported a file) or if
+  // Supabase can't be reached; the roster then simply starts empty as before.
+  let autoDemoCancelled = false, autoDemoSnapshot = null;
+  async function autoLoadDemo(){
+    try{
+      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&name=eq.Carmel');
+      const community = comms.find(c => c.is_demo !== false);
+      const wave = community && (community.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number)[0];
+      if(!wave || autoDemoCancelled || profiles.length) return;
+      const rows = await dbGet(`ctp_profiles?wave_id=eq.${encodeURIComponent(wave.id)}&select=*&order=sort_order.asc`);
+      if(!rows.length || autoDemoCancelled || profiles.length) return;
+      loadExportPayload(rowsToPayload(community, wave, rows));
+      setDemoNote(community);
+      setupChangePanel(community, wave);
+      autoDemoSnapshot = JSON.stringify(profiles);
+    }catch(err){
+      console.warn('Demo data did not load automatically:', err.message);
+    }
+  }
 
 
   // =====================================================================
@@ -3468,6 +3504,7 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
   renderRoster();
   clearOutputPanels();
   setupValidationStage();
+  autoLoadDemo();
 
 })();
 

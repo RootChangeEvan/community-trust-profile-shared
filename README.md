@@ -12,7 +12,7 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 
 | Panel | What it shows |
 | --- | --- |
-| Community | Load the Carmel demo or a saved community and wave from Supabase |
+| Community | Opens with the Carmel demo (Wave 1) loaded and labelled as demo data. Load another wave from Supabase or import a saved file |
 | Add an Individual Profile | Paste a story; the AI codes it. Optional background of the storyteller |
 | Resident Roster | Every story, its coding, human review and editable background |
 | Community Trust Map | The 3D cube. Click any dot to open the story card |
@@ -81,6 +81,7 @@ python tests/test9.py index.html data/demo25_coded.json /tmp          # backgrou
 python tests/test7.py index.html data/demo25_coded.json data/wave2.json /tmp   # change over time
 python tests/test8.py index.html data/demo25_coded.json /tmp          # click a dot to open its story
 python tests/test6.py index.html data/demo25_coded.json /tmp          # loading waves end to end
+python tests/test10.py index.html data/demo25_coded.json              # app opens with the Carmel demo loaded and labelled
 python tests/screenshots.py                                          # screenshots of every panel at three sizes
 ```
 

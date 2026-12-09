@@ -1,0 +1,66 @@
+"""The app opens with the Carmel demo (Wave 1) already loaded and labelled as demo data.
+Usage: python3 tests/test10.py index.html data/demo25_coded.json"""
+import json, sys
+from playwright.sync_api import sync_playwright
+page, coded = sys.argv[1], sys.argv[2]
+d = json.load(open(coded))
+comm = {"id": "c1", "name": "Carmel", "description": "Demo", "is_demo": True, "ctp_waves": [
+  {"id": "w2", "wave_number": 2, "label": "Wave 2", "notes": None, "schema_version": d['schema'], "centroid": None, "synthesis": None, "field_validation": None, "ctp_profiles": [{"count": 3}]},
+  {"id": "w1", "wave_number": 1, "label": "Wave 1", "notes": None, "schema_version": d['schema'], "centroid": d['centroid'], "synthesis": None, "field_validation": None, "ctp_profiles": [{"count": len(d['profiles'])}]}]}
+rows = [{"profile_key": p['id'], "sort_order": i, "name": p['name'], "description": p['desc'], "focus_domain": p['focusDomain'],
+         "info_level": p['infoLevel'], "spatial": p['spatial'], "persona_summary": p['personaSummary'], "domain_scores": p['domainScores'],
+         "mechanisms": p['mechanisms'], "pivotal_mechanism": p['pivotalMechanism'], "trust_basis": p['trustBasis'],
+         "trust_story": p['trustStory'], "repair_condition": p['repairCondition']} for i, p in enumerate(d['profiles'])]
+fails = []
+def check(name, ok, got=''):
+    print(('PASS ' if ok else 'FAIL ') + name, got); ok or fails.append(name)
+def open_page(pw, offline=False):
+    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 1000})
+    errs, dialogs, urls = [], [], []
+    pg.on('pageerror', lambda e: errs.append(str(e)))
+    pg.on('dialog', lambda dl: (dialogs.append(dl.message), dl.accept()))
+    pg.route('https://fonts.**', lambda r: r.abort())
+    pg.route('**/functions/v1/anthropic-proxy', lambda r: r.abort())
+    def rest(r):
+        urls.append(r.request.url)
+        if offline: return r.abort()
+        body = [comm] if 'ctp_communities' in r.request.url else (rows[:3] if 'wave_id=eq.w2' in r.request.url else rows)
+        r.fulfill(status=200, content_type='application/json', body=json.dumps(body))
+    pg.route('https://lqlxszrjmmnjpmvamete.supabase.co/rest/v1/**', rest)
+    pg.goto('file://' + page); pg.wait_for_timeout(700)
+    return b, pg, errs, dialogs, urls
+with sync_playwright() as pw:
+    b, pg, errs, dialogs, urls = open_page(pw)
+    n = len(d['profiles'])
+    check('opens with every Wave 1 story', pg.locator('.roster-row').count() == n, pg.locator('#roster-count').inner_text())
+    check('asks Supabase for Carmel by name', any('name=eq.Carmel' in u for u in urls))
+    check('loads Wave 1, not the newest wave', any('wave_id=eq.w1' in u for u in urls) and not any('wave_id=eq.w2' in u for u in urls))
+    check('community name filled in', pg.input_value('#community-name') == 'Carmel')
+    note = pg.locator('#demo-note')
+    check('demo label shown', note.is_visible() and 'Demo data' in note.inner_text() and 'not real residents' in note.inner_text(), note.inner_text())
+    check('cube has a dot per story', pg.locator('#marker-layer .marker:not(.centroid)').count() == n)
+    check('change panel ready', 'Choose two waves of Carmel' in pg.locator('#change-content').inner_text())
+    # switching wave from the untouched demo needs no confirmation
+    pg.click('#demo-btn'); pg.wait_for_timeout(300)
+    pg.select_option('#db-community', label=[o for o in pg.locator('#db-community option').all_inner_texts() if 'Wave 2' in o][0])
+    pg.click('#db-load-btn'); pg.wait_for_timeout(500)
+    check('switch wave without a confirm', pg.locator('.roster-row').count() == 3 and not dialogs, str(dialogs))
+    check('label stays on for demo wave', note.is_visible())
+    # clearing hides the label
+    pg.click('#clear-btn'); pg.wait_for_timeout(200)
+    check('clear hides label', not note.is_visible() and pg.locator('.roster-row').count() == 0)
+    check('no page errors', not errs, str(errs)); b.close()
+
+    # after the person changes the demo, replacing it still asks first
+    b, pg, errs, dialogs, urls = open_page(pw)
+    pg.locator('.roster-remove').first.click(); pg.wait_for_timeout(200)
+    pg.click('#demo-btn'); pg.wait_for_timeout(300); pg.click('#db-load-btn'); pg.wait_for_timeout(500)
+    check('edited roster: confirm before replacing', len(dialogs) == 1 and 'replace the %d profiles' % (n - 1) in dialogs[0], str(dialogs))
+    b.close()
+
+    # Supabase unreachable: app opens empty as before, no errors
+    b, pg, errs, dialogs, urls = open_page(pw, offline=True)
+    check('offline: roster empty', pg.locator('.roster-row').count() == 0 and not pg.locator('#demo-note').is_visible())
+    check('offline: no page errors', not errs, str(errs)); b.close()
+print('ALL PASS' if not fails else 'FAILED: ' + ', '.join(fails))
+sys.exit(1 if fails else 0)
