@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-08 · rev10.5 · Beryl
+
+- **Explore by Background: the Clear button moved** into the "Show stories that match" row, right after the Any/All choices, and is now labelled "✕ Clear all choices". It removes every choice and brings all stories back into the cube. It no longer appears next to the story count.
+- Source: branch `beryl/background-explorer`.
+- To roll back: `03dfd7d`. No database change.
+
 ## 2026-12-08 · rev10.4 · Beryl
 
 - **Explore by Background: a Clear button is always shown** next to the story count ("Clear: show all 25 stories"). It removes every choice and brings every story back into the cube. It is greyed out when nothing is picked.
