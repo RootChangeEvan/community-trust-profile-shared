@@ -1503,10 +1503,6 @@
       const share = sub.mech[mb].broken / sub.mech[mb].n, allShare = all.mech[mb].n ? all.mech[mb].broken / all.mech[mb].n : 0;
       parts.push(`The most common breach is <b>${escapeHtml(MECHANISMS[mb].label.toLowerCase())}</b> (${sub.mech[mb].broken} of ${sub.mech[mb].n} stories, ${Math.round(share*100)}% vs ${Math.round(allShare*100)}% overall)${sub.mech[me].earned ? `; trust is most often earned through <b>${escapeHtml(MECHANISMS[me].label.toLowerCase())}</b> (${sub.mech[me].earned} of ${sub.mech[me].n})` : ''}.`);
     }
-    const axisBits = [['spatial','spatial scope'], ['info','information discernment']]
-      .filter(([k]) => sub[k] !== null && all[k] !== null && Math.abs(sub[k] - all[k]) >= 10)
-      .map(([k, lab]) => `${sub[k] < all[k] ? 'lower' : 'higher'} ${lab} (${Math.round(sub[k])} vs ${Math.round(all[k])})`);
-    if(axisBits.length) parts.push(`These storytellers also show ${axisBits.join(' and ')}.`);
     const topFocus = Object.entries(sub.focus).sort((a,b) => b[1] - a[1])[0];
     if(topFocus && DOMAINS[topFocus[0]]) parts.push(`Most of these stories center on <b>${escapeHtml(DOMAINS[topFocus[0]].label)}</b> (${topFocus[1]} of ${n}).`);
     return parts.join(' ');
@@ -1546,8 +1542,7 @@
         const d = subV - allV, cls = Math.abs(d) >= 5 ? (d > 0 ? 'up' : 'down') : '';
         return `<div class="bgx-cmp"><div>${escapeHtml(label)}</div><div class="trk"><span class="all" style="left:${allV}%"></span><span class="sub" style="left:${subV}%;background:${color}"></span></div><div class="v ${cls}">${Math.round(subV)}${unit || ''} (${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}${unit ? ' pts' : ''})</div></div>`;
       };
-      const domRows = DOMAIN_ORDER.map(k => cmpRow(DOMAINS[k].label, S.dom[k].n ? S.dom[k].mean : null, A.dom[k].mean, DOMAINS[k].color)).join('')
-        + cmpRow('Information discernment', S.info, A.info, '#c9cfe3') + cmpRow('Spatial scope', S.spatial, A.spatial, '#c9cfe3');
+      const domRows = DOMAIN_ORDER.map(k => cmpRow(DOMAINS[k].label, S.dom[k].n ? S.dom[k].mean : null, A.dom[k].mean, DOMAINS[k].color)).join('');
       const mechRows = MECH_ORDER.map(k => {
         const s1 = S.mech[k].n ? S.mech[k].broken / S.mech[k].n * 100 : null, a1 = A.mech[k].n ? A.mech[k].broken / A.mech[k].n * 100 : null;
         return cmpRow(`${MECHANISMS[k].label} broken`, s1, a1, 'var(--rust)', '%');
@@ -1903,8 +1898,6 @@ Return ONLY this JSON object:
   function describeSeparators(a, b, labels, skipMech){
     const out = [];
     const sa = sideStats(a), sb = sideStats(b);
-    if(Math.abs(sa.disc - sb.disc) >= 15) out.push(`Information discernment averages ${sa.disc} on the ${labels[0]} side and ${sb.disc} on the ${labels[1]} side.`);
-    if(Math.abs(sa.scope - sb.scope) >= 15) out.push(`Spatial scope averages ${sa.scope} on the ${labels[0]} side and ${sb.scope} on the ${labels[1]} side.`);
     const ca = a.filter(p => p.mechanisms), cb = b.filter(p => p.mechanisms);
     if(ca.length >= 2 && cb.length >= 2){
       MECH_ORDER.filter(k => k !== skipMech).map(k=>{
@@ -2195,9 +2188,9 @@ Code ONLY the trust mechanisms for this resident, using the TRUST MECHANISMS rub
     const discernment = { mean: Math.round(mean(discScores)), stdDev: Math.round(stdDev(discScores)*10)/10, min: Math.min(...discScores), max: Math.max(...discScores) };
     const spatial = { mean: Math.round(mean(spatScores)), stdDev: Math.round(stdDev(spatScores)*10)/10, min: Math.min(...spatScores), max: Math.max(...spatScores) };
     const domainSd = DOMAIN_ORDER.map(k=>domains[k].stdDev).filter(v=>v !== null);
-    const allSd = [...domainSd, discernment.stdDev, spatial.stdDev];
+    const allSd = domainSd;
     const overallIndex = Math.round((allSd.reduce((a,b)=>a+b,0) / allSd.length) * 10) / 10;
-    return { domains, discernment, spatial, overallIndex, band: divergenceBand(overallIndex, allSd.length), n };
+    return { domains, discernment, spatial, overallIndex, domainsWithSd: allSd.length, band: divergenceBand(overallIndex, allSd.length), n };
   }
 
   function chooseAssetDomain(stats){
@@ -2507,8 +2500,6 @@ Return ONLY this JSON object:
     }
     p.domainScores=revised;
     p.focusDomain=focusDomain;
-    p.infoLevel=roundAxisToFive(detail.querySelector('[data-review-discern]').value);
-    p.spatial=roundAxisToFive(detail.querySelector('[data-review-spatial]').value);
     if(p.mechanisms){
       const mechs = {};
       MECH_ORDER.forEach(k=>{
@@ -2596,8 +2587,6 @@ Return ONLY this JSON object:
           ${mechanismReviewHtml(p)}
           <div class="review-controls">
             <div><label>Focus domain</label><select data-review-focus>${DOMAIN_ORDER.map(k=>`<option value="${k}"${k===p.focusDomain?' selected':''}>${escapeHtml(DOMAINS[k].label)}</option>`).join('')}</select></div>
-            <div><label>Discernment</label><select data-review-discern>${axisOptions(p.infoLevel)}</select></div>
-            <div><label>Spatial scope</label><select data-review-spatial>${axisOptions(p.spatial)}</select></div>
           </div>
           <div class="review-note"><label>Reviewer note (optional)</label><input type="text" data-review-note value="${escapeHtml((p.humanReview&&p.humanReview.note)||'')}" placeholder="Why did you accept or revise this coding?"></div>
           <div class="review-actions">
@@ -2605,7 +2594,7 @@ Return ONLY this JSON object:
             <button class="btn-primary" data-review-save="${escapeHtml(p.id)}">Save revised coding</button>
             <button class="btn-secondary" data-review-restore="${escapeHtml(p.id)}">Restore model coding</button>
           </div>
-          <div class="review-comparison"><strong>Original model placement:</strong> ${escapeHtml(DOMAINS[ai.focusDomain].label)} focus · ${ai.infoLevel} discernment · ${ai.spatial} scope.${changed?' Current coding differs from the original model read.':''}</div>
+          <div class="review-comparison"><strong>Original model placement:</strong> ${escapeHtml(DOMAINS[ai.focusDomain].label)} focus.${changed?' Current coding differs from the original model read.':''}</div>
         </div>
       </div>`;
   }
@@ -2623,7 +2612,7 @@ Return ONLY this JSON object:
             <span class="roster-dot" style="background:${d.color}"></span>
             <div class="roster-info">
               <div class="roster-name">${escapeHtml(p.name || 'Unnamed resident')}${p.panelCode ? ` <span class="panel-code">${escapeHtml(p.panelCode)}</span>` : ''}</div>
-              <div class="roster-meta">${escapeHtml(d.label)} focus · ${p.infoLevel} discern · ${p.spatial} scope${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
+              <div class="roster-meta">${escapeHtml(d.label)} focus${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
             </div>
             <span class="roster-chevron">&#9656;</span>
             <button class="roster-remove" data-remove="${p.id}" title="Remove">&times;</button>
@@ -3060,8 +3049,7 @@ Return ONLY this JSON object:
     const left = A.filter(p => !p.panel || !panelB.has(p.panel));
     const joined = B.filter(p => !p.panel || !byPanelA[p.panel]);
 
-    const measures = DOMAIN_ORDER.map(k => ({ key:k, label:DOMAINS[k].label, color:DOMAINS[k].color, kind:'domain' }))
-      .concat([{ key:'info', label:'Information discernment', color:'#c9cfe3', kind:'axis' }, { key:'spatial', label:'Spatial scope', color:'#c9cfe3', kind:'axis' }]);
+    const measures = DOMAIN_ORDER.map(k => ({ key:k, label:DOMAINS[k].label, color:DOMAINS[k].color, kind:'domain' }));
     const val = (p, m) => m.kind === 'axis' ? p[m.key] : (p.scores[m.key].evidence_status === 'insufficient' ? null : p.scores[m.key].score);
 
     const community = measures.map(m => {
@@ -3378,8 +3366,6 @@ Return ONLY this JSON object:
       name: p.name || 'Unnamed',
       domain_scores: p.domainScores,
       focus_domain: p.focusDomain,
-      info_level: p.infoLevel,
-      spatial: p.spatial,
       persona_summary: p.personaSummary
     }));
     const stats = computeDispersion();
@@ -3389,9 +3375,7 @@ Number of individual profiles: ${profileList.length}
 
 These per-domain statistics were computed deterministically from ADEQUATELY EVIDENCED individual domain codes only. Entries marked insufficient evidence were excluded rather than treated as neutral 50s. Treat these statistics as given facts; do not recompute or contradict them:
 ${statsSummary}
-Discernment: mean ${stats.discernment.mean}, range ${stats.discernment.min}-${stats.discernment.max}, stdev ${stats.discernment.stdDev}
-Spatial scope: mean ${stats.spatial.mean}, range ${stats.spatial.min}-${stats.spatial.max}, stdev ${stats.spatial.stdDev}
-Overall dispersion index (average stdev across all ${DOMAIN_ORDER.length + 2} measures): ${stats.overallIndex} (${stats.band})${mechanismPromptBlock()}
+Overall dispersion index (average stdev across all ${stats.domainsWithSd} domains with evidence): ${stats.overallIndex} (${stats.band})${mechanismPromptBlock()}
 
 Individual analyses, for narrative context only (do not recompute the numbers above from these — they are already computed):
 ${JSON.stringify(individuals)}
@@ -3402,7 +3386,7 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
 {
   "focus_domain": "the key where community-wide intervention would be most consequential, chosen from the given per-domain stats",
   "focus_rationale": "1-2 sentences explaining why, referencing the evidenced mean, evidence coverage, community confidence, and divergence for that domain",
-  "community_summary": "Up to 300 words, in flowing paragraph prose (not bullet points), giving a full description of the community's trust landscape. Explicitly cover: (a) CONVERGENCE — which domains or dimensions show broad agreement, and what those individuals have in common; (b) DIVERGENCE — which domains or dimensions show real disagreement; (c) the likely SOURCE of that divergence and convergence, grounded in traits actually present in the individual profiles (roles, information habits, geography, discernment, spatial scope) rather than invented demographics; (d) concretely, which kinds of residents — named or described by their actual stated traits, not fabricated categories — tend to fall on each side of a divide. Do not flatten real disagreement into a false consensus, and do not invent characteristics the profiles don't support.",
+  "community_summary": "Up to 300 words, in flowing paragraph prose (not bullet points), giving a full description of the community's trust landscape. Explicitly cover: (a) CONVERGENCE — which domains or dimensions show broad agreement, and what those individuals have in common; (b) DIVERGENCE — which domains or dimensions show real disagreement; (c) the likely SOURCE of that divergence and convergence, grounded in traits actually present in the individual profiles (roles, information habits, geography) rather than invented demographics; (d) concretely, which kinds of residents — named or described by their actual stated traits, not fabricated categories — tend to fall on each side of a divide. Do not flatten real disagreement into a false consensus, and do not invent characteristics the profiles don't support.",
   "cohort_recommendation": "1-2 sentences on which type of constituency organization should nominate a monitor for this community, and why",
   "trusted_messenger_strategy": "1-2 sentences on the trusted-messenger approach a monitoring team should use here, ideally naming a domain where the community already has higher trust as the channel",
   "monitor_functions": [
@@ -3464,16 +3448,12 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
         <div class="coord-pill"><span class="k">COMMUNITY</span>${escapeHtml(communityName)}</div>
         <div class="coord-pill"><span class="k">PROFILES</span>${profileCount}</div>
         <div class="coord-pill"><span class="k">FOCUS</span>${escapeHtml(d.label)}</div>
-        <div class="coord-pill"><span class="k">DISCERN</span>${stats.discernment.mean} · ${infoLabel(stats.discernment.mean)}</div>
-        <div class="coord-pill"><span class="k">SCOPE</span>${stats.spatial.mean} · ${spatialLabel(stats.spatial.mean)}</div>
         <div class="coord-pill"><span class="k">DISPERSION</span>${stats.overallIndex} · ${stats.band}</div>
       </div>
       <div class="rec-section">
         <h3>1 · What we think is happening</h3>
         <p class="community-summary-text">${escapeHtml(rec.community_summary || '')}</p>
         <p style="margin:14px 0 6px;font-size:13.5px;color:#b9c0d6;">Likely communal asset to leverage: <b style="color:var(--parchment-2);"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${asset.color};margin-right:5px;"></span>${escapeHtml(asset.label)}</b> (${stats.domains[assetKey].mean === null ? 'insufficient evidence' : stats.domains[assetKey].mean + '/100 evidenced mean'}).</p>
-        <p style="margin:0;font-size:13px;color:#8890ac;">Discernment: mean ${stats.discernment.mean}, range ${stats.discernment.min}\u2013${stats.discernment.max} across the roster.</p>
-        <p style="margin:4px 0 0;font-size:13px;color:#8890ac;">Spatial scope: mean ${stats.spatial.mean}, range ${stats.spatial.min}\u2013${stats.spatial.max} across the roster.</p>
       </div>
       <div class="rec-section">
         <h3>2 · What we don't yet know</h3>

@@ -78,7 +78,15 @@ sysp, ind, mt = [p for p in prompts if "Persona profile:" in p[1]][0]
 print('INDIVIDUAL prompt: mechanisms field', '"mechanisms"' in ind, '| 4 domain keys', all(k in ind for k in ['public_safety','health','education','economic_opportunity']), '| max_tokens', mt)
 print('SYSTEM: four domains', 'FOUR TRUST DOMAINS' in sysp, '| mechanism rubric', 'TRUST MECHANISMS' in sysp, '| transnational', 'transnational' in sysp.lower(), '| scale', re.search(r'~50 = regional;[^)]*\)', sysp).group(0))
 syn = [p for p in prompts if 'Number of individual profiles' in p[1]][0][1]
-print('SYNTHESIS: measures', re.search(r'average stdev across all (\d+) measures', syn).group(1), '| mech block', 'MECHANISM CODING (25 of 25' in syn, '| candidates', len(re.findall(r'id "', syn)))
+import statistics
+sds = []
+for k in ['public_safety','health','education','economic_opportunity']:
+    sc = [q['domainScores'][k]['score'] for q in d['profiles'] if q['domainScores'][k].get('evidence_status') != 'insufficient']
+    if sc: sds.append(round(statistics.stdev(sc) * 10) / 10 if len(sc) > 1 else 0)
+expect = round(sum(sds) / len(sds) * 10) / 10
+mi = re.search(r'average stdev across all (\d+) domains with evidence\): ([\d.]+)', syn)
+print('DISPERSION index (domains only):', mi.group(2), '| independent:', expect, '| match', float(mi.group(2)) == expect, '| old axes in synthesis prompt:', bool(re.search(r'discernment|spatial scope|info_level', syn, re.I)))
+print('SYNTHESIS: measures', mi.group(1), '| mech block', 'MECHANISM CODING (25 of 25' in syn, '| candidates', len(re.findall(r'id "', syn)))
 for w in ['political', 'interpersonal', 'authority', 'medical', 'civic', 'media']:
     if re.search(r'\b' + w + r'\b', sysp + syn + ind): print('LEFTOVER old domain word in prompts:', w)
 print('ERRORS:', errors or 'none')

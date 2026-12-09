@@ -26,7 +26,7 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 ## The coding scheme
 
 - **Four domains** (in this order everywhere): Public Safety `#A6432F`, Health `#3F6E5B`, Education `#5C7FB8`, Economic Opportunity `#B8863F`. Each story gets a 0-100 trust score per domain and one focus domain.
-- **Cube axes (since December 2026):** X is age band, youth to senior. Y is connection to community, isolated to deeply embedded. Both come from the resident's background answers; a dot whose answer is not stated sits in the middle of that axis and is drawn hollow. The Carmel demo's connection values are placeholders in `index.html` (`DEMO_EMBEDDEDNESS`), not yet in Supabase. The coded measures below are still recorded but no longer place dots.
+- **Cube axes (since December 2026):** X is age band, youth to senior. Y is connection to community, isolated to deeply embedded. Both come from the resident's background answers; a dot whose answer is not stated sits in the middle of that axis and is drawn hollow. The Carmel demo's connection values are placeholders in `index.html` (`DEMO_EMBEDDEDNESS`), not yet in Supabase. The coded measures below are still recorded by the AI coding and kept in exports, but are no longer shown anywhere on screen, sent to the synthesis, or counted in the overall dispersion index (now the average spread of the four domains).
 - **Coded measures (the earlier cube axes)**
   - X, spatial scope (0-100): Hyper-local < 20, Local / county < 45, Regional < 65, National 65-100.
   - Y, information discernment (0-100): Low < 30, Mixed < 70, High. **Under review:** likely to be renamed to how trust gets checked, "by relationship to by record". See Open decisions.
