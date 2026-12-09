@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-08 · rev10.2 · Beryl
+
+- **Removed the Change Over Time panel** ("Learning over time"): the wave comparison, the whole-community and returning-residents charts, the mechanisms table and the "Interpret the change" AI button. The code is switched off, not deleted.
+- **Carmel Wave 2 (illustrative) is hidden.** It no longer appears in the wave picker and the app never loads it. Its 21 stories stay in the Supabase database unchanged; nothing was deleted. The app skips it by a list of hidden waves in `index.html` (`HIDDEN_WAVE_IDS`).
+- Source: branch `beryl/remove-change-over-time`.
+- To roll back: `760c3cb`. Removing the wave id from `HIDDEN_WAVE_IDS` brings Wave 2 back; no database change to undo.
+
 ## 2026-12-08 · rev10.1 · Beryl
 
 - Evan and Beryl agreed to both changes below.
