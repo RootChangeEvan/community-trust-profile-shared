@@ -31,27 +31,45 @@ with sync_playwright() as pw:
     pg.goto('file://' + page)
     print('entry fields:', pg.locator('#bg-entry-grid select').count())
     pg.click('#demo-btn'); pg.wait_for_timeout(300); pg.click('#db-load-btn'); pg.wait_for_timeout(700)
-    print('groups:', pg.locator('.bgx-group').count(), '| bar:', pg.locator('.bgx-bar').inner_text().replace('\n', ' | '))
-    print('work chips:', [t.replace('\n', '') for t in pg.locator('.bgx-group', has_text='Work').locator('.bgx-chip').all_inner_texts()])
-    # filter: Work = hourly OR gig
-    pg.locator('.bgx-group', has_text='Work').locator('.bgx-chip', has_text='Hourly').click(); pg.wait_for_timeout(150)
-    pg.locator('.bgx-group', has_text='Work').locator('.bgx-chip', has_text='Gig').click(); pg.wait_for_timeout(150)
-    print('hourly|gig bar:', pg.locator('.bgx-bar').inner_text().replace('\n', ' | '))
-    print('removed sections gone:', pg.locator('.bgx-summary, #bgx-ai-btn, .bgx-cmp, .bgx-ex').count() == 0)
+    card = lambda name: pg.locator('.bgx-card', has=pg.locator('h4', has_text=re.compile('^' + name + '$')))
+    print('cards:', pg.locator('.bgx-card h4').all_inner_texts())
+    print('bar:', pg.locator('.bgx-bar').inner_text().replace('\n', ' | '), '| hint shown:', pg.locator('.bgx-hint').count())
+    print('income chips:', [t.replace('\n', '') for t in card('Income source').locator('.bgx-chip').all_inner_texts()])
+    print('education chips:', [t.replace('\n', '') for t in card('Education').locator('.bgx-chip').all_inner_texts()])
+    print('language chips:', [t.replace('\n', '') for t in card('Language').locator('.bgx-chip').all_inner_texts()])
+    print('mode default AND:', pg.locator('[data-bgx-mode="and"]').get_attribute('aria-pressed'))
+    # Income source = hourly OR gig (same question: either)
+    card('Income source').locator('.bgx-chip', has_text='Hourly').click(); pg.wait_for_timeout(150)
+    card('Income source').locator('.bgx-chip', has_text='Gig worker').click(); pg.wait_for_timeout(150)
+    print('hourly|gig bar:', pg.locator('.bgx-bar .cnt').inner_text(), '| story cards:', pg.locator('.bgx-story').count(), [n for n in pg.locator('.bgx-story .nm').all_inner_texts()])
     print('cube faded:', pg.locator('#marker-layer .marker.filtered-out').count(), 'of', pg.locator('#marker-layer .marker:not(.centroid)').count())
-    print('lang chips now (faceted):', [t.replace('\n', '') for t in pg.locator('.bgx-group', has_text='Main language').locator('.bgx-chip').all_inner_texts()])
-    pg.locator('#bgx-panel').screenshot(path=outdir + '/bgx_panel.png')
     # AND with Language = Spanish
-    pg.locator('.bgx-group', has_text='Main language').locator('.bgx-chip', has_text='Spanish').click(); pg.wait_for_timeout(150)
-    print('hourly|gig AND spanish:', pg.locator('.bgx-bar').inner_text().replace('\n', ' | '), '| faded:', pg.locator('#marker-layer .marker.filtered-out').count())
-    # (pattern summary, AI summary, small-group warning and story list removed Dec 2026)
+    card('Language').locator('.bgx-chip', has_text='Spanish').click(); pg.wait_for_timeout(150)
+    print('AND spanish:', pg.locator('.bgx-bar .cnt').inner_text(), [n for n in pg.locator('.bgx-story .nm').all_inner_texts()], '| faded:', pg.locator('#marker-layer .marker.filtered-out').count(), '| small-group note:', pg.locator('.bgx-warn').count())
+    print('summary:', pg.locator('.bgx-picks').inner_text().replace('\n', ' '))
+    pg.locator('#bgx-panel').screenshot(path=outdir + '/bgx_panel_and.png')
+    pg.click('[data-bgx-mode="or"]'); pg.wait_for_timeout(150)
+    print('OR spanish:', pg.locator('.bgx-bar .cnt').inner_text(), '| faded:', pg.locator('#marker-layer .marker.filtered-out').count(), '| summary:', pg.locator('.bgx-picks').inner_text().replace('\n', ' '))
+    pg.locator('#bgx-panel').screenshot(path=outdir + '/bgx_panel_or.png')
+    # open a story from a card
+    pg.locator('.bgx-story').first.click(); pg.wait_for_timeout(300)
+    print('story opened from card:', pg.locator('#story-dialog').is_visible(), pg.locator('#story-title').inner_text())
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # remove a pick from the summary
+    pg.locator('.bgx-pick').first.click(); pg.wait_for_timeout(150)
+    print('after removing first pick:', pg.locator('.bgx-bar .cnt').inner_text())
     pg.click('#bgx-clear'); pg.wait_for_timeout(150)
-    print('cleared:', pg.locator('.bgx-bar').inner_text().split('\n')[0], '| faded:', pg.locator('#marker-layer .marker.filtered-out').count())
+    print('cleared:', pg.locator('.bgx-bar .cnt').inner_text(), '| faded:', pg.locator('#marker-layer .marker.filtered-out').count())
+    # Graduate degree alone; Other education (typed answers)
+    card('Education').locator('.bgx-chip', has_text='Graduate degree').click(); pg.wait_for_timeout(150)
+    print('graduate:', pg.locator('.bgx-bar .cnt').inner_text(), pg.locator('.bgx-story .nm').all_inner_texts(), '| inferred tag:', pg.locator('.bgx-story .bgx-tag.inf').count())
+    pg.click('#bgx-clear'); pg.wait_for_timeout(150)
     # edit background in roster detail
     pg.locator('.roster-row[data-id="r3"]').click(); pg.wait_for_timeout(200)
     pg.locator('[data-bg-for="r3"] select[data-bg-edit="area"]').select_option('Coast'); pg.wait_for_timeout(150)
-    print('edited Priya area -> Coast chip count:', [t.replace('\n','') for t in pg.locator('.bgx-group', has_text='Area').locator('.bgx-chip').all_inner_texts()], '| source tag:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('h4').inner_text())
+    print('edited Priya area -> Coast:', pg.locator('[data-bg-for="r3"] select[data-bg-edit="area"]').input_value(), '| source tag:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('h4').inner_text())
     # add a new story with background
+    pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
     pg.locator('#bg-entry summary').click()
     pg.locator('#bg-entry-grid select[data-bg-new="age_band"]').select_option('18_29'); pg.locator('#bg-entry-grid select[data-bg-new="housing"]').select_option('rent')
     pg.fill('#p-name', 'Test, renter'); pg.fill('#p-desc', 'A young renter talks about the clinic.'); pg.click('#analyze-btn'); pg.wait_for_timeout(600)
@@ -65,15 +83,19 @@ with sync_playwright() as pw:
     print('export:', data['schema'], '| has background:', 'background' in lastp, lastp.get('background', {}).get('age_band'), lastp.get('backgroundSource'), '| first inferred:', data['profiles'][0].get('backgroundSource'))
     b.close()
 # ---- independent check ----
-def ev(p, d): e = p['domainScores'][d]; return None if e['evidence_status'] == 'insufficient' else e['score']
-sub = [p for p in W1 if bgm.background(p['id'], 1)['work'] in ('hourly', 'gig')]
-print('PYTHON hourly|gig n =', len(sub), [p['name'].split(',')[0] for p in sub])
-for d in ['public_safety', 'health', 'education', 'economic_opportunity']:
-    s = [ev(p, d) for p in sub if ev(p, d) is not None]; a = [ev(p, d) for p in W1 if ev(p, d) is not None]
-    print(f'  {d}: group {round(sum(s)/len(s))} vs all {round(sum(a)/len(a))}')
-b2 = [p for p in sub if p['mechanisms']['fairness']['status'] in ('violated','both')]
-print('  fairness broken', len(b2), 'of', len(sub))
-sp = [p['name'].split(',')[0] for p in sub if bgm.background(p['id'], 1)['language'] == 'spanish']
-print('PYTHON hourly|gig AND spanish:', sp)
-print('AI prompt guards:', bool(prompts) and 'do not attribute views to demographics' in prompts[0])
+GRAD = ['r2','r8','r12','r21','r24']
+def bgx(p):
+    d = bgm.background(p['id'], 1)
+    if d['education'] == 'ba_plus': d['education'] = 'graduate_degree' if p['id'] in GRAD else 'college_degree'
+    return d
+work = lambda p: bgx(p)['work'] in ('hourly', 'gig')
+spa = lambda p: bgx(p)['language'] == 'spanish'
+print('PYTHON hourly|gig n =', len([p for p in W1 if work(p)]), [p['name'].split(',')[0] for p in W1 if work(p)])
+print('PYTHON AND spanish n =', len([p for p in W1 if work(p) and spa(p)]), [p['name'].split(',')[0] for p in W1 if work(p) and spa(p)])
+print('PYTHON OR spanish n =', len([p for p in W1 if work(p) or spa(p)]))
+print('PYTHON graduate n =', len([p for p in W1 if bgx(p)['education'] == 'graduate_degree']), '| college n =', len([p for p in W1 if bgx(p)['education'] == 'college_degree']))
+from collections import Counter
+print('PYTHON work counts:', dict(Counter(bgx(p)['work'] for p in W1)))
+print('PYTHON education counts:', dict(Counter(bgx(p)['education'] for p in W1)))
+print('PYTHON language counts:', dict(Counter(bgx(p)['language'] for p in W1)))
 print('ERRORS:', errors or 'none')

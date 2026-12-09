@@ -13,6 +13,16 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-08 · rev10.3 · Beryl
+
+- **Explore by Background redesigned.** Eight questions in this order: Age, Gender, Years in community, Children at home, Education, Community embeddedness, Language, Income source. Each answer is a button showing how many stories gave it. Pick several and choose whether stories must match any of them (OR) or all of them (AND). Matching stories appear as cards that open the full story. A caution appears when fewer than 5 stories match.
+- **New answer lists.** Education: less than high school diploma, high school diploma, some college, college degree, graduate degree, other (typed). Language: English, Spanish, other (typed). Income source: salaried, hourly, self-employed, gig worker, student, retired, looking for work. Gender: woman, man, non-binary, transgender woman, transgender man, genderqueer or gender non-conforming, Two-Spirit, prefer to self-describe (typed). "Not stated" is always available. Older saved answers carry over: "BA or more" becomes college degree, "not paid" becomes not stated, and Vietnamese becomes a typed language.
+- **Demo only:** five Carmel residents whose jobs need one (physician, pharmacist, epidemiologist, principal, librarian) now show a graduate degree, marked inferred. Evan's database alignment of Dec 9 already stores these values; `index.html` (`DEMO_GRAD_DEGREE`) gives the same answer for older copies of the data.
+- **Trust mechanisms hidden everywhere**: story cards, roster and coding review. The coded data is kept.
+- **The "Add Profile to Community" button is hidden.** The Add an Individual Profile form still shows, but it can't add a story until the button comes back.
+- Source: branch `beryl/background-explorer`.
+- To roll back: `00d4428`. No database change in this version.
+
 ## 2026-12-09 · Database alignment (live app unchanged) · Evan
 
 - **What it changes:** the stored background answers in Supabase, so they match the current app. The app looks the same, but its answers now come from the database instead of from placeholders in `index.html`.

@@ -1,3 +1,4 @@
+import re
 """The app opens with the Carmel demo (Wave 1) already loaded and labelled as demo data.
 Usage: python3 tests/test10.py index.html data/demo25_coded.json"""
 import json, sys
@@ -45,7 +46,18 @@ with sync_playwright() as pw:
     place = pg.locator('.story-place').inner_text()
     check('story card: demo connection value, age not stated in this mock', 'Isolated' in place and 'Not stated' in place, place.replace('\n', ' | '))
     check('dot with an unstated answer is hollow', 'unplaced' in pg.locator('#marker-layer .marker[data-pid="r22"]').get_attribute('class'))
+    check('story card: no trust mechanisms', 'echanism' not in pg.locator('#story-dialog').inner_text().lower() and pg.locator('#story-dialog .story-mechs').count() == 0)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # Dec 2026: trust mechanisms hidden everywhere, Add Profile panel hidden, wider gender list
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
+    vis = pg.evaluate("document.body.innerText")
+    check('no trust mechanisms anywhere on screen', 'mechanism' not in vis.lower(), [l for l in vis.split('\n') if 'mechanism' in l.lower()][:3])
+    check('Add Profile form shown, its button hidden', pg.locator('section.profile-step').is_visible() and pg.locator('#analyze-btn').is_hidden())
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
+    gopts = pg.locator('#bg-entry-grid select[data-bg-new="gender"] option').all_text_contents()
+    check('gender options', gopts == ['Not stated', 'Woman', 'Man', 'Non-binary', 'Transgender woman', 'Transgender man', 'Genderqueer or gender non-conforming', 'Two-Spirit', 'Prefer to self-describe…'], gopts)
+    gchips = [re.sub(r'\s*\d+$', '', t) for t in pg.locator('.bgx-card', has=pg.locator('h4', has_text='Gender')).locator('.bgx-chip').all_inner_texts()]
+    check('gender chips in Explore', 'Non-binary' in gchips and 'Prefer to self-describe' in gchips and gchips[-1].startswith('Not stated'), gchips)
     check('change over time panel removed', pg.locator('#change-panel').is_hidden())
     # switching wave from the untouched demo needs no confirmation
     pg.click('#demo-btn'); pg.wait_for_timeout(300)

@@ -32,7 +32,7 @@ with sync_playwright() as pw:
     b=pw.chromium.launch()
     pg=setup(b,{'width':1300,'height':950}); pg.screenshot(path=out+'/01_desktop_empty.png',full_page=True)
     load(pg); pg.screenshot(path=out+'/02_desktop_loaded_full.png',full_page=True)
-    for cls,name in [('cube-panel','03_cube'),('dispersion-panel','04_trust_by_domain'),('bgx-panel','07_background'),('rec-panel','08_hypothesis'),('field-validation-panel','09_validate'),('roster-panel','10_roster'),('profile-step','11_add_profile'),('community-step','12_community')]:
+    for cls,name in [('cube-panel','03_cube'),('dispersion-panel','04_trust_by_domain'),('bgx-panel','07_background'),('rec-panel','08_hypothesis'),('field-validation-panel','09_validate'),('roster-panel','10_roster'),('community-step','12_community')]:
         pg.locator('section.'+cls).first.screenshot(path=f'{out}/{name}.png')
     pg.locator('.roster-row').nth(2).click(); pg.wait_for_timeout(200); pg.locator('section.roster-panel').screenshot(path=out+'/13_roster_detail.png')
     pg.locator('#marker-layer .marker:not(.centroid)').nth(0).click(force=True); pg.wait_for_timeout(300); pg.screenshot(path=out+'/14_story_card.png'); pg.keyboard.press('Escape')
@@ -46,5 +46,4 @@ with sync_playwright() as pw:
     pg.locator('section.cube-panel').scroll_into_view_if_needed(); pg.screenshot(path=out+'/21_projector_cube.png'); pg.close()
     pg=setup(b,{'width':390,'height':844},True); load(pg); pg.screenshot(path=out+'/22_phone_full.png',full_page=True)
     pg.screenshot(path=out+'/23_phone_viewport.png'); pg.locator('section.cube-panel').scroll_into_view_if_needed(); pg.screenshot(path=out+'/24_phone_cube.png')
-    pg.locator('section.profile-step').scroll_into_view_if_needed(); pg.screenshot(path=out+'/25_phone_add_profile.png')
     print('phone scrollWidth', pg.evaluate('document.documentElement.scrollWidth')); b.close()
