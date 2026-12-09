@@ -46,7 +46,7 @@ with sync_playwright() as pw:
     check('story card: demo connection value, age not stated in this mock', 'Isolated' in place and 'Not stated' in place, place.replace('\n', ' | '))
     check('dot with an unstated answer is hollow', 'unplaced' in pg.locator('#marker-layer .marker[data-pid="r22"]').get_attribute('class'))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
-    check('change panel ready', 'Choose two waves of Carmel' in pg.locator('#change-content').inner_text())
+    check('change over time panel removed', pg.locator('#change-panel').is_hidden())
     # switching wave from the untouched demo needs no confirmation
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     pg.select_option('#db-community', label=[o for o in pg.locator('#db-community option').all_inner_texts() if 'Wave 2' in o][0])

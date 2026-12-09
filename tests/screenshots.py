@@ -41,9 +41,7 @@ with sync_playwright() as pw:
     pg.locator('.bgx-group',has_text='Main language').locator('.bgx-chip',has_text='Spanish').click(); pg.wait_for_timeout(200)
     pg.locator('#bgx-panel').screenshot(path=out+'/17_background_narrowed.png')
     pg.close()
-    pg=setup(b,{'width':1300,'height':950}); load(pg,True); pg.click('#chg-go'); pg.wait_for_timeout(800)
-    pg.locator('#change-panel').screenshot(path=out+'/18_change_over_time.png')
-    pg.locator('.change-tabs button',has_text='Economic').click(); pg.wait_for_timeout(200); pg.locator('#change-panel').screenshot(path=out+'/19_change_econ.png'); pg.close()
+    # Change Over Time panel removed from the page (Dec 2026); test7 still checks its numbers
     pg=setup(b,{'width':1280,'height':720}); load(pg); pg.screenshot(path=out+'/20_projector_1280x720_top.png')
     pg.locator('section.cube-panel').scroll_into_view_if_needed(); pg.screenshot(path=out+'/21_projector_cube.png'); pg.close()
     pg=setup(b,{'width':390,'height':844},True); load(pg); pg.screenshot(path=out+'/22_phone_full.png',full_page=True)

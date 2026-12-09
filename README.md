@@ -85,6 +85,7 @@ python tests/test7.py index.html data/demo25_coded.json data/wave2.json /tmp   #
 python tests/test8.py index.html data/demo25_coded.json /tmp          # click a dot to open its story
 python tests/test6.py index.html data/demo25_coded.json /tmp          # loading waves end to end
 python tests/test10.py index.html data/demo25_coded.json              # app opens with the Carmel demo loaded and labelled
+python tests/test11.py index.html data/demo25_coded.json              # hidden waves (Carmel Wave 2) stay out of the app
 python tests/screenshots.py                                          # screenshots of every panel at three sizes
 ```
 
