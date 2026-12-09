@@ -280,7 +280,7 @@
     transition: left .5s cubic-bezier(.4,0,.2,1), top .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1), background .3s, opacity .2s;
   }
   .marker:hover{ opacity:1; }
-  .panel[hidden]{ display:none !important; }
+  .panel[hidden], #analyze-btn[hidden]{ display:none !important; }
   .marker.unplaced{ background:transparent !important; border:2px dashed currentColor; }
   .marker.centroid{
     width:30px; height:30px; margin:-15px 0 0 -15px; opacity:1;
@@ -948,7 +948,7 @@
         <input type="text" id="community-name" class="community-input" placeholder="e.g. Riverside Heights, or a specific neighborhood, county, or constituency">
       </section>
 
-      <section class="panel workflow-step profile-step" hidden>
+      <section class="panel workflow-step profile-step">
         <p class="step-kicker">2 · Listen to residents</p>
         <div class="panel-head">
           <h2>Add an Individual Profile</h2>
@@ -983,12 +983,12 @@
         </details>
         <p class="privacy-note">Use fictional or archetypal residents where possible. If describing a real person, avoid identifying details unless you have a legitimate basis for holding that data.</p>
 
-        <button class="btn-primary" id="analyze-btn" disabled>Add Profile to Community</button>
+        <button class="btn-primary" id="analyze-btn" disabled hidden>Add Profile to Community</button>
         <div class="error" id="error-box"></div>
       </section>
 
       <section class="panel workflow-step roster-panel">
-        <p class="step-kicker">2 · Build the evidence base</p>
+        <p class="step-kicker">3 · Build the evidence base</p>
         <div class="panel-head">
           <h2>Resident Roster</h2>
           <div class="panel-head-actions">

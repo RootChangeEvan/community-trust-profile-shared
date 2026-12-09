@@ -52,9 +52,9 @@ with sync_playwright() as pw:
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     vis = pg.evaluate("document.body.innerText")
     check('no trust mechanisms anywhere on screen', 'mechanism' not in vis.lower(), [l for l in vis.split('\n') if 'mechanism' in l.lower()][:3])
-    check('Add Profile panel hidden', pg.locator('section.profile-step').is_hidden() and pg.locator('#analyze-btn').is_hidden())
+    check('Add Profile form shown, its button hidden', pg.locator('section.profile-step').is_visible() and pg.locator('#analyze-btn').is_hidden())
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
-    gopts = pg.locator('#bg-entry-grid select[data-bg-new="gender"] option').all_inner_texts()
+    gopts = pg.locator('#bg-entry-grid select[data-bg-new="gender"] option').all_text_contents()
     check('gender options', gopts == ['Not stated', 'Woman', 'Man', 'Non-binary', 'Transgender woman', 'Transgender man', 'Genderqueer or gender non-conforming', 'Two-Spirit', 'Prefer to self-describe…'], gopts)
     gchips = [re.sub(r'\s*\d+$', '', t) for t in pg.locator('.bgx-card', has=pg.locator('h4', has_text='Gender')).locator('.bgx-chip').all_inner_texts()]
     check('gender chips in Explore', 'Non-binary' in gchips and 'Prefer to self-describe' in gchips and gchips[-1].startswith('Not stated'), gchips)
