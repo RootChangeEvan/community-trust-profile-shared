@@ -1,0 +1,1833 @@
+{
+ "schema": "community-trust-profile-v6-waves",
+ "communityName": "Carmel",
+ "profiles": [
+  {
+   "id": "r1",
+   "panelCode": "CAR-P01",
+   "name": "Rosa, school cafeteria manager",
+   "desc": "Six months on, something happened I didn't expect. The county put the bond spending on a website, every month, and they held a meeting at Bayview with an interpreter. A supervisor stood up and said the kitchen money had been moved, and that was wrong, and that it's in next year's budget. They showed the line in the budget. I took the flyer off my refrigerator. I'll put it back if the kitchen doesn't get built.\n\nRent went up again, though. My son moved back in with me. Prices keep going and nobody at that meeting could say anything about that.\n\nThe nurse at the clinic is still there. The police are the same. When the store on our corner was robbed, they came quickly this time, but nobody followed up.",
+   "domainScores": {
+    "public_safety": {
+     "score": 45,
+     "confidence": "medium",
+     "evidence": "Kind school officer, but slow, no-follow-up response to a neighbor's break-in",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 60,
+     "confidence": "medium",
+     "evidence": "Returns to clinic because a nurse explained medicine patiently",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 75,
+     "anchor": 75,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Kitchen restored in budget after public admission; trusts teachers",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 25,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Rent up again; adult son moved back in",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 35,
+   "spatial": 15,
+   "personaSummary": "Rosa's trust in county government moved after officials admitted the diverted bond money and showed the kitchen in the budget, though she is waiting to see it built. Rising rent keeps her economic distrust sharp.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "Supervisor admitted the bond money was moved wrongly"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Rent keeps rising faster than pay"
+    },
+    "accountability": {
+     "status": "both",
+     "evidence": "Kitchen back in the budget; robbery not followed up"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Clinic nurse still explains things in Spanish"
+    }
+   },
+   "pivotalMechanism": "candor",
+   "trustBasis": "care",
+   "trustStory": "At a bilingual meeting, a supervisor admitted the kitchen money had been moved wrongly and showed it in next year’s budget.",
+   "repairCondition": "The kitchen actually gets built, and rent stops outrunning wages.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r2",
+   "panelCode": "CAR-P02",
+   "name": "Tom, retired high school principal",
+   "desc": "Two more of my former teachers left this year, both for the same reason: rent. The county is talking about building teacher housing on district land, and I went to the hearing. It was a real hearing; they changed the plan after teachers spoke. But talk isn't a building.\n\nThe bond reporting is much better now. I can see what was spent and why. I'd give the district credit for that.\n\nMy cardiologist moved to another practice. I followed her. The sheriff's office is as solid as ever.",
+   "domainScores": {
+    "public_safety": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Deputies responded in minutes to a school threat and briefed him honestly",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "health": {
+     "score": 65,
+     "confidence": "medium",
+     "evidence": "Fully trusts cardiologist; frustrated by opaque hospital billing",
+     "anchor": 60,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 80,
+     "anchor": 75,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Public schools trusted; bond reporting now clear",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 25,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Two more teachers left over rent; housing plan only proposed",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 75,
+   "spatial": 45,
+   "personaSummary": "Tom still believes deeply in the schools and credits the district's new openness, but rising housing costs keep pulling teachers away, deepening his economic worry.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Sheriff reliable; cardiologist he followed to a new practice"
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "Bond reporting now shows what was spent and why"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Teachers priced out of the community"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Housing plan changed after teachers spoke"
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "fairness",
+   "trustBasis": "competence",
+   "trustStory": "Two more teachers left over rent, even as a teacher-housing hearing changed its plan after teachers spoke.",
+   "repairCondition": "Teacher housing gets built, not just discussed.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r4",
+   "panelCode": "CAR-P04",
+   "name": "Hank, cattle rancher",
+   "desc": "The clinic in town opened back up two days a week. They hired a woman from the valley, Lupe, to help people get appointments and rides. My wife saw the doctor there for her follow-up and didn't have to make the fifty-minute drive. That counts for something.\n\nWater rules haven't changed, and nobody from Sacramento has come out here. Feed is still high. The packers still set the price.\n\nThe deputy came faster this time when somebody cut my fence. Still no arrest. The volunteer fire company is the same good people.",
+   "domainScores": {
+    "public_safety": {
+     "score": 50,
+     "anchor": 50,
+     "confidence": "medium",
+     "evidence_status": "mixed",
+     "evidence": "Deputy came faster; still no arrest; trusts volunteer firefighters",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 60,
+     "anchor": 60,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Clinic reopened two days a week with a local navigator",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 50,
+     "confidence": "low",
+     "evidence": "Grandkids seem fine at valley school; no strong opinion stated",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "economic_opportunity": {
+     "score": 45,
+     "confidence": "medium",
+     "evidence": "Trusts local banker; packer consolidation and feed costs erode confidence",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 35,
+   "spatial": 30,
+   "personaSummary": "Hank's view of health care improved after the town clinic reopened with a local navigator, while his distrust of distant regulators and concentrated markets is unchanged.",
+   "mechanisms": {
+    "competence": {
+     "status": "both",
+     "evidence": "Deputy faster, still no arrest"
+    },
+    "candor": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Packers set prices; feed still high"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "violated",
+     "evidence": "Still no say on water rules"
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Clinic reopened with a valley navigator"
+    }
+   },
+   "pivotalMechanism": "care",
+   "trustBasis": "care",
+   "trustStory": "The town clinic reopened two days a week with a local navigator, so his wife’s follow-up was close to home.",
+   "repairCondition": "Keep the clinic open, and let ranchers help write the water rules.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r6",
+   "panelCode": "CAR-P06",
+   "name": "Marisol, farmworker and mother of three",
+   "desc": "The clinic has a promotora now, Lupe. She speaks Spanish and she sat with me and explained the bill from before. It was a mistake. They took it away. When my daughter had an ear infection, Lupe made the appointment and the doctor used an interpreter in the room, not on a phone.\n\nThe sheriff has a new deputy who speaks Spanish and came to our church. He said they do not ask about papers when you report a crime. Some people believe him. I am still careful.\n\nThe smoke came again in September. This time the county sent a text in Spanish. The foreman still decided when we stopped.\n\nThe work pays the same. The contractor still pays late.",
+   "domainScores": {
+    "public_safety": {
+     "score": 35,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Spanish-speaking liaison visited church; still cautious; smoke alert came",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Navigator fixed a wrong bill; in-person interpreter",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 65,
+     "confidence": "high",
+     "evidence": "Teacher called in Spanish, arranged tutor; trusts school communications",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 35,
+     "confidence": "medium",
+     "evidence": "Piece-rate pay insufficient; contractor sometimes pays late",
+     "anchor": 40,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "public_safety",
+   "infoLevel": 30,
+   "spatial": 10,
+   "personaSummary": "Marisol's trust in the clinic rose after a Spanish-speaking navigator fixed a wrongful bill and made care understandable. She is cautiously testing a new sheriff's liaison while her pay and working conditions are unchanged.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "Navigator explained the old bill, which was a mistake"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Piece rate unchanged; contractor still pays late"
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "The wrongful bill was taken away"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Interpreter in the room, not on a phone"
+    },
+    "care": {
+     "status": "both",
+     "evidence": "Spanish smoke alert came; foreman still decides"
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "care",
+   "trustStory": "A Spanish-speaking clinic navigator found that her six-hundred-dollar bill was a mistake and had it removed.",
+   "repairCondition": "Warnings and care in Spanish keep coming, and reporting a crime stays safe.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r7",
+   "panelCode": "CAR-P07",
+   "name": "Gary, hardware store owner",
+   "desc": "The city finally put all the permits at one counter. I needed a sign permit in the spring and it took nine days. One person handled it start to finish and gave me her direct line. I told her that was the first time in twenty years I didn't want to throw something at City Hall.\n\nI still think the big developers get treated differently. But this was a real change and I'll say so.\n\nBusiness is flat. The credit union is still there for me. The police were good again when someone tried the back door.",
+   "domainScores": {
+    "public_safety": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Officer arrived in ten minutes after his window was smashed and stayed",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "health": {
+     "score": 50,
+     "confidence": "low",
+     "evidence": "Annual doctor visits; no strong feelings about health system",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "education": {
+     "score": 50,
+     "confidence": "low",
+     "evidence": "Kids graduated long ago and turned out fine; little current contact",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "economic_opportunity": {
+     "score": 65,
+     "anchor": 60,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Permit took nine days with one named contact; credit union still backs him",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 45,
+   "spatial": 25,
+   "personaSummary": "Gary's trust in local government rose after permits were consolidated into one counter with a named contact, though he still suspects favoritism toward large developers.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "One counter handled his permit in nine days"
+    },
+    "candor": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "fairness": {
+     "status": "both",
+     "evidence": "Process fairer for him; developers still favored"
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "One person owned his permit and gave her direct line"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Credit union and police still show up"
+    }
+   },
+   "pivotalMechanism": "accountability",
+   "trustBasis": "care",
+   "trustStory": "His sign permit took nine days at the new single counter, handled start to finish by one person.",
+   "repairCondition": "Keep one office accountable, and apply the same speed to everyone.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r9",
+   "panelCode": "CAR-P09",
+   "name": "Jerome, transit bus driver and union representative",
+   "desc": "We got the contract. It took a strike vote to get there, but the scheduling rules are written down now, with limits on split shifts. I'll believe management when the next schedule comes out and matches the contract. So far it does.\n\nPatrols on my route still come and go. A driver was spit on last month and the transit police didn't show for forty minutes.\n\nMy doctor and the diabetes program are still good. I'm down thirty pounds now.",
+   "domainScores": {
+    "public_safety": {
+     "score": 25,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Transit police took forty minutes after a driver was assaulted",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 65,
+     "confidence": "high",
+     "evidence": "Doctor caught diabetes early; program produced real results",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 50,
+     "confidence": "medium",
+     "evidence": "Niece has had both good and bad teachers",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 45,
+     "anchor": 40,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Contract wins scheduling protections; trusts it only on paper",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 55,
+   "spatial": 35,
+   "personaSummary": "Jerome's trust in his employer rose modestly once scheduling protections were written into a contract, while his confidence in transit police has not recovered.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Diabetes program working"
+    },
+    "candor": {
+     "status": "both",
+     "evidence": "Schedules now match the contract; past spin remembered"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "violated",
+     "evidence": "Transit police slow after an assault on a driver"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Union won written scheduling protections"
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "voice",
+   "trustStory": "After a strike vote, the union won scheduling protections written into the contract, and so far schedules match it.",
+   "repairCondition": "Management keeps honoring the contract, and patrols actually show up.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r10",
+   "panelCode": "CAR-P10",
+   "name": "Karen, homeschooling parent",
+   "desc": "Nothing has changed for us. We're still homeschooling and it's going well. I heard the district now posts reading scores online. I looked; the numbers aren't great, which tells me what I already thought.\n\nThe board did start a follow-up form after public comment. I filled it out. I got an email saying my comment was received. That's it.\n\nThe sheriff is still the one official who calls me back.",
+   "domainScores": {
+    "public_safety": {
+     "score": 70,
+     "confidence": "medium",
+     "evidence": "Sheriff accessible and came to speak to her homeschool co-op",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 25,
+     "confidence": "high",
+     "evidence": "Pediatrician dismissed vaccine reaction; switched to naturopath",
+     "anchor": 25,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "high"
+    },
+    "education": {
+     "score": 25,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Comment form produced only an automated reply; still homeschooling",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 60,
+     "confidence": "medium",
+     "evidence": "Steady household income; deliberately supports trusted local businesses",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "education",
+   "infoLevel": 25,
+   "spatial": 40,
+   "personaSummary": "Karen remains withdrawn from the district and medical establishment; new district transparency confirmed her concerns rather than easing them.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "both",
+     "evidence": "District posts scores; they confirm her concerns"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "Sheriff still calls her back"
+    },
+    "voice": {
+     "status": "violated",
+     "evidence": "Comment form produced only an automated receipt"
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "accountability",
+   "trustStory": "The board added a follow-up form for public comment; she filled it out and got only an automated receipt.",
+   "repairCondition": "A real person responds to parents’ concerns.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r11",
+   "panelCode": "CAR-P11",
+   "name": "Daniel, software engineer working remotely",
+   "desc": "The district did it. There's a dashboard now with reading outcomes by grade and school, updated each term. Our school's third-grade numbers aren't great, but they're published, and there's a plan attached with a date to check back. That's what I wanted.\n\nWe've started to meet people. I joined the parent advisory group, which is how I learned the class size problem is about state funding, not the principal.\n\nPolice and the pediatrician are as good as before.",
+   "domainScores": {
+    "public_safety": {
+     "score": 70,
+     "confidence": "medium",
+     "evidence": "Police publish data and responded same day to a car break-in",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 70,
+     "confidence": "medium",
+     "evidence": "Responsive pediatrician, good insurance; aware of his privilege",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 65,
+     "anchor": 60,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "District publishes reading outcomes each term with a plan",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 65,
+     "confidence": "medium",
+     "evidence": "Trusts markets as mechanisms; skeptical of tech industry claims",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "education",
+   "infoLevel": 85,
+   "spatial": 80,
+   "personaSummary": "Daniel's trust in the school district rose sharply once it published outcome data with a plan attached, and joining a parent group has given him local relationships.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Police and pediatrician still responsive"
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "District now publishes reading outcomes by grade and school"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "Published plan with a date to check back"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Parent advisory group explains the funding constraints"
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "candor",
+   "trustBasis": "candor",
+   "trustStory": "The district launched a reading-outcomes dashboard with a plan and a check-back date, which was exactly what he had asked for.",
+   "repairCondition": "Keep publishing the numbers, especially when they are bad.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r12",
+   "panelCode": "CAR-P12",
+   "name": "Beatrice, retired librarian",
+   "desc": "Two good things. The police department set up an elder-fraud desk, and a detective came to the library to teach us what scam calls sound like. She gave us a number to call. And my friend who lost twelve thousand dollars got most of it back after the state changed the rules on bank reimbursements.\n\nMy own bank still charged me that card fee and never explained the leak. So I moved my account to the credit union.\n\nThe doctor is the same. I still check everything against two sources.",
+   "domainScores": {
+    "public_safety": {
+     "score": 60,
+     "anchor": 60,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Police elder-fraud desk taught seniors and gave a direct number",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 70,
+     "confidence": "high",
+     "evidence": "Twenty-year internist relationship; always explains",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "education": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Decades of observing dedicated teachers through library homework help",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 45,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Friend reimbursed under new rule; she moved banks after unexplained leak",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 85,
+   "spatial": 50,
+   "personaSummary": "Beatrice's sense of being unprotected eased after police created an elder-fraud desk and a friend recovered scam losses, though she moved her own account after her bank never explained a data leak.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Detective taught seniors to spot scam calls"
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "Her bank never explained the leak"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "both",
+     "evidence": "Friend reimbursed; her own bank never owned it"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Elder-fraud desk gave them a number to call"
+    }
+   },
+   "pivotalMechanism": "accountability",
+   "trustBasis": "candor",
+   "trustStory": "Police set up an elder-fraud desk and a detective came to teach seniors, while her own bank never explained its leak.",
+   "repairCondition": "Banks own their failures the way the new fraud desk owns the problem.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r14",
+   "panelCode": "CAR-P14",
+   "name": "Shauna, home health aide and single mother",
+   "desc": "The agency cut my hours from forty to thirty-two. They said the county reimbursement rate dropped. Maybe it did, but they still bill the families the same. I picked up weekend shifts at a care home to make it up. I see my son less.\n\nHis teacher is still the best thing in our life. She stays late on Thursdays so I can come by after work.\n\nThe police put more patrols on our street after the shooting. Things are quieter. I still keep him in after dark, but I let him play out front in the afternoon now.",
+   "domainScores": {
+    "public_safety": {
+     "score": 40,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "More patrols after the shooting; street quieter",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 40,
+     "confidence": "medium",
+     "evidence": "Some nurses wonderful, others rush; can’t find Medi-Cal dentist",
+     "anchor": 40,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 70,
+     "anchor": 75,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Teacher stays late on Thursdays so she can visit",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 15,
+     "anchor": 10,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Hours cut to thirty-two while agency bills families the same",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 30,
+   "spatial": 20,
+   "personaSummary": "Shauna's economic strain deepened after her agency cut her hours while billing the same, though more patrols on her street have eased her fear somewhat.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Extra patrols made the street quieter"
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "Agency blames the county rate and shows nothing"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Hours cut while the agency bills the same"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Teacher stays late so she can come by"
+    }
+   },
+   "pivotalMechanism": "fairness",
+   "trustBasis": "care",
+   "trustStory": "Her agency cut her hours from forty to thirty-two, blaming the county rate, while still billing families the same.",
+   "repairCondition": "Pay and billing are transparent, so she can see where the money goes.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r15",
+   "panelCode": "CAR-P15",
+   "name": "Ruth, pastor of a small Baptist congregation",
+   "desc": "Something has started to move. The district adopted a restorative discipline pilot at the middle school, and they asked two of our parents to sit on the planning team. Suspensions at that school are down this semester. It's one school, and it's a pilot, but they acted on the numbers I brought.\n\nThe new police chief kept coming back. She meets with us monthly now. Stops of our young men haven't changed much yet.\n\nThe food pantry line is longer again.",
+   "domainScores": {
+    "public_safety": {
+     "score": 45,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Chief meets monthly; stops not yet changed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 60,
+     "confidence": "medium",
+     "evidence": "Hosted successful vaccine clinic with trusted physician",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Restorative pilot with congregation parents on planning team",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 35,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Pantry line longer again",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "education",
+   "infoLevel": 70,
+   "spatial": 35,
+   "personaSummary": "Pastor Ruth's trust in the district rose after it adopted a restorative pilot with parents from her congregation on the planning team, though she wants to see it reach every school.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "fairness": {
+     "status": "both",
+     "evidence": "Suspensions down at the pilot school; disparities elsewhere"
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "District acted on the numbers she brought"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Parents from her church on the planning team"
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Chief keeps coming back monthly"
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "care",
+   "trustStory": "The district adopted a restorative discipline pilot and put two parents from her congregation on the planning team.",
+   "repairCondition": "Expand the pilot to every school, with families still at the table.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r19",
+   "panelCode": "CAR-P19",
+   "name": "Ingrid, retired bank executive",
+   "desc": "I have to say, the bond reporting turned around. Since the spring, every change order is posted with a reason, a cost, and who approved it. The forty-percent overrun got a full accounting at a public meeting, and the contractor gave back part of the fee. That's how it should work.\n\nI'm still on the oversight committee. We're arguing about the right things now.\n\nHealth and public safety, nothing new; both still excellent.",
+   "domainScores": {
+    "public_safety": {
+     "score": 75,
+     "confidence": "medium",
+     "evidence": "Clear, well-timed wildfire evacuation orders; no negative experiences",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Excellent cancer treatment; trusts health system",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 65,
+     "anchor": 60,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Change orders posted with reason, cost and approver; overrun accounted for",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 80,
+     "confidence": "high",
+     "evidence": "Career banker; views financial institutions as sound and well regulated",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "education",
+   "infoLevel": 85,
+   "spatial": 75,
+   "personaSummary": "Ingrid's trust in the school district recovered substantially once bond change orders were documented publicly and an overrun was fully accounted for.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Health care and evacuation planning still excellent"
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "Every change order posted with a reason"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "Overrun fully accounted for; contractor refunded part"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "accountability",
+   "trustBasis": "competence",
+   "trustStory": "After the overrun, every bond change order was posted with reason, cost and approver, and the contractor refunded part of the fee.",
+   "repairCondition": "Keep the reporting at this standard after the attention fades.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r20",
+   "panelCode": "CAR-P20",
+   "name": "Tasha, special education teacher",
+   "desc": "It's worse. The district hired a consultant to \"streamline\" special education services, and the first thing they did was reduce aide hours across the board. I had two students lose aides this fall. The state complaint from last year was resolved in the family's favor, and the district still hasn't changed the practice.\n\nThe restorative pilot at the other middle school is good. I wish they'd done something like that for us.\n\nRent went up again. My partner and I are looking at jobs in Sacramento.",
+   "domainScores": {
+    "public_safety": {
+     "score": 30,
+     "confidence": "high",
+     "evidence": "Students with disabilities had police called on them; a 12-year-old was handcuffed",
+     "anchor": 25,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 55,
+     "confidence": "medium",
+     "evidence": "School therapists great; outside agency waitlists six months",
+     "anchor": 60,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 25,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Aide hours cut district-wide after consultant review",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 30,
+     "anchor": 25,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Rent up again; considering leaving the area",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "education",
+   "infoLevel": 70,
+   "spatial": 35,
+   "personaSummary": "Tasha's distrust of the district office deepened after a consultant-led cut to aide hours, even after a state complaint went in the family's favor, and housing costs may push her out of the community.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "'Streamlining' meant cutting services"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Aide hours cut across the board"
+    },
+    "accountability": {
+     "status": "violated",
+     "evidence": "State complaint won; practice unchanged"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "both",
+     "evidence": "Restorative pilot good elsewhere; her students lost aides"
+    }
+   },
+   "pivotalMechanism": "accountability",
+   "trustBasis": "care",
+   "trustStory": "A consultant’s “streamlining” cut aide hours district-wide; two of her students lost aides even after a state complaint was won.",
+   "repairCondition": "The district follows the rulings and honors students’ legal entitlements.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r23",
+   "panelCode": "CAR-P23",
+   "name": "Eli, hotel housekeeper",
+   "desc": "They cut more hours at the resort. Now some of us are on call, and they text us the night before if we work. I lost almost a day a week. They said it was the season. It wasn't the season last year.\n\nThe union is trying to organize us. I signed the card. My sister-in-law signed too.\n\nThe clinic has a new navigator who called me about my blood pressure check. That surprised me. My daughter's counselor is still helping her with college.",
+   "domainScores": {
+    "public_safety": {
+     "score": 35,
+     "confidence": "low",
+     "evidence": "Assault on coworker kept from police; doubts anyone would protect workers",
+     "anchor": 40,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "health": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Clinic navigator called her about a blood pressure check",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 60,
+     "confidence": "medium",
+     "evidence": "Counselor helped daughter into university summer program",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 15,
+     "anchor": 10,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "More hours cut; on-call scheduling by text",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 40,
+   "spatial": 20,
+   "personaSummary": "Eli's economic distrust deepened after the resort cut more hours and moved housekeepers to on-call schedules; she has turned to union organizing, while a clinic navigator has improved her view of health care.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "'Seasonal' cuts that were not seasonal"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Lost nearly a day a week; on-call by text"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "both",
+     "evidence": "Never consulted; now organizing a union"
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Clinic navigator called her; counselor still helps her daughter"
+    }
+   },
+   "pivotalMechanism": "fairness",
+   "trustBasis": "candor",
+   "trustStory": "The resort cut more hours and put housekeepers on call by text the night before, calling it seasonal when it was not.",
+   "repairCondition": "Stable schedules, an honest reason for changes, and a voice through a union.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r24",
+   "panelCode": "CAR-P24",
+   "name": "Megan, county public health epidemiologist",
+   "desc": "The department is rebuilding. We started publishing our forecasts with the uncertainty ranges right on the front page, plain language, and the board agreed to stop editing the caveats out. It took a public fight. Our budget was restored after the clinic reopenings showed results.\n\nThe flood season was quiet. Our emergency operations team ran two drills with the schools.\n\nI'm still careful about what reaches the press conference, but I'm less cynical than I was.",
+   "domainScores": {
+    "public_safety": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Saw the emergency operations center run well during floods",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "health": {
+     "score": 80,
+     "anchor": 75,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Forecasts now published with uncertainty; budget restored",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "education": {
+     "score": 65,
+     "confidence": "medium",
+     "evidence": "Superintendent partnered closely; teachers heroic during pandemic",
+     "anchor": 60,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 50,
+     "confidence": "low",
+     "evidence": "Comfortable but sees economic gradients in health data",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "health",
+   "infoLevel": 95,
+   "spatial": 80,
+   "personaSummary": "Megan's trust in how public health science is communicated recovered after the board agreed to publish forecasts with their uncertainty intact and restored her department's budget.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Emergency operations drills with schools"
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "Forecasts published with uncertainty intact"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "Budget restored after clinic results"
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "candor",
+   "trustBasis": "candor",
+   "trustStory": "After a public fight, the board agreed to publish health forecasts with their uncertainty intact and restored the department’s budget.",
+   "repairCondition": "Leaders keep the caveats in, even when the news is unwelcome.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r25",
+   "panelCode": "CAR-P25",
+   "name": "Charlie, nail salon owner",
+   "desc": "The county started an interpreter phone line in Vietnamese. When I had the follow-up for my stomach, the clinic used it, and for the first time I understood what the doctor said. The insurance still denied one test, but the navigator helped me appeal and we won.\n\nThe police started a walking patrol near the shops after our association asked. My mother walks to the store again.\n\nThe school is still wonderful. My daughter got into Davis like her brother.",
+   "domainScores": {
+    "public_safety": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Walking patrol added after business association asked",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Vietnamese interpreter line; navigator won an insurance appeal",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 75,
+     "confidence": "high",
+     "evidence": "Teachers pushed both kids; school helped with aid forms",
+     "anchor": 75,
+     "evidence_status": "directional",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "low"
+    },
+    "economic_opportunity": {
+     "score": 50,
+     "confidence": "medium",
+     "evidence": "Pandemic loan saved business, but bank initially refused",
+     "anchor": 50,
+     "evidence_status": "mixed",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "health",
+   "infoLevel": 45,
+   "spatial": 30,
+   "personaSummary": "Charlie's trust in health care rose once a Vietnamese interpreter line and a navigator made care understandable, and a walking patrol requested by her business association eased her fear for her mother.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "For the first time she understood what the doctor said"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "affirmed",
+     "evidence": "Navigator helped her win an insurance appeal"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Police added a patrol after the association asked"
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Her mother walks to the store again"
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "care",
+   "trustStory": "With a new Vietnamese interpreter line and a navigator, she understood her doctor for the first time and won an insurance appeal.",
+   "repairCondition": "Keep interpreters and navigators available, and keep listening to the association.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r26",
+   "panelCode": "CAR-P26",
+   "name": "Rafael, farmworker crew leader",
+   "desc": "I run a crew of twelve in the strawberry fields. I've done this for eleven years. The workers trust me because I don't lie to them about the pay or the hours.\n\nThis fall the heat was bad, and the state rules say we stop at a certain temperature. The county sent texts in Spanish, which is new. But the grower wanted to finish the field. I stopped my crew anyway and the grower was angry. Nobody from the state came to check.\n\nThe sheriff has a new deputy who speaks Spanish. He gave me his card. I haven't called him. People still worry. One man on my crew got a ticket for a broken taillight and was asked where he lives. Maybe it means nothing.\n\nThe clinic in town is better now. The navigator helped two of my workers.\n\nMy kids are in school here and they are doing well.\n\nI get news from the radio and from the other crew leaders. We have a WhatsApp group.",
+   "domainScores": {
+    "public_safety": {
+     "score": 35,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Has the new deputy’s card but has not called; crew still wary",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 60,
+     "anchor": 60,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Navigator helped two workers",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 60,
+     "anchor": 60,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Kids doing well in local schools",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 30,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Grower pushed crew to work in heat; no state check",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "public_safety",
+   "infoLevel": 40,
+   "spatial": 10,
+   "personaSummary": "Rafael is a protective crew leader whose trust depends on who enforces rules in the fields; he values new Spanish-language outreach but is not yet ready to rely on the sheriff.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Grower pushed past heat limits; nobody enforced the rule"
+    },
+    "accountability": {
+     "status": "violated",
+     "evidence": "No state inspector came"
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "County heat texts now come in Spanish"
+    },
+    "care": {
+     "status": "both",
+     "evidence": "Navigator helped workers; grower angry he stopped"
+    }
+   },
+   "pivotalMechanism": "accountability",
+   "trustBasis": "candor",
+   "trustStory": "During a heat wave he stopped his crew as the rules require; the grower was angry and no one from the state came to check.",
+   "repairCondition": "Someone actually enforces the heat rules in the fields.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r27",
+   "panelCode": "CAR-P27",
+   "name": "Joan, retired nurse and church volunteer",
+   "desc": "I was a nurse at the regional hospital for thirty-five years. Now I drive older people from my church to appointments.\n\nThe best thing that has happened this year is the clinic reopening in the valley with the navigator. I've watched people who wouldn't go to a doctor go because Lupe called them. She knows everybody's grandmother.\n\nWhat still bothers me is the billing. I sat with a woman who got three bills for one visit. The navigator fixed it, but she shouldn't have had to.\n\nThe sheriff and the fire department have always been good to our seniors.\n\nI read the paper and talk to everyone at church. I can usually tell which rumors are wrong because I know the people involved.",
+   "domainScores": {
+    "health": {
+     "score": 65,
+     "anchor": 60,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Navigator brought reluctant seniors back to care",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "public_safety": {
+     "score": 70,
+     "anchor": 75,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Sheriff and fire department good to seniors",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 50,
+     "anchor": 50,
+     "confidence": "low",
+     "evidence_status": "insufficient",
+     "evidence": "No direct evidence in the profile.",
+     "direct_evidence": false,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "economic_opportunity": {
+     "score": 45,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Seniors confused and burdened by billing",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "health",
+   "infoLevel": 70,
+   "spatial": 30,
+   "personaSummary": "Joan is a trusted health broker for older residents who credits the clinic navigator with bringing people back to care while remaining critical of confusing billing.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Thirty-five years seeing good clinical care"
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "Three bills for one visit, never explained"
+    },
+    "fairness": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Navigator calls people who would not otherwise go"
+    }
+   },
+   "pivotalMechanism": "care",
+   "trustBasis": "care",
+   "trustStory": "She watched seniors who avoided doctors return to care because the new clinic navigator called them personally.",
+   "repairCondition": "Bills that are clear the first time, so a navigator is not needed to fix them.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r28",
+   "panelCode": "CAR-P28",
+   "name": "Andre, rideshare driver",
+   "desc": "I drive for two apps, mostly evenings and airport runs. Last month one of them changed how it pays for airport trips. I found out when my weekly total dropped by a hundred and forty dollars. There was an email. It said the change would \"improve earnings opportunities.\"\n\nI don't trust the apps. I trust the other drivers. We have a group chat where we warn each other.\n\nI went back to the community college for an HVAC certificate. The instructor is great and there's a job board.\n\nThe police are fine with me. I've been pulled over once in four years.\n\nI don't go to the doctor. I don't have insurance that's worth anything.",
+   "domainScores": {
+    "economic_opportunity": {
+     "score": 20,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "App cut airport pay; weekly total down $140",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 70,
+     "anchor": 75,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "HVAC certificate program and job board",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "public_safety": {
+     "score": 55,
+     "anchor": 50,
+     "confidence": "low",
+     "evidence_status": "directional",
+     "evidence": "Few police contacts; no problems",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 40,
+     "anchor": 40,
+     "confidence": "low",
+     "evidence_status": "directional",
+     "evidence": "Avoids doctors; inadequate insurance",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 50,
+   "spatial": 40,
+   "personaSummary": "Andre distrusts the platforms that set his pay and relies on fellow drivers; he is investing in a trade certificate at the community college as a way out.",
+   "mechanisms": {
+    "competence": {
+     "status": "affirmed",
+     "evidence": "Instructor and job board at the college"
+    },
+    "candor": {
+     "status": "violated",
+     "evidence": "Pay cut described as 'improving earnings opportunities'"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Pay changed with no say"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "absent",
+     "evidence": ""
+    }
+   },
+   "pivotalMechanism": "candor",
+   "trustBasis": "competence",
+   "trustStory": "An app cut his airport pay without warning and called it an 'earnings opportunity'; he lost $140 that week.",
+   "repairCondition": "Pay changes explained in advance, in plain numbers.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r29",
+   "panelCode": "CAR-P29",
+   "name": "Sofia, first-year teacher",
+   "desc": "I started teaching fourth grade at Bayview in August. I love it. The other teachers took me in, and the principal visits my room every week.\n\nI commute fifty minutes each way because I can't afford anything closer. I've heard about the teacher housing plan. If it doesn't happen, I don't know if I can stay more than two years.\n\nI like that the district publishes reading data now. My class's numbers will be on there. That's scary, but fair.\n\nI'm on my parents' health insurance until I'm twenty-six.\n\nI get my news from Instagram and from my teacher friends. I try to check things that sound too extreme.",
+   "domainScores": {
+    "education": {
+     "score": 75,
+     "anchor": 75,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Principal visits weekly; values published reading data",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 30,
+     "anchor": 25,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Fifty-minute commute; cannot afford local rent",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 50,
+     "anchor": 50,
+     "confidence": "low",
+     "evidence_status": "insufficient",
+     "evidence": "No direct evidence in the profile.",
+     "direct_evidence": false,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    },
+    "public_safety": {
+     "score": 50,
+     "anchor": 50,
+     "confidence": "low",
+     "evidence_status": "insufficient",
+     "evidence": "No direct evidence in the profile.",
+     "direct_evidence": false,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    }
+   },
+   "focusDomain": "economic_opportunity",
+   "infoLevel": 60,
+   "spatial": 40,
+   "personaSummary": "Sofia is an early-career teacher who trusts her school and welcomes the district's transparency, but housing costs may decide whether she stays.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "affirmed",
+     "evidence": "District publishes reading data, including her class"
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Cannot afford to live where she teaches"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Colleagues took her in; principal visits weekly"
+    }
+   },
+   "pivotalMechanism": "fairness",
+   "trustBasis": "care",
+   "trustStory": "A first-year teacher who loves her school commutes fifty minutes each way because she cannot afford rent nearby.",
+   "repairCondition": "Teacher housing gets built before she has to leave.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  },
+  {
+   "id": "r30",
+   "panelCode": "CAR-P30",
+   "name": "Hoa, business association coordinator",
+   "desc": "I coordinate the Vietnamese business association. Most of our members own nail salons, restaurants, and small shops.\n\nLast spring our members were afraid for their parents after the attacks on Asian elders in the news. We asked the police for a walking patrol and they said yes. The officer learned some Vietnamese words. Our parents feel safer walking now.\n\nThe county interpreter line has also helped many members at the clinic.\n\nThe banks are still hard. Two members were turned down for loans even with good records, then approved after we helped them reapply.\n\nI trust the people in our association and our temple. I read Vietnamese news and the local paper.",
+   "domainScores": {
+    "public_safety": {
+     "score": 65,
+     "anchor": 60,
+     "confidence": "high",
+     "evidence_status": "directional",
+     "evidence": "Police added the walking patrol the association asked for",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "health": {
+     "score": 60,
+     "anchor": 60,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "County interpreter line helping members at the clinic",
+     "direct_evidence": true,
+     "behavioral_evidence": false,
+     "generalization_risk": "medium"
+    },
+    "economic_opportunity": {
+     "score": 40,
+     "anchor": 40,
+     "confidence": "medium",
+     "evidence_status": "directional",
+     "evidence": "Members denied loans until association helped reapply",
+     "direct_evidence": true,
+     "behavioral_evidence": true,
+     "generalization_risk": "medium"
+    },
+    "education": {
+     "score": 50,
+     "anchor": 50,
+     "confidence": "low",
+     "evidence_status": "insufficient",
+     "evidence": "No direct evidence in the profile.",
+     "direct_evidence": false,
+     "behavioral_evidence": false,
+     "generalization_risk": "high"
+    }
+   },
+   "focusDomain": "public_safety",
+   "infoLevel": 60,
+   "spatial": 35,
+   "personaSummary": "Hoa is a community broker whose trust grew when police and the county responded to her association's requests, while banks remain a barrier for members.",
+   "mechanisms": {
+    "competence": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "candor": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "fairness": {
+     "status": "violated",
+     "evidence": "Members denied loans until the association stepped in"
+    },
+    "accountability": {
+     "status": "absent",
+     "evidence": ""
+    },
+    "voice": {
+     "status": "affirmed",
+     "evidence": "Police acted on the association’s request"
+    },
+    "care": {
+     "status": "affirmed",
+     "evidence": "Officer learned Vietnamese words; elders walk again"
+    }
+   },
+   "pivotalMechanism": "voice",
+   "trustBasis": "care",
+   "trustStory": "When her association asked for a walking patrol to protect elders, the police said yes and the officer learned some Vietnamese.",
+   "repairCondition": "Banks treat members the way police now respond to the association.",
+   "humanReview": {
+    "status": "unreviewed",
+    "note": "",
+    "reviewedAt": null
+   }
+  }
+ ]
+}

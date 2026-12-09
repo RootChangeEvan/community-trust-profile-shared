@@ -1,0 +1,110 @@
+# Community Trust Profile (the Trust Cube)
+
+A single-file web app that supports Root Change's Certified Public Trust Accountant (CPTA) work. CPTAs collect residents' stories about trust and distrust, code each story, look for patterns and fault lines, and help a local coalition frame a priority trust issue. The coalition then moves to deliberation and lean experiments.
+
+- **Live app:** https://rootchangeevan.github.io/community-trust-profile-shared/
+- **The whole app is `index.html`.** There is no build step. Open it in a browser and it runs.
+- **Current version:** rev9.1 (December 2026).
+
+> **Demo data only.** The Carmel stories and their background values are invented. Do not enter real residents' stories until the Tier 1 privacy items in `docs/ui-review/privacy.md` are done (sign-in, consent, public labels instead of names, minimum group sizes).
+
+## What the app does
+
+| Panel | What it shows |
+| --- | --- |
+| Community | Load the Carmel demo or a saved community and wave from Supabase |
+| Add an Individual Profile | Paste a story; the AI codes it. Optional background of the storyteller |
+| Resident Roster | Every story, its coding, human review and editable background |
+| Community Trust Map | The 3D cube. Click any dot to open the story card |
+| Trust by Domain | Average and spread of trust in each domain |
+| Trust Mechanisms | Which of six mechanisms each story shows broken or earned |
+| Fault Lines | Where residents split (low vs high trust) and what separates them |
+| Explore by Background | Filter by storyteller background; computed pattern summary; story list |
+| Community Field Hypothesis | AI synthesis of the wave |
+| Validate and Revise | Record what field checks found |
+| Change Over Time | Compare two waves: whole community and returning residents |
+
+## The coding scheme
+
+- **Four domains** (in this order everywhere): Public Safety `#A6432F`, Health `#3F6E5B`, Education `#5C7FB8`, Economic Opportunity `#B8863F`. Each story gets a 0-100 trust score per domain and one focus domain.
+- **Cube axes**
+  - X, spatial scope (0-100): Hyper-local < 20, Local / county < 45, Regional < 65, National 65-100.
+  - Y, information discernment (0-100): Low < 30, Mixed < 70, High. **Under review:** likely to be renamed to how trust gets checked, "by relationship to by record". See Open decisions.
+  - Z, the focus domain: four compartments with no order.
+- **Six mechanisms:** competence, candor, fairness, accountability, voice, care. Each is absent, violated (shown as "broken"), affirmed ("earned") or both. Each story also has a pivotal mechanism, a trust basis, a short trust story (event) and a repair condition.
+- **Fault lines:** domain divides compare residents scoring 40 or below with those at 60 or above. Mechanism divides compare broken and earned, with at least two residents on each side.
+- **Change over time:** a resident has moved if they shift 10 points or more. A group change is "likely real" only if it is at least 5 points and more than twice its standard error. The community view uses everyone in each wave; the panel view uses only matched residents (panel codes such as `CAR-P01`).
+- **Background (nine variables, coarse categories):** age band, gender, area, years here, work, children at home, own or rent, main language, education. "Not stated" is always allowed. Background must be **asked of the resident, never inferred by the AI.** The demo values were inferred from the story text and are flagged `inferred`.
+- **Small groups:** no pattern sentence or AI summary below 3 stories, and a caution below 5. The review recommends raising this to 5 (10 in public meetings).
+
+## Data: Supabase
+
+- **Project:** `community-trust-profile`, URL `https://lqlxszrjmmnjpmvamete.supabase.co`, in its own organization "The Community Trust Profile" (Free plan).
+- **Tables:** `ctp_communities`, `ctp_waves`, `ctp_profiles`.
+- **Access:** row-level security is on. Anyone can read communities marked `is_demo`, and nothing else. Nobody can write through the public API. The app is read-only; there is no save-to-database path yet.
+- **Key:** the app holds the publishable key only. It is designed to be public. Never commit a secret or service-role key.
+- **Rebuild from scratch:** run `supabase/setup_and_demo_data.sql` in the SQL Editor of an empty project. It creates the tables, rules and the demo (1 community, 2 waves, 46 stories), then checks the result against checksums of the original data.
+- **Free plan:** the project pauses after about a week without use. Restore it with one click in the dashboard; no data is lost.
+
+## AI
+
+The app calls Claude through a Supabase Edge Function proxy owned by a colleague (`sxeidzrnhujibzfvtnrh.supabase.co/functions/v1/anthropic-proxy`), via `callClaude(context, prompt, maxTokens)`, which returns parsed JSON. The proxy currently has no sign-in and no rate limit.
+
+Prompt rules already in place:
+
+- The AI treats computed numbers as given.
+- It describes only changes that clear the noise rule.
+- It grounds explanations in residents' own stories.
+- It must not attribute views to demographics or stereotype.
+
+## Files
+
+| Path | What it is |
+| --- | --- |
+| `index.html` | The app (rev9.1). This is what GitHub Pages serves |
+| `supabase/setup_and_demo_data.sql` | Tables, access rules and demo data for a new project |
+| `data/demo25_coded.json` | Wave 1: 25 coded Carmel stories |
+| `data/wave2.json` | Illustrative Wave 2: 21 stories, 16 returning residents |
+| `data/background.py` | Demo background values for each story |
+| `data/mech_codes.py`, `data/wave2.py` | Scripts that built the demo coding and Wave 2 |
+| `tests/` | Browser tests with Playwright (see below) |
+| `figure/` | Scripts that draw the publication figure of the cube (SVG, PNG, PDF) |
+| `docs/ui-review/` | Six role-based reviews of the interface (December 2026) |
+
+## Running the tests
+
+The tests open `index.html` in headless Chromium and replace Supabase and the AI proxy with fixed responses, so they need no network.
+
+```bash
+pip install playwright && python -m playwright install chromium
+python tests/test9.py index.html data/demo25_coded.json /tmp          # background filters and export
+python tests/test7.py index.html data/demo25_coded.json data/wave2.json /tmp   # change over time
+python tests/test8.py index.html data/demo25_coded.json /tmp          # click a dot to open its story
+python tests/test6.py index.html data/demo25_coded.json /tmp          # loading waves end to end
+python tests/screenshots.py                                          # screenshots of every panel at three sizes
+```
+
+Each test also checks its numbers against an independent Python calculation.
+
+## Working together
+
+- **Never work directly on `main`.** `main` is the live app. Make a branch (`evan/...` or `<name>/...`), push it, and open a pull request.
+- **One file means collisions.** Two people editing `index.html` at once will conflict. Agree who is changing what before starting, and keep pull requests small.
+- **Run the tests before merging.** Add or update a test for anything that changes numbers.
+- **Bump the version** in the file's title and the export `schema` string when the data shape changes.
+
+## Open decisions (December 2026)
+
+From the interface review. Evan decides these; check before building on them:
+
+1. Should the cube or a flat 2D view be the main way to read the data?
+2. Rename "information discernment" (and words like "broken") so the screens don't grade people. This also changes the coding rubric and the publication figure.
+3. Who sees residents' names: the roster only, for signed-in coders.
+4. Domain colors: Public Safety and Health are hard to tell apart for red-green color-blind viewers.
+
+## Known issues
+
+- **Wave 2 demo evidence:** 35 of its 64 domain evidence lines were copied from Wave 1. Some cite things the Wave 2 story doesn't say, for example Marisol's Education and Economic Opportunity lines. Fix these in `data/wave2.json` and in Supabase.
+- **Phone layout:** on a 390px phone the page lays out 623px wide. The one-line fix is `grid-template-columns: minmax(0,1fr)` for the grid below 900px. See `docs/ui-review/a11y.md`.
+- **Nothing is saved:** a reload loses unsaved work, and a story can't be kept if the AI call fails.
+- The full ranked list of 28 recommendations is in the review doc Evan holds; the six source reports are in `docs/ui-review/`.
