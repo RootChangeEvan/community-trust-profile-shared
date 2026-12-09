@@ -4,7 +4,7 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 
 - **Live app:** https://rootchangeevan.github.io/community-trust-profile-shared/
 - **The whole app is `index.html`.** There is no build step. Open it in a browser and it runs.
-- **Current version:** rev9.1 (December 2026).
+- **Current version:** rev10 on branch `beryl/autoload-demo` (December 2026); rev9.1 is live on `main`.
 
 > **Demo data only.** The Carmel stories and their background values are invented. Do not enter real residents' stories until the Tier 1 privacy items in `docs/ui-review/privacy.md` are done (sign-in, consent, public labels instead of names, minimum group sizes).
 
@@ -61,7 +61,7 @@ Prompt rules already in place:
 
 | Path | What it is |
 | --- | --- |
-| `index.html` | The app (rev9.1). This is what GitHub Pages serves |
+| `index.html` | The app (rev10 on this branch, rev9.1 on `main`). This is what GitHub Pages serves |
 | `supabase/setup_and_demo_data.sql` | Tables, access rules and demo data for a new project |
 | `data/demo25_coded.json` | Wave 1: 25 coded Carmel stories |
 | `data/wave2.json` | Illustrative Wave 2: 21 stories, 16 returning residents |
