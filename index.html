@@ -1413,7 +1413,7 @@
     { key:'gender', label:'Gender', options:[['woman','Woman'],['man','Man'],['another','Another identity']] },
     { key:'years_here', label:'Years in community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
-    { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
+    { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['hs_diploma','High school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
     { key:'embeddedness', label:'Community embeddedness', options:[['isolated','Isolated'],['few_ties','A few ties'],['connected','Connected'],['deeply_embedded','Deeply embedded']] },
     { key:'language', label:'Language', free:true, options:[['english','English'],['spanish','Spanish']] },
     { key:'work', label:'Income source', options:[['salaried','Salaried'],['hourly','Hourly'],['self_employed','Self-employed'],['gig','Gig worker'],['student','Student'],['retired','Retired'],['looking','Looking for work']] },
@@ -1422,7 +1422,7 @@
   ];
   // Older answers carried over to the current options.
   const BG_LEGACY = {
-    education: { ba_plus:'college_degree', hs_or_less:'High school diploma or less' },
+    education: { ba_plus:'college_degree', hs_or_less:'hs_diploma' },
     language: { vietnamese:'Vietnamese' },
     work: { not_paid: BG_NS }
   };
