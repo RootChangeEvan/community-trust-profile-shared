@@ -880,7 +880,40 @@
   .bgx-ai ul{ margin:0 0 8px; padding-left:18px; } .bgx-ai li{ font-size:14px; line-height:1.55; color:#dcdfec; margin-bottom:4px; }
   .bgx-ai .k{ font:11px 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--brass-2); margin:10px 0 4px; }
   .marker.filtered-out{ opacity:.12 !important; box-shadow:none; }
-  @media print{ .bgx-groups, .bgx-ai-row, details.bg-entry{ display:none !important; } }
+  .bgx-mode{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px; margin:4px 0 16px; }
+  .bgx-mode .lbl{ font-size:13px; color:#b9c0d6; }
+  .bgx-mode button{ background:transparent; border:1px solid rgba(245,245,245,.25); color:#dcdfec; font-size:13px; padding:7px 14px; min-height:36px; border-radius:999px; cursor:pointer; }
+  .bgx-mode button small{ font:10px 'IBM Plex Mono',monospace; letter-spacing:.06em; color:#9aa3c0; margin-left:6px; }
+  .bgx-mode button.on{ background:var(--brass); border-color:var(--brass); color:#14203a; font-weight:600; }
+  .bgx-mode button.on small{ color:#14203a; }
+  .bgx-mode .expl{ flex-basis:100%; font-size:12.5px; color:#9aa3c0; }
+  .bgx-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:12px; margin-bottom:14px; }
+  .bgx-card{ background:rgba(255,255,255,.035); border:1px solid rgba(245,245,245,.12); border-radius:6px; padding:12px 12px 10px; }
+  .bgx-card.picked{ border-color:rgba(255,181,0,.55); box-shadow:inset 3px 0 0 var(--brass); }
+  .bgx-card h4{ font-size:13.5px; font-weight:600; color:var(--parchment-2); margin:0 0 9px; letter-spacing:0; text-transform:none; font-family:inherit; }
+  .bgx-card .bgx-chip{ border-radius:999px; padding:5px 11px; min-height:32px; font-size:13px; }
+  .bgx-card .bgx-chip:hover{ border-color:rgba(245,245,245,.5); }
+  .bgx-chip:focus-visible, .bgx-mode button:focus-visible, .bgx-story:focus-visible, .bgx-pick:focus-visible{ outline:2px solid var(--brass-2); outline-offset:2px; }
+  .bgx-bar .cnt b{ font-size:18px; }
+  .bgx-picks{ display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+  .bgx-pick{ background:rgba(255,181,0,.14); border:1px solid rgba(255,181,0,.5); color:var(--parchment-2); border-radius:999px; font-size:12.5px; padding:3px 10px; cursor:pointer; }
+  .bgx-pick span{ margin-left:4px; color:var(--brass-2); }
+  .bgx-join, .bgx-or{ font:10.5px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--brass-2); }
+  .bgx-or{ color:#9aa3c0; }
+  .bgx-none{ font-size:13px; color:#9aa3c0; }
+  .bgx-hint{ font-size:14px; color:#b9c0d6; margin:14px 0 0; }
+  .bgx-results{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap:10px; margin-top:12px; }
+  .bgx-story{ display:flex; flex-direction:column; gap:6px; text-align:left; background:rgba(255,255,255,.035); border:1px solid rgba(245,245,245,.12); border-top:3px solid var(--dc); border-radius:6px; padding:11px 13px; cursor:pointer; color:#dcdfec; font:inherit; }
+  .bgx-story:hover{ border-color:rgba(245,245,245,.35); border-top-color:var(--dc); background:rgba(255,255,255,.06); }
+  .bgx-story-top{ display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+  .bgx-story .nm{ font-weight:600; color:var(--parchment-2); font-size:14.5px; }
+  .bgx-story .dom{ font:10.5px 'IBM Plex Mono',monospace; color:var(--dc); white-space:nowrap; }
+  .bgx-story .st{ font-size:13.5px; line-height:1.5; }
+  .bgx-tags{ display:flex; flex-wrap:wrap; gap:4px; }
+  .bgx-tag{ font-size:11.5px; color:#c9cfe3; border:1px solid rgba(245,245,245,.18); border-radius:999px; padding:1px 8px; }
+  .bgx-tag.inf{ color:var(--brass-2); border-color:rgba(255,181,0,.35); }
+  .bgx-story .go{ font-size:12px; color:var(--brass-2); margin-top:auto; }
+  @media print{ .bgx-groups, .bgx-cards, .bgx-mode, .bgx-ai-row, details.bg-entry{ display:none !important; } }
 </style>
 </head>
 <body>
@@ -1071,7 +1104,7 @@
       <section class="panel evidence-panel bgx-panel" id="bgx-panel">
         <p class="section-kicker">Who tells which story</p>
         <h2>Explore by Background</h2>
-        <p class="sub">Select one or more background values to highlight that group in the cube: dots outside the group fade. Within a variable, choices combine with OR; across variables, with AND. Numbers on each choice show how many stories match given your other selections.</p>
+        <p class="sub">Click any answer to see the stories told by residents who gave it. Pick as many as you like and choose whether stories must match any or all of them. Each number is how many stories gave that answer. Dots outside your selection fade in the cube.</p>
         <div id="bgx-content"><div class="mech-empty">Add stories to explore them by background.</div></div>
       </section>
 
@@ -1373,18 +1406,26 @@
   // =====================================================================
   // Coarse categories only (re-identification risk). Never inferred by the AI.
   const BG_NS = 'not_stated';
+  // The first eight are the ones Explore by Background shows, in this order (Dec 2026).
+  // free:true lets the person type an "Other (specify)" answer.
   const BACKGROUND_VARS = [
     { key:'age_band', label:'Age', options:[['18_29','18–29'],['30_44','30–44'],['45_64','45–64'],['65_plus','65+']] },
     { key:'gender', label:'Gender', options:[['woman','Woman'],['man','Man'],['another','Another identity']] },
-    { key:'area', label:'Area', free:true, options:[['Town','Town'],['Coast','Coast'],['Valley','Valley'],['Commutes in','Commutes in']] },
     { key:'years_here', label:'Years in community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
-    { key:'work', label:'Work', options:[['salaried','Salaried'],['hourly','Hourly / shift'],['self_employed','Self-employed / owner'],['gig','Gig / app-based'],['student','Student'],['retired','Retired'],['not_paid','Not in paid work']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
-    { key:'housing', label:'Housing', options:[['own','Own'],['rent','Rent'],['other','Other / unstable']] },
-    { key:'language', label:'Main language', free:true, options:[['english','English'],['spanish','Spanish'],['vietnamese','Vietnamese']] },
-    { key:'education', label:'Education', options:[['hs_or_less','High school or less'],['some_college','Some college / associate'],['ba_plus','Bachelor’s or more']] },
-    { key:'embeddedness', label:'Connection to community', options:[['isolated','Isolated'],['few_ties','A few ties'],['connected','Connected'],['deeply_embedded','Deeply embedded']] }
+    { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
+    { key:'embeddedness', label:'Community embeddedness', options:[['isolated','Isolated'],['few_ties','A few ties'],['connected','Connected'],['deeply_embedded','Deeply embedded']] },
+    { key:'language', label:'Language', free:true, options:[['english','English'],['spanish','Spanish']] },
+    { key:'work', label:'Income source', options:[['salaried','Salaried'],['hourly','Hourly'],['self_employed','Self-employed'],['gig','Gig worker'],['student','Student'],['retired','Retired'],['looking','Looking for work']] },
+    { key:'area', label:'Area', free:true, explore:false, options:[['Town','Town'],['Coast','Coast'],['Valley','Valley'],['Commutes in','Commutes in']] },
+    { key:'housing', label:'Housing', explore:false, options:[['own','Own'],['rent','Rent'],['other','Other / unstable']] }
   ];
+  // Older answers carried over to the current options.
+  const BG_LEGACY = {
+    education: { ba_plus:'college_degree', hs_or_less:'High school diploma or less' },
+    language: { vietnamese:'Vietnamese' },
+    work: { not_paid: BG_NS }
+  };
   const BG_BY_KEY = Object.fromEntries(BACKGROUND_VARS.map(v => [v.key, v]));
   let bgFilter = {};              // { varKey: Set(values) }
   let bgSubsetIds = null;         // Set of profile ids in the current subset, or null when no filter
@@ -1393,7 +1434,8 @@
     const out = {};
     BACKGROUND_VARS.forEach(v => {
       const val = raw && typeof raw === 'object' && raw[v.key] != null ? String(raw[v.key]).trim() : '';
-      out[v.key] = val ? val : BG_NS;
+      const mapped = val && BG_LEGACY[v.key] && Object.prototype.hasOwnProperty.call(BG_LEGACY[v.key], val) ? BG_LEGACY[v.key][val] : val;
+      out[v.key] = mapped ? mapped : BG_NS;
     });
     return out;
   }
@@ -1413,7 +1455,7 @@
     const vals = bgValuesFor(key);
     if(current && current !== BG_NS && !vals.includes(current)) vals.push(current);
     const opts = [`<option value="${BG_NS}">Not stated</option>`].concat(vals.map(x => `<option value="${escapeHtml(x)}"${x === current ? ' selected' : ''}>${escapeHtml(bgLabel(key, x))}</option>`));
-    if(BG_BY_KEY[key].free) opts.push(`<option value="__other__">Other…</option>`);
+    if(BG_BY_KEY[key].free) opts.push(`<option value="__other__">Other (specify)…</option>`);
     return `<select ${attr}="${key}" aria-label="${escapeHtml(BG_BY_KEY[key].label)}">${opts.join('')}</select>`;
   }
   function wireOtherOption(container, attr){
@@ -1463,9 +1505,16 @@
   }
 
   // ---- filtering ----
+  // "Other" stands for every typed-in answer that is not one of the listed options.
+  const BG_OTHER = '__other__';
+  let bgMode = 'and';             // 'and': match every variable picked; 'or': match any value picked
+  function bgIsOther(key, val){ const v = BG_BY_KEY[key]; return !!(v && v.free && val && val !== BG_NS && !v.options.some(o => o[0] === val)); }
+  function bgValueHit(key, set, val){ return set.has(val) || (set.has(BG_OTHER) && bgIsOther(key, val)); }
   function bgMatches(p, exceptKey){
     const bg = normalizeBackground(p.background);
-    return Object.keys(bgFilter).every(k => k === exceptKey || !bgFilter[k].size || bgFilter[k].has(bg[k]));
+    const keys = Object.keys(bgFilter).filter(k => k !== exceptKey && bgFilter[k].size);
+    if(!keys.length) return true;
+    return bgMode === 'or' ? keys.some(k => bgValueHit(k, bgFilter[k], bg[k])) : keys.every(k => bgValueHit(k, bgFilter[k], bg[k]));
   }
   function activeFilterCount(){ return Object.values(bgFilter).filter(s => s.size).length; }
   function currentSubset(){ return activeFilterCount() ? profiles.filter(p => bgMatches(p)) : profiles.slice(); }
@@ -1511,39 +1560,68 @@
   function renderBackgroundPanel(){
     if(!els.bgxContent) return;
     if(!profiles.length){ bgSubsetIds = null; els.bgxContent.innerHTML = `<div class="mech-empty">Add stories to explore them by background.</div>`; return; }
-    // drop filter values that no longer exist
     Object.keys(bgFilter).forEach(k => { if(!BG_BY_KEY[k]) delete bgFilter[k]; });
-    const groups = BACKGROUND_VARS.map(v => {
+    const bgs = profiles.map(p => normalizeBackground(p.background));
+    const cards = BACKGROUND_VARS.filter(v => v.explore !== false).map(v => {
       const sel = bgFilter[v.key] || new Set();
-      const pool = profiles.filter(p => bgMatches(p, v.key));
-      const vals = bgValuesFor(v.key).concat([BG_NS]);
+      const vals = v.options.map(o => o[0]).concat(v.free ? [BG_OTHER] : [], [BG_NS]);
       const chips = vals.map(val => {
-        const c = pool.filter(p => normalizeBackground(p.background)[v.key] === val).length;
-        const total = profiles.filter(p => normalizeBackground(p.background)[v.key] === val).length;
-        if(!total && !sel.has(val)) return '';
-        return `<button class="bgx-chip${sel.has(val) ? ' on' : ''}${c ? '' : ' zero'}${val === BG_NS ? ' ns' : ''}" data-bgx-key="${v.key}" data-bgx-val="${escapeHtml(val)}" aria-pressed="${sel.has(val)}">${escapeHtml(bgLabel(v.key, val))}<small>${c}</small></button>`;
+        const n = bgs.filter(bg => val === BG_OTHER ? bgIsOther(v.key, bg[v.key]) : bg[v.key] === val).length;
+        const label = val === BG_OTHER ? 'Other' : bgLabel(v.key, val);
+        const others = val === BG_OTHER ? [...new Set(bgs.map(bg => bg[v.key]).filter(x => bgIsOther(v.key, x)))] : [];
+        const tip = others.length ? ` title="${escapeHtml(others.join(', '))}"` : '';
+        return `<button type="button" class="bgx-chip${sel.has(val) ? ' on' : ''}${n ? '' : ' zero'}${val === BG_NS ? ' ns' : ''}" data-bgx-key="${v.key}" data-bgx-val="${escapeHtml(val)}" aria-pressed="${sel.has(val)}"${tip}>${escapeHtml(label)}<small>${n}</small></button>`;
       }).join('');
-      return `<div class="bgx-group"><h4>${escapeHtml(v.label)}</h4><div class="bgx-chips">${chips}</div></div>`;
+      return `<div class="bgx-card${sel.size ? ' picked' : ''}"><h4>${escapeHtml(v.label)}</h4><div class="bgx-chips">${chips}</div></div>`;
     }).join('');
 
     const active = activeFilterCount();
     const sub = currentSubset();
     bgSubsetIds = active ? new Set(sub.map(p => p.id)) : null;
+    const joiner = bgMode === 'or' ? 'or' : 'and';
+    const picked = Object.keys(bgFilter).filter(k => bgFilter[k].size).map(k => {
+      const vals = [...bgFilter[k]].map(v => `<button type="button" class="bgx-pick" data-bgx-key="${k}" data-bgx-val="${escapeHtml(v)}" aria-label="Remove ${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? 'Other' : bgLabel(k, v))}">${escapeHtml(BG_BY_KEY[k].label)}: ${escapeHtml(v === BG_OTHER ? 'Other' : bgLabel(k, v))} <span aria-hidden="true">×</span></button>`);
+      return vals.join('<span class="bgx-or">or</span>');
+    }).join(`<span class="bgx-join">${joiner}</span>`);
 
-    // The pattern summary, AI summary, comparisons and story list were removed (Dec 2026).
-    const body = sub.length ? '' : `<p class="change-note">No stories match this combination. Loosen a filter.</p>`;
-    els.bgxContent.innerHTML = `<div class="bgx-groups">${groups}</div>
-      <div class="bgx-bar"><span>Showing <b>${sub.length}</b> of ${profiles.length} stories</span>${active ? '<button class="clear-link" id="bgx-clear">Clear filters</button>' : ''}</div>
-      ${body}`;
+    let results = '';
+    if(!active){
+      results = `<p class="bgx-hint">Click any answer above to see the stories told by residents who gave it.</p>`;
+    }else if(!sub.length){
+      results = `<p class="bgx-hint">No stories match this combination. ${bgMode === 'and' ? 'Try “Any” or remove a choice.' : 'Remove a choice.'}</p>`;
+    }else{
+      const small = sub.length < 5 ? `<p class="bgx-warn">Only ${sub.length} ${sub.length === 1 ? 'story matches' : 'stories match'}. In a small community, residents in a group this small may be recognizable: share with care, and treat it as a lead rather than a pattern.</p>` : '';
+      results = small + `<div class="bgx-results">${sub.map(p => {
+        const d = DOMAINS[p.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
+        const bg = normalizeBackground(p.background);
+        const tags = Object.keys(bgFilter).filter(k => bgFilter[k].size && bgValueHit(k, bgFilter[k], bg[k])).map(k => `<span class="bgx-tag">${escapeHtml(bgLabel(k, bg[k]))}</span>`).join('');
+        return `<button type="button" class="bgx-story" data-bgx-open="${escapeHtml(p.id)}" style="--dc:${d.color}">
+          <span class="bgx-story-top"><span class="nm">${escapeHtml(p.name || 'Unnamed')}</span><span class="dom">${escapeHtml(d.label)}</span></span>
+          ${p.trustStory ? `<span class="st">${escapeHtml(p.trustStory)}</span>` : ''}
+          <span class="bgx-tags">${tags}${p.backgroundSource === 'inferred' ? '<span class="bgx-tag inf">inferred (demo)</span>' : ''}</span>
+          <span class="go">Read the story →</span></button>`;
+      }).join('')}</div>`;
+    }
+
+    els.bgxContent.innerHTML = `
+      <div class="bgx-mode" role="group" aria-label="How to combine your choices">
+        <span class="lbl">Show stories that match</span>
+        <button type="button" data-bgx-mode="or" aria-pressed="${bgMode === 'or'}" class="${bgMode === 'or' ? 'on' : ''}">Any choice <small>OR</small></button>
+        <button type="button" data-bgx-mode="and" aria-pressed="${bgMode === 'and'}" class="${bgMode === 'and' ? 'on' : ''}">All choices <small>AND</small></button>
+        <span class="expl">${bgMode === 'or' ? 'A story appears if it matches any answer you pick.' : 'A story appears only if it matches every question you pick from. Two answers to the same question still count as either.'}</span>
+      </div>
+      <div class="bgx-cards">${cards}</div>
+      <div class="bgx-bar"><span class="cnt"><b>${active ? sub.length : profiles.length}</b> of ${profiles.length} stories</span>${picked ? `<span class="bgx-picks">${picked}</span>` : '<span class="bgx-none">No answers picked yet</span>'}${active ? '<button class="clear-link" id="bgx-clear">Clear all</button>' : ''}</div>
+      ${results}`;
     els.bgxContent.querySelectorAll('[data-bgx-key]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.bgxKey, v = b.dataset.bgxVal;
       const set = bgFilter[k] || (bgFilter[k] = new Set());
       set.has(v) ? set.delete(v) : set.add(v);
       renderBackgroundPanel(); renderCubeMarkers();
     }));
+    els.bgxContent.querySelectorAll('[data-bgx-mode]').forEach(b => b.addEventListener('click', () => { bgMode = b.dataset.bgxMode; renderBackgroundPanel(); renderCubeMarkers(); }));
     const clr = document.getElementById('bgx-clear'); if(clr) clr.addEventListener('click', () => { bgFilter = {}; renderBackgroundPanel(); renderCubeMarkers(); });
     els.bgxContent.querySelectorAll('[data-bgx-open]').forEach(b => b.addEventListener('click', () => { storyStacked = []; storyReturnFocus = null; openStory(b.dataset.bgxOpen); }));
-    const ai = document.getElementById('bgx-ai-btn'); if(ai) ai.addEventListener('click', summarizeSubset);
   }
 
   async function summarizeSubset(){
@@ -2817,9 +2895,14 @@ Return ONLY this JSON object:
     r19:'connected', r20:'connected', r21:'deeply_embedded', r22:'isolated', r23:'few_ties', r24:'connected',
     r25:'deeply_embedded', r26:'connected', r27:'deeply_embedded', r28:'few_ties', r29:'few_ties', r30:'deeply_embedded'
   };
+  // DEMO ONLY: the education list now separates college and graduate degrees.
+  // These invented residents' jobs need a graduate degree (physician, pharmacist,
+  // epidemiologist, school principal, librarian), so the demo shows one. Inferred.
+  const DEMO_GRAD_DEGREE = ['r2','r8','r12','r21','r24'];
   function demoBackground(community, r){
     const bg = Object.assign({}, r.background || {});
     if(community.is_demo !== false && community.name === 'Carmel' && !bg.embeddedness && DEMO_EMBEDDEDNESS[r.profile_key]) bg.embeddedness = DEMO_EMBEDDEDNESS[r.profile_key];
+    if(community.is_demo !== false && community.name === 'Carmel' && bg.education === 'ba_plus' && DEMO_GRAD_DEGREE.includes(r.profile_key)) bg.education = 'graduate_degree';
     return bg;
   }
   function rowsToPayload(community, wave, rows){
