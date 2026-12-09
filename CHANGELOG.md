@@ -22,7 +22,7 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
         - work `not_paid` becomes `not_stated`;
         - language `vietnamese` becomes `Vietnamese`.
     - Story text, scores and waves are untouched. Wave 2 stays in the database and stays hidden in the app.
-- **Script:** `supabase/2026-12-09_align_background.sql`, run by Evan in the SQL Editor. Its last query checks the result against the expected values.
+- **Script:** `supabase/2026-12-09_align_background.sql`. **Applied** by Evan in the SQL Editor on 2026-12-08 at about 10pm Pacific. All four checks passed.
 - **Rebuild script:** `supabase/setup_and_demo_data.sql` now builds this aligned state, with refreshed check values.
 - **To reverse:** the script saves the earlier answers in the table `ctp_profiles_background_backup_20261209` (and in `supabase/backup_2026-12-09_background_before.json`). Run: `update public.ctp_profiles p set background = b.background from public.ctp_profiles_background_backup_20261209 b where b.id = p.id;`
 
