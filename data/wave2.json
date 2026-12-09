@@ -1398,7 +1398,7 @@
    "id": "r26",
    "panelCode": "CAR-P26",
    "name": "Rafael, farmworker crew leader",
-   "desc": "I run a crew of twelve in the strawberry fields. I've done this for eleven years. The workers trust me because I don't lie to them about the pay or the hours.\n\nThis fall the heat was bad, and the state rules say we stop at a certain temperature. The county sent texts in Spanish, which is new. But the grower wanted to finish the field. I stopped my crew anyway and the grower was angry. Nobody from the state came to check.\n\nThe sheriff has a new deputy who speaks Spanish. He gave me his card. I haven't called him. People still worry. One man on my crew got a ticket for a broken taillight and was asked where he lives. Maybe it means nothing.\n\nThe clinic in town is better now. The navigator helped two of my workers.\n\nMy kids are in school here and they are doing well.\n\nI get news from the radio and from the other crew leaders. We have a WhatsApp group.",
+   "desc": "I run a crew of twelve in the strawberry fields. I've done this for eleven years. The workers trust me because I don't lie to them about the pay or the hours.\n\nThis fall the heat was bad, and the state rules say we stop at a certain temperature. The county sent texts in Spanish, which is new. But the grower wanted to finish the field. I stopped my crew anyway and the grower was angry. Nobody from the state came to check.\n\nThe sheriff has a new deputy who speaks Spanish. He gave me his card. I haven't called him. People still worry. One man on my crew got a ticket for a broken taillight and was asked where he lives. Maybe it means nothing.\n\nThe clinic in town is better now. The navigator helped two of my workers.\n\nMy kids are in school here and they are doing well.\n\nI get news from the radio and from the other crew leaders. We have a WhatsApp group.\n\nMy wife's family lives close by, and we see the same families at church and at our kids' games. If we need help, there's always someone.",
    "domainScores": {
     "public_safety": {
      "score": 35,
@@ -1485,7 +1485,7 @@
    "id": "r27",
    "panelCode": "CAR-P27",
    "name": "Joan, retired nurse and church volunteer",
-   "desc": "I was a nurse at the regional hospital for thirty-five years. Now I drive older people from my church to appointments.\n\nThe best thing that has happened this year is the clinic reopening in the valley with the navigator. I've watched people who wouldn't go to a doctor go because Lupe called them. She knows everybody's grandmother.\n\nWhat still bothers me is the billing. I sat with a woman who got three bills for one visit. The navigator fixed it, but she shouldn't have had to.\n\nThe sheriff and the fire department have always been good to our seniors.\n\nI read the paper and talk to everyone at church. I can usually tell which rumors are wrong because I know the people involved.",
+   "desc": "I was a nurse at the regional hospital for thirty-five years. Now I drive older people from my church to appointments.\n\nThe best thing that has happened this year is the clinic reopening in the valley with the navigator. I've watched people who wouldn't go to a doctor go because Lupe called them. She knows everybody's grandmother.\n\nWhat still bothers me is the billing. I sat with a woman who got three bills for one visit. The navigator fixed it, but she shouldn't have had to.\n\nThe sheriff and the fire department have always been good to our seniors.\n\nI read the paper and talk to everyone at church. I can usually tell which rumors are wrong because I know the people involved.\n\nI've lived in this valley all my life. Between church, the hospital and the people I drive, I know just about everyone.",
    "domainScores": {
     "health": {
      "score": 65,
@@ -1572,7 +1572,7 @@
    "id": "r28",
    "panelCode": "CAR-P28",
    "name": "Andre, rideshare driver",
-   "desc": "I drive for two apps, mostly evenings and airport runs. Last month one of them changed how it pays for airport trips. I found out when my weekly total dropped by a hundred and forty dollars. There was an email. It said the change would \"improve earnings opportunities.\"\n\nI don't trust the apps. I trust the other drivers. We have a group chat where we warn each other.\n\nI went back to the community college for an HVAC certificate. The instructor is great and there's a job board.\n\nThe police are fine with me. I've been pulled over once in four years.\n\nI don't go to the doctor. I don't have insurance that's worth anything.",
+   "desc": "I drive for two apps, mostly evenings and airport runs. Last month one of them changed how it pays for airport trips. I found out when my weekly total dropped by a hundred and forty dollars. There was an email. It said the change would \"improve earnings opportunities.\"\n\nI don't trust the apps. I trust the other drivers. We have a group chat where we warn each other.\n\nI went back to the community college for an HVAC certificate. The instructor is great and there's a job board.\n\nThe police are fine with me. I've been pulled over once in four years.\n\nI don't go to the doctor. I don't have insurance that's worth anything.\n\nThe drivers' group chat is about the only community I'm part of. I don't know my neighbors, and I work when everybody else is free.",
    "domainScores": {
     "economic_opportunity": {
      "score": 20,
@@ -1659,7 +1659,7 @@
    "id": "r29",
    "panelCode": "CAR-P29",
    "name": "Sofia, first-year teacher",
-   "desc": "I started teaching fourth grade at Bayview in August. I love it. The other teachers took me in, and the principal visits my room every week.\n\nI commute fifty minutes each way because I can't afford anything closer. I've heard about the teacher housing plan. If it doesn't happen, I don't know if I can stay more than two years.\n\nI like that the district publishes reading data now. My class's numbers will be on there. That's scary, but fair.\n\nI'm on my parents' health insurance until I'm twenty-six.\n\nI get my news from Instagram and from my teacher friends. I try to check things that sound too extreme.",
+   "desc": "I started teaching fourth grade at Bayview in August. I love it. The other teachers took me in, and the principal visits my room every week.\n\nI commute fifty minutes each way because I can't afford anything closer. I've heard about the teacher housing plan. If it doesn't happen, I don't know if I can stay more than two years.\n\nI like that the district publishes reading data now. My class's numbers will be on there. That's scary, but fair.\n\nI'm on my parents' health insurance until I'm twenty-six.\n\nI get my news from Instagram and from my teacher friends. I try to check things that sound too extreme.\n\nBecause I commute, I don't really know anyone here outside of school yet. My friends are back where I live.",
    "domainScores": {
     "education": {
      "score": 75,
@@ -1746,7 +1746,7 @@
    "id": "r30",
    "panelCode": "CAR-P30",
    "name": "Hoa, business association coordinator",
-   "desc": "I coordinate the Vietnamese business association. Most of our members own nail salons, restaurants, and small shops.\n\nLast spring our members were afraid for their parents after the attacks on Asian elders in the news. We asked the police for a walking patrol and they said yes. The officer learned some Vietnamese words. Our parents feel safer walking now.\n\nThe county interpreter line has also helped many members at the clinic.\n\nThe banks are still hard. Two members were turned down for loans even with good records, then approved after we helped them reapply.\n\nI trust the people in our association and our temple. I read Vietnamese news and the local paper.",
+   "desc": "I coordinate the Vietnamese business association. Most of our members own nail salons, restaurants, and small shops.\n\nLast spring our members were afraid for their parents after the attacks on Asian elders in the news. We asked the police for a walking patrol and they said yes. The officer learned some Vietnamese words. Our parents feel safer walking now.\n\nThe county interpreter line has also helped many members at the clinic.\n\nThe banks are still hard. Two members were turned down for loans even with good records, then approved after we helped them reapply.\n\nI trust the people in our association and our temple. I read Vietnamese news and the local paper.\n\nI grew up here, and my parents' friends watched me grow up. Between the association and the temple, I'm in touch with hundreds of families.",
    "domainScores": {
     "public_safety": {
      "score": 65,

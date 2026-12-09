@@ -280,6 +280,8 @@
     transition: left .5s cubic-bezier(.4,0,.2,1), top .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1), background .3s, opacity .2s;
   }
   .marker:hover{ opacity:1; }
+  .panel[hidden]{ display:none !important; }
+  .marker.unplaced{ background:transparent !important; border:2px dashed currentColor; }
   .marker.centroid{
     width:30px; height:30px; margin:-15px 0 0 -15px; opacity:1;
     background: var(--brass) !important; color: var(--brass) !important;
@@ -599,7 +601,8 @@
   .domain-bars{ gap:15px; }
 
   @media (max-width:900px){
-    .grid{ grid-template-columns:1fr; gap:34px; }
+    .grid{ grid-template-columns:minmax(0,1fr); gap:34px; }
+    .left-col,.right-col{ min-width:0; }
     .left-col{ border-right:0; padding-right:0; border-bottom:1px solid rgba(245,245,245,.18); padding-bottom:28px; }
   }
 
@@ -717,6 +720,7 @@
   .db-picker .btn-secondary{ width:auto; margin:0; padding:7px 12px; font-size:12.5px; }
   .db-picker-status{ font:12px 'IBM Plex Mono',monospace; color:#9aa3c0; margin-top:6px; min-height:1em; }
   .db-picker-status.err{ color:#f0b8ab; }
+  .demo-note{ font-size:13px; color:var(--brass-2); border:1px solid rgba(245,245,245,.16); background:rgba(255,255,255,.03); padding:7px 10px; margin:0 0 12px; line-height:1.5; }
   .panel-code{ font:10.5px 'IBM Plex Mono',monospace; letter-spacing:.04em; color:#9aa3c0; border:1px solid rgba(245,245,245,.18); padding:0 4px; margin-left:4px; vertical-align:1px; }
 
   /* ---------- Change over time ---------- */
@@ -962,6 +966,7 @@
         </div>
         <p class="sub">Review the residents included in this provisional picture. Aim for difference in experience, perspective, and relationship to institutions.</p>
         <input type="file" id="import-file" accept="application/json,.json" style="display:none;">
+        <p class="demo-note" id="demo-note" hidden></p>
         <div class="db-picker" id="db-picker" hidden>
           <label for="db-community">Community and wave in Supabase</label>
           <div class="db-picker-row">
@@ -999,11 +1004,11 @@
       <section class="panel evidence-panel cube-panel">
         <p class="section-kicker">Pattern view</p>
         <h2>Community Trust Map</h2>
-        <p class="sub">Each resident appears as a point. Rotate the cube to inspect how spatial scope, information discernment, and primary trust domain combine.</p>
+        <p class="sub">Each resident appears as a point. Rotate the cube to inspect how age (youth to senior), connection to the community (isolated to deeply embedded), and primary trust domain combine. Both come from the storyteller's background, which is asked, never guessed. A hollow dot means that answer is not stated, so the dot sits in the middle of that axis.</p>
 
         <div class="axis-key">
-          <div class="axis-key-row"><span class="axis-key-letter">X</span><span class="axis-key-text"><b>Spatial scope</b> — hyper-local <span class="arrow">&rarr;</span> national</span></div>
-          <div class="axis-key-row"><span class="axis-key-letter">Y</span><span class="axis-key-text"><b>Information discernment</b> — low <span class="arrow">&rarr;</span> high</span></div>
+          <div class="axis-key-row"><span class="axis-key-letter">X</span><span class="axis-key-text"><b>Age</b> — youth <span class="arrow">&rarr;</span> senior</span></div>
+          <div class="axis-key-row"><span class="axis-key-letter">Y</span><span class="axis-key-text"><b>Connection to community</b> — isolated <span class="arrow">&rarr;</span> deeply embedded</span></div>
           <div class="axis-key-row z-row"><span class="axis-key-letter">Z</span><span class="axis-key-text"><b>Focus domain</b> — 4 categories, color key below</span></div>
         </div>
 
@@ -1018,14 +1023,14 @@
             <div id="domain-slab-layer"></div>
             <div id="marker-layer"></div>
 
-            <div class="axis-tag" id="tag-x-lo" style="transform: translate3d(-40px,181px,176px);">HYPER-LOCAL</div>
-            <div class="axis-tag" id="tag-x-hi" style="transform: translate3d(300px,181px,176px);">NATIONAL</div>
-            <div class="axis-tag" id="tag-y-hi" style="transform: translate3d(136px,-20px,176px);">HIGH DISCERNMENT</div>
-            <div class="axis-tag" id="tag-y-lo" style="transform: translate3d(142px,351px,176px);">LOW DISCERNMENT</div>
+            <div class="axis-tag" id="tag-x-lo" style="transform: translate3d(-40px,181px,176px);">YOUTH</div>
+            <div class="axis-tag" id="tag-x-hi" style="transform: translate3d(300px,181px,176px);">SENIOR</div>
+            <div class="axis-tag" id="tag-y-hi" style="transform: translate3d(136px,-20px,176px);">DEEPLY EMBEDDED</div>
+            <div class="axis-tag" id="tag-y-lo" style="transform: translate3d(142px,351px,176px);">ISOLATED</div>
           </div>
         </div>
 
-        <p class="cube-caption">X — <b>spatial scope</b> &nbsp;·&nbsp; Y — <b>information discernment</b> &nbsp;·&nbsp; Z — <b class="neutral">each resident's individual focus domain</b>, four non-ordinal compartments. The larger gold marker (once generated) is the community's computed center, not another resident.</p>
+        <p class="cube-caption">X — <b>age</b>, youth to senior &nbsp;·&nbsp; Y — <b>connection to community</b>, isolated to deeply embedded &nbsp;·&nbsp; Z — <b class="neutral">each resident's individual focus domain</b>, four non-ordinal compartments. The larger gold marker (once generated) is the community's computed center, not another resident.</p>
         <p class="cube-click-hint">Click or tap any dot to read the story behind it. Drag to rotate.</p>
 
         <div class="legend">
@@ -1048,7 +1053,7 @@
         <p id="domain-sub" hidden></p>
       </section>
 
-      <section class="panel evidence-panel mechanism-panel">
+      <section class="panel evidence-panel mechanism-panel" hidden>
         <p class="section-kicker">Why trust breaks or holds</p>
         <h2>Trust Mechanisms</h2>
         <p class="sub">Domains show where trust is low. Mechanisms show why. Each resident's account is coded for six mechanisms as they experienced them with institutions: broken, earned, both, or not evident. The ringed cell is the mechanism that mattered most in that account; the last column is what that resident's most-trusted person embodies.</p>
@@ -1056,7 +1061,7 @@
         <div id="mechanism-content"><div class="mech-empty">Add profiles to see how trust mechanisms pattern across residents.</div></div>
       </section>
 
-      <section class="panel evidence-panel faultline-panel">
+      <section class="panel evidence-panel faultline-panel" hidden>
         <p class="section-kicker">Where the community divides</p>
         <h2>Fault Lines</h2>
         <p class="sub">A fault line is a divide between groups of residents, not just a low average. Candidates are computed directly from the coded profiles in two ways: trust-level divides within a domain (residents scoring 40 or below versus 60 or above), and experience divides, where some residents saw a mechanism broken and others saw it earned. Synthesis names the most consequential ones.</p>
@@ -1309,16 +1314,31 @@
     }).join('');
   }
 
+  // Cube axes: X = age band (youth to senior), Y = connection to community
+  // (isolated to deeply embedded). Both come from the resident's own background
+  // answers. An answer that is not stated puts the dot in the middle of that
+  // axis, drawn hollow. The old coded measures (spatial, infoLevel) are kept
+  // in the data but no longer place dots.
+  const AXIS_X = { key:'age_band', label:'Age', pos:{ '18_29':12.5, '30_44':37.5, '45_64':62.5, '65_plus':87.5 } };
+  const AXIS_Y = { key:'embeddedness', label:'Connection to community', pos:{ isolated:12.5, few_ties:37.5, connected:62.5, deeply_embedded:87.5 } };
+  function axisPos(axis, p){ const v = p.background && p.background[axis.key]; return axis.pos[v] !== undefined ? axis.pos[v] : null; }
+  function axisValueLabel(axis, p){ const v = p.background && p.background[axis.key]; return v && v !== BG_NS ? bgLabel(axis.key, v) : 'Not stated'; }
+  function cubeCenter(){
+    const xs = profiles.map(p => axisPos(AXIS_X, p)).filter(v => v !== null), ys = profiles.map(p => axisPos(AXIS_Y, p)).filter(v => v !== null);
+    const avg = a => a.length ? a.reduce((s,v)=>s+v,0)/a.length : 50;
+    return { x: avg(xs), y: avg(ys), nx: xs.length, ny: ys.length };
+  }
   function renderCubeMarkers(){
     els.markerLayer.innerHTML = '';
     els.markerLayer.classList.toggle('marker-layer-dim', !!storyOpenId);
     profiles.forEach(p=>{
       const d = DOMAINS[p.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
-      const x = (p.spatial/100) * 340 + jitter(p.id,'x');
-      const y = ((100-p.infoLevel)/100) * 340 + jitter(p.id,'y');
+      const px = axisPos(AXIS_X, p), py = axisPos(AXIS_Y, p);
+      const x = ((px === null ? 50 : px)/100) * 340 + jitter(p.id,'x') * 2;
+      const y = ((100-(py === null ? 50 : py))/100) * 340 + jitter(p.id,'y') * 2;
       const z = domainZ(p.focusDomain) + jitter(p.id,'z');
       const m = document.createElement('div');
-      m.className = 'marker' + (storyOpenId === p.id ? ' selected' : '') + (bgSubsetIds && !bgSubsetIds.has(p.id) ? ' filtered-out' : '');
+      m.className = 'marker' + (px === null || py === null ? ' unplaced' : '') + (storyOpenId === p.id ? ' selected' : '') + (bgSubsetIds && !bgSubsetIds.has(p.id) ? ' filtered-out' : '');
       m.dataset.pid = p.id;
       m.tabIndex = 0; m.setAttribute('role','button');
       m.setAttribute('aria-label', `Read the story of ${p.name || 'an unnamed resident'} (${d.label})`);
@@ -1330,8 +1350,9 @@
     });
     if(centroid){
       const d = DOMAINS[centroid.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
-      const x = (centroid.spatial/100) * 340;
-      const y = ((100-centroid.infoLevel)/100) * 340;
+      const cc = cubeCenter();
+      const x = (cc.x/100) * 340;
+      const y = ((100-cc.y)/100) * 340;
       const z = domainZ(centroid.focusDomain);
       const m = document.createElement('div');
       m.className = 'marker centroid';
@@ -1361,7 +1382,8 @@
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
     { key:'housing', label:'Housing', options:[['own','Own'],['rent','Rent'],['other','Other / unstable']] },
     { key:'language', label:'Main language', free:true, options:[['english','English'],['spanish','Spanish'],['vietnamese','Vietnamese']] },
-    { key:'education', label:'Education', options:[['hs_or_less','High school or less'],['some_college','Some college / associate'],['ba_plus','Bachelor’s or more']] }
+    { key:'education', label:'Education', options:[['hs_or_less','High school or less'],['some_college','Some college / associate'],['ba_plus','Bachelor’s or more']] },
+    { key:'embeddedness', label:'Connection to community', options:[['isolated','Isolated'],['few_ties','A few ties'],['connected','Connected'],['deeply_embedded','Deeply embedded']] }
   ];
   const BG_BY_KEY = Object.fromEntries(BACKGROUND_VARS.map(v => [v.key, v]));
   let bgFilter = {};              // { varKey: Set(values) }
@@ -1481,10 +1503,6 @@
       const share = sub.mech[mb].broken / sub.mech[mb].n, allShare = all.mech[mb].n ? all.mech[mb].broken / all.mech[mb].n : 0;
       parts.push(`The most common breach is <b>${escapeHtml(MECHANISMS[mb].label.toLowerCase())}</b> (${sub.mech[mb].broken} of ${sub.mech[mb].n} stories, ${Math.round(share*100)}% vs ${Math.round(allShare*100)}% overall)${sub.mech[me].earned ? `; trust is most often earned through <b>${escapeHtml(MECHANISMS[me].label.toLowerCase())}</b> (${sub.mech[me].earned} of ${sub.mech[me].n})` : ''}.`);
     }
-    const axisBits = [['spatial','spatial scope'], ['info','information discernment']]
-      .filter(([k]) => sub[k] !== null && all[k] !== null && Math.abs(sub[k] - all[k]) >= 10)
-      .map(([k, lab]) => `${sub[k] < all[k] ? 'lower' : 'higher'} ${lab} (${Math.round(sub[k])} vs ${Math.round(all[k])})`);
-    if(axisBits.length) parts.push(`These storytellers also show ${axisBits.join(' and ')}.`);
     const topFocus = Object.entries(sub.focus).sort((a,b) => b[1] - a[1])[0];
     if(topFocus && DOMAINS[topFocus[0]]) parts.push(`Most of these stories center on <b>${escapeHtml(DOMAINS[topFocus[0]].label)}</b> (${topFocus[1]} of ${n}).`);
     return parts.join(' ');
@@ -1524,8 +1542,7 @@
         const d = subV - allV, cls = Math.abs(d) >= 5 ? (d > 0 ? 'up' : 'down') : '';
         return `<div class="bgx-cmp"><div>${escapeHtml(label)}</div><div class="trk"><span class="all" style="left:${allV}%"></span><span class="sub" style="left:${subV}%;background:${color}"></span></div><div class="v ${cls}">${Math.round(subV)}${unit || ''} (${d >= 0 ? '+' : '−'}${Math.abs(Math.round(d))}${unit ? ' pts' : ''})</div></div>`;
       };
-      const domRows = DOMAIN_ORDER.map(k => cmpRow(DOMAINS[k].label, S.dom[k].n ? S.dom[k].mean : null, A.dom[k].mean, DOMAINS[k].color)).join('')
-        + cmpRow('Information discernment', S.info, A.info, '#c9cfe3') + cmpRow('Spatial scope', S.spatial, A.spatial, '#c9cfe3');
+      const domRows = DOMAIN_ORDER.map(k => cmpRow(DOMAINS[k].label, S.dom[k].n ? S.dom[k].mean : null, A.dom[k].mean, DOMAINS[k].color)).join('');
       const mechRows = MECH_ORDER.map(k => {
         const s1 = S.mech[k].n ? S.mech[k].broken / S.mech[k].n * 100 : null, a1 = A.mech[k].n ? A.mech[k].broken / A.mech[k].n * 100 : null;
         return cmpRow(`${MECHANISMS[k].label} broken`, s1, a1, 'var(--rust)', '%');
@@ -1641,7 +1658,7 @@ Return ONLY this JSON object:
         <div class="story-title"><h3 id="story-title">Community center</h3><div class="meta">${escapeHtml(els.communityName.value.trim() || 'This community')}${currentWave ? ' · ' + escapeHtml(currentWave.label) : ''}</div></div>
         <div class="story-nav"><button data-story-close aria-label="Close">×</button></div></div>
       <div class="story-body story-center">
-        <p>The gold marker is not a resident. It sits at the average spatial scope (${centroid.spatial}, ${escapeHtml(spatialLabel(centroid.spatial))}) and average information discernment (${centroid.infoLevel}, ${escapeHtml(infoLabel(centroid.infoLevel))}) of the ${profiles.length} stories, placed in the compartment the synthesis chose as the focus domain: <b>${escapeHtml(d.label)}</b>.</p>
+        <p>The gold marker is not a resident. It sits at the average age band (from the ${cubeCenter().nx} stories where age is stated) and average connection to community (from the ${cubeCenter().ny} where it is stated) of the ${profiles.length} stories, placed in the compartment the synthesis chose as the focus domain: <b>${escapeHtml(d.label)}</b>.</p>
         <p>It summarizes the whole roster, so no single story produced it. Click any colored dot to read an individual story.</p>
       </div>
       <div class="story-foot"><span class="note">Computed from the coded stories</span><button class="btn-secondary" data-story-close>Close</button></div></div>`;
@@ -1689,8 +1706,8 @@ Return ONLY this JSON object:
           ${p.repairCondition ? `<p><b>Repair</b>${escapeHtml(p.repairCondition)}</p>` : ''}</div>` : ''}
         <div class="story-k">Where it sits in the cube</div>
         <div class="story-place">
-          <div><div class="l">Spatial scope (X)</div><div class="v">${p.spatial} · ${escapeHtml(spatialLabel(p.spatial))}</div></div>
-          <div><div class="l">Discernment (Y)</div><div class="v">${p.infoLevel} · ${escapeHtml(infoLabel(p.infoLevel))}</div></div>
+          <div><div class="l">Age (X)</div><div class="v">${escapeHtml(axisValueLabel(AXIS_X, p))}</div></div>
+          <div><div class="l">Connection (Y)</div><div class="v">${escapeHtml(axisValueLabel(AXIS_Y, p))}</div></div>
           <div><div class="l">Focus domain (Z)</div><div class="v">${escapeHtml(d.label)}</div></div>
         </div>
         <div class="story-k">Trust by domain, with the evidence</div>
@@ -1881,8 +1898,6 @@ Return ONLY this JSON object:
   function describeSeparators(a, b, labels, skipMech){
     const out = [];
     const sa = sideStats(a), sb = sideStats(b);
-    if(Math.abs(sa.disc - sb.disc) >= 15) out.push(`Information discernment averages ${sa.disc} on the ${labels[0]} side and ${sb.disc} on the ${labels[1]} side.`);
-    if(Math.abs(sa.scope - sb.scope) >= 15) out.push(`Spatial scope averages ${sa.scope} on the ${labels[0]} side and ${sb.scope} on the ${labels[1]} side.`);
     const ca = a.filter(p => p.mechanisms), cb = b.filter(p => p.mechanisms);
     if(ca.length >= 2 && cb.length >= 2){
       MECH_ORDER.filter(k => k !== skipMech).map(k=>{
@@ -2000,7 +2015,7 @@ Code ONLY the trust mechanisms for this resident, using the TRUST MECHANISMS rub
   }
 
   function mechanismReviewHtml(p){
-    if(!p.mechanisms) return `<p class="roster-detail-meta" style="margin-top:12px;">Mechanisms are not yet coded for this profile. Use “Code mechanisms” in the Trust Mechanisms panel.</p>`;
+    if(!p.mechanisms) return `<p class="roster-detail-meta" style="margin-top:12px;">Mechanisms are not yet coded for this profile. </p>`;
     const rows = MECH_ORDER.map(k=>{
       const m = p.mechanisms[k];
       return `<div class="domain-name"><span>${escapeHtml(MECHANISMS[k].label)}<span class="domain-evidence">${escapeHtml(m.evidence || MECHANISMS[k].question)}</span></span></div>
@@ -2173,9 +2188,9 @@ Code ONLY the trust mechanisms for this resident, using the TRUST MECHANISMS rub
     const discernment = { mean: Math.round(mean(discScores)), stdDev: Math.round(stdDev(discScores)*10)/10, min: Math.min(...discScores), max: Math.max(...discScores) };
     const spatial = { mean: Math.round(mean(spatScores)), stdDev: Math.round(stdDev(spatScores)*10)/10, min: Math.min(...spatScores), max: Math.max(...spatScores) };
     const domainSd = DOMAIN_ORDER.map(k=>domains[k].stdDev).filter(v=>v !== null);
-    const allSd = [...domainSd, discernment.stdDev, spatial.stdDev];
+    const allSd = domainSd;
     const overallIndex = Math.round((allSd.reduce((a,b)=>a+b,0) / allSd.length) * 10) / 10;
-    return { domains, discernment, spatial, overallIndex, band: divergenceBand(overallIndex, allSd.length), n };
+    return { domains, discernment, spatial, overallIndex, domainsWithSd: allSd.length, band: divergenceBand(overallIndex, allSd.length), n };
   }
 
   function chooseAssetDomain(stats){
@@ -2485,8 +2500,6 @@ Return ONLY this JSON object:
     }
     p.domainScores=revised;
     p.focusDomain=focusDomain;
-    p.infoLevel=roundAxisToFive(detail.querySelector('[data-review-discern]').value);
-    p.spatial=roundAxisToFive(detail.querySelector('[data-review-spatial]').value);
     if(p.mechanisms){
       const mechs = {};
       MECH_ORDER.forEach(k=>{
@@ -2574,8 +2587,6 @@ Return ONLY this JSON object:
           ${mechanismReviewHtml(p)}
           <div class="review-controls">
             <div><label>Focus domain</label><select data-review-focus>${DOMAIN_ORDER.map(k=>`<option value="${k}"${k===p.focusDomain?' selected':''}>${escapeHtml(DOMAINS[k].label)}</option>`).join('')}</select></div>
-            <div><label>Discernment</label><select data-review-discern>${axisOptions(p.infoLevel)}</select></div>
-            <div><label>Spatial scope</label><select data-review-spatial>${axisOptions(p.spatial)}</select></div>
           </div>
           <div class="review-note"><label>Reviewer note (optional)</label><input type="text" data-review-note value="${escapeHtml((p.humanReview&&p.humanReview.note)||'')}" placeholder="Why did you accept or revise this coding?"></div>
           <div class="review-actions">
@@ -2583,7 +2594,7 @@ Return ONLY this JSON object:
             <button class="btn-primary" data-review-save="${escapeHtml(p.id)}">Save revised coding</button>
             <button class="btn-secondary" data-review-restore="${escapeHtml(p.id)}">Restore model coding</button>
           </div>
-          <div class="review-comparison"><strong>Original model placement:</strong> ${escapeHtml(DOMAINS[ai.focusDomain].label)} focus · ${ai.infoLevel} discernment · ${ai.spatial} scope.${changed?' Current coding differs from the original model read.':''}</div>
+          <div class="review-comparison"><strong>Original model placement:</strong> ${escapeHtml(DOMAINS[ai.focusDomain].label)} focus.${changed?' Current coding differs from the original model read.':''}</div>
         </div>
       </div>`;
   }
@@ -2601,7 +2612,7 @@ Return ONLY this JSON object:
             <span class="roster-dot" style="background:${d.color}"></span>
             <div class="roster-info">
               <div class="roster-name">${escapeHtml(p.name || 'Unnamed resident')}${p.panelCode ? ` <span class="panel-code">${escapeHtml(p.panelCode)}</span>` : ''}</div>
-              <div class="roster-meta">${escapeHtml(d.label)} focus · ${p.infoLevel} discern · ${p.spatial} scope${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
+              <div class="roster-meta">${escapeHtml(d.label)} focus${p.pivotalMechanism ? ' · ' + escapeHtml(MECHANISMS[p.pivotalMechanism].label.toLowerCase()) : ''} · ${escapeHtml((p.humanReview&&p.humanReview.status)||'unreviewed')}</div>
             </div>
             <span class="roster-chevron">&#9656;</span>
             <button class="roster-remove" data-remove="${p.id}" title="Remove">&times;</button>
@@ -2653,12 +2664,13 @@ Return ONLY this JSON object:
     fieldValidation = null;
     expandedProfileId = null;
     currentWave = null;
+    setDemoNote(null);
     renderRoster();
     clearOutputPanels();
   });
 
   // ---- export / import: save the whole working session to a JSON file ----
-  const EXPORT_SCHEMA = 'community-trust-profile-v7-background';
+  const EXPORT_SCHEMA = 'community-trust-profile-v8-connection';
 
   function slugify(s){
     return (s || 'community').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-+|-+$)/g,'') || 'community';
@@ -2710,6 +2722,7 @@ Return ONLY this JSON object:
     });
 
     expandedProfileId = null;
+    setDemoNote(null);
     profiles = data.profiles.map(p => ({
       id: p.id || ('r' + (nextId++)),
       name: p.name || '',
@@ -2776,7 +2789,7 @@ Return ONLY this JSON object:
     }
   }
 
-  els.importBtn.addEventListener('click', () => els.importFile.click());
+  els.importBtn.addEventListener('click', () => { autoDemoCancelled = true; els.importFile.click(); });
   els.importFile.addEventListener('change', () => {
     const file = els.importFile.files[0];
     if(!file) return;
@@ -2814,7 +2827,30 @@ Return ONLY this JSON object:
     return res.json();
   }
   function setDbStatus(msg, isErr){ dbStatus.textContent = msg || ''; dbStatus.classList.toggle('err', !!isErr); }
+  // Label demo data clearly. The public API only serves communities marked is_demo.
+  const demoNote = document.getElementById('demo-note');
+  function setDemoNote(community){
+    if(!community || community.is_demo === false){ demoNote.hidden = true; demoNote.textContent = ''; return; }
+    demoNote.textContent = `Demo data: ${community.name} is an invented community. These stories and their background values are made up, not real residents.`;
+    demoNote.hidden = false;
+  }
 
+  // DEMO ONLY, placeholder: "connection to community" for the invented Carmel
+  // residents. Not in Supabase yet. Read from each demo story by hand, like the
+  // other demo background values, and shown as "inferred from story". Real
+  // residents are asked this question; it is never guessed.
+  const DEMO_EMBEDDEDNESS = {
+    r1:'deeply_embedded', r2:'connected', r3:'connected', r4:'deeply_embedded', r5:'few_ties', r6:'connected',
+    r7:'deeply_embedded', r8:'connected', r9:'connected', r10:'connected', r11:'few_ties', r12:'deeply_embedded',
+    r13:'few_ties', r14:'few_ties', r15:'deeply_embedded', r16:'isolated', r17:'deeply_embedded', r18:'few_ties',
+    r19:'connected', r20:'connected', r21:'deeply_embedded', r22:'isolated', r23:'few_ties', r24:'connected',
+    r25:'deeply_embedded', r26:'connected', r27:'deeply_embedded', r28:'few_ties', r29:'few_ties', r30:'deeply_embedded'
+  };
+  function demoBackground(community, r){
+    const bg = Object.assign({}, r.background || {});
+    if(community.is_demo !== false && community.name === 'Carmel' && !bg.embeddedness && DEMO_EMBEDDEDNESS[r.profile_key]) bg.embeddedness = DEMO_EMBEDDEDNESS[r.profile_key];
+    return bg;
+  }
   function rowsToPayload(community, wave, rows){
     return {
       schema: wave.schema_version || EXPORT_SCHEMA,
@@ -2827,8 +2863,8 @@ Return ONLY this JSON object:
         id: r.profile_key,
         panelCode: r.panel_code || null,
         collectedOn: r.collected_on || null,
-        background: r.background || {},
-        backgroundSource: r.background_source || null,
+        background: demoBackground(community, r),
+        backgroundSource: r.background_source || (DEMO_EMBEDDEDNESS[r.profile_key] && community.name === 'Carmel' && community.is_demo !== false ? 'inferred' : null),
         name: r.name,
         desc: r.description,
         domainScores: r.domain_scores,
@@ -2856,7 +2892,7 @@ Return ONLY this JSON object:
   async function loadWaveFromDb(opt){
     const { community, wave } = opt;
     const n = waveCount(wave);
-    if(profiles.length && !confirm(`Loading ${community.name}, ${wave.label} will replace the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} currently in the roster. Continue?`)) return;
+    if(profiles.length && JSON.stringify(profiles) !== autoDemoSnapshot && !confirm(`Loading ${community.name}, ${wave.label} will replace the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} currently in the roster. Continue?`)) return;
     hideError();
     dbLoadBtn.disabled = true;
     setDbStatus(`Loading ${community.name}, ${wave.label} (${n} stories)…`);
@@ -2864,6 +2900,7 @@ Return ONLY this JSON object:
       const rows = await dbGet(`ctp_profiles?wave_id=eq.${encodeURIComponent(wave.id)}&select=*&order=sort_order.asc`);
       if(!rows.length) throw new Error(`${wave.label} has no stories yet.`);
       loadExportPayload(rowsToPayload(community, wave, rows));
+      setDemoNote(community);
       setupChangePanel(community, wave);
       dbPicker.hidden = true;
       setDbStatus('');
@@ -2877,13 +2914,14 @@ Return ONLY this JSON object:
   let dbOptions = [];
   function describeOption(o){ return o ? (o.community.description || '') + (o.wave.notes ? ' — ' + o.wave.notes : '') : ''; }
   els.demoBtn.addEventListener('click', async () => {
+    autoDemoCancelled = true;
     hideError();
     dbPicker.hidden = false;
     dbSelect.innerHTML = '';
     dbLoadBtn.disabled = true;
     setDbStatus('Fetching communities…');
     try{
-      const comms = await dbGet('ctp_communities?select=id,name,description,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&order=name.asc');
+      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&order=name.asc');
       dbOptions = [];
       comms.forEach(c => (c.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number).forEach(w => dbOptions.push({ community: c, wave: w })));
       if(!dbOptions.length){ setDbStatus('No community waves are available in Supabase yet.', true); return; }
@@ -2902,6 +2940,28 @@ Return ONLY this JSON object:
   dbSelect.addEventListener('change', () => setDbStatus(describeOption(dbOptions[+dbSelect.value])));
   dbLoadBtn.addEventListener('click', () => { const o = dbOptions[+dbSelect.value]; if(o) loadWaveFromDb(o); });
   document.getElementById('db-cancel-btn').addEventListener('click', () => { dbPicker.hidden = true; setDbStatus(''); });
+
+  // ---- open with the Carmel demo (Wave 1) already loaded ----
+  // Runs once when the page opens. It steps aside if the person has already
+  // started (added a story, opened the picker or imported a file) or if
+  // Supabase can't be reached; the roster then simply starts empty as before.
+  let autoDemoCancelled = false, autoDemoSnapshot = null;
+  async function autoLoadDemo(){
+    try{
+      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&name=eq.Carmel');
+      const community = comms.find(c => c.is_demo !== false);
+      const wave = community && (community.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number)[0];
+      if(!wave || autoDemoCancelled || profiles.length) return;
+      const rows = await dbGet(`ctp_profiles?wave_id=eq.${encodeURIComponent(wave.id)}&select=*&order=sort_order.asc`);
+      if(!rows.length || autoDemoCancelled || profiles.length) return;
+      loadExportPayload(rowsToPayload(community, wave, rows));
+      setDemoNote(community);
+      setupChangePanel(community, wave);
+      autoDemoSnapshot = JSON.stringify(profiles);
+    }catch(err){
+      console.warn('Demo data did not load automatically:', err.message);
+    }
+  }
 
 
   // =====================================================================
@@ -2989,8 +3049,7 @@ Return ONLY this JSON object:
     const left = A.filter(p => !p.panel || !panelB.has(p.panel));
     const joined = B.filter(p => !p.panel || !byPanelA[p.panel]);
 
-    const measures = DOMAIN_ORDER.map(k => ({ key:k, label:DOMAINS[k].label, color:DOMAINS[k].color, kind:'domain' }))
-      .concat([{ key:'info', label:'Information discernment', color:'#c9cfe3', kind:'axis' }, { key:'spatial', label:'Spatial scope', color:'#c9cfe3', kind:'axis' }]);
+    const measures = DOMAIN_ORDER.map(k => ({ key:k, label:DOMAINS[k].label, color:DOMAINS[k].color, kind:'domain' }));
     const val = (p, m) => m.kind === 'axis' ? p[m.key] : (p.scores[m.key].evidence_status === 'insufficient' ? null : p.scores[m.key].score);
 
     const community = measures.map(m => {
@@ -3307,8 +3366,6 @@ Return ONLY this JSON object:
       name: p.name || 'Unnamed',
       domain_scores: p.domainScores,
       focus_domain: p.focusDomain,
-      info_level: p.infoLevel,
-      spatial: p.spatial,
       persona_summary: p.personaSummary
     }));
     const stats = computeDispersion();
@@ -3318,9 +3375,7 @@ Number of individual profiles: ${profileList.length}
 
 These per-domain statistics were computed deterministically from ADEQUATELY EVIDENCED individual domain codes only. Entries marked insufficient evidence were excluded rather than treated as neutral 50s. Treat these statistics as given facts; do not recompute or contradict them:
 ${statsSummary}
-Discernment: mean ${stats.discernment.mean}, range ${stats.discernment.min}-${stats.discernment.max}, stdev ${stats.discernment.stdDev}
-Spatial scope: mean ${stats.spatial.mean}, range ${stats.spatial.min}-${stats.spatial.max}, stdev ${stats.spatial.stdDev}
-Overall dispersion index (average stdev across all ${DOMAIN_ORDER.length + 2} measures): ${stats.overallIndex} (${stats.band})${mechanismPromptBlock()}
+Overall dispersion index (average stdev across all ${stats.domainsWithSd} domains with evidence): ${stats.overallIndex} (${stats.band})${mechanismPromptBlock()}
 
 Individual analyses, for narrative context only (do not recompute the numbers above from these — they are already computed):
 ${JSON.stringify(individuals)}
@@ -3331,7 +3386,7 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
 {
   "focus_domain": "the key where community-wide intervention would be most consequential, chosen from the given per-domain stats",
   "focus_rationale": "1-2 sentences explaining why, referencing the evidenced mean, evidence coverage, community confidence, and divergence for that domain",
-  "community_summary": "Up to 300 words, in flowing paragraph prose (not bullet points), giving a full description of the community's trust landscape. Explicitly cover: (a) CONVERGENCE — which domains or dimensions show broad agreement, and what those individuals have in common; (b) DIVERGENCE — which domains or dimensions show real disagreement; (c) the likely SOURCE of that divergence and convergence, grounded in traits actually present in the individual profiles (roles, information habits, geography, discernment, spatial scope) rather than invented demographics; (d) concretely, which kinds of residents — named or described by their actual stated traits, not fabricated categories — tend to fall on each side of a divide. Do not flatten real disagreement into a false consensus, and do not invent characteristics the profiles don't support.",
+  "community_summary": "Up to 300 words, in flowing paragraph prose (not bullet points), giving a full description of the community's trust landscape. Explicitly cover: (a) CONVERGENCE — which domains or dimensions show broad agreement, and what those individuals have in common; (b) DIVERGENCE — which domains or dimensions show real disagreement; (c) the likely SOURCE of that divergence and convergence, grounded in traits actually present in the individual profiles (roles, information habits, geography) rather than invented demographics; (d) concretely, which kinds of residents — named or described by their actual stated traits, not fabricated categories — tend to fall on each side of a divide. Do not flatten real disagreement into a false consensus, and do not invent characteristics the profiles don't support.",
   "cohort_recommendation": "1-2 sentences on which type of constituency organization should nominate a monitor for this community, and why",
   "trusted_messenger_strategy": "1-2 sentences on the trusted-messenger approach a monitoring team should use here, ideally naming a domain where the community already has higher trust as the channel",
   "monitor_functions": [
@@ -3393,33 +3448,24 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
         <div class="coord-pill"><span class="k">COMMUNITY</span>${escapeHtml(communityName)}</div>
         <div class="coord-pill"><span class="k">PROFILES</span>${profileCount}</div>
         <div class="coord-pill"><span class="k">FOCUS</span>${escapeHtml(d.label)}</div>
-        <div class="coord-pill"><span class="k">DISCERN</span>${stats.discernment.mean} · ${infoLabel(stats.discernment.mean)}</div>
-        <div class="coord-pill"><span class="k">SCOPE</span>${stats.spatial.mean} · ${spatialLabel(stats.spatial.mean)}</div>
         <div class="coord-pill"><span class="k">DISPERSION</span>${stats.overallIndex} · ${stats.band}</div>
       </div>
       <div class="rec-section">
         <h3>1 · What we think is happening</h3>
         <p class="community-summary-text">${escapeHtml(rec.community_summary || '')}</p>
         <p style="margin:14px 0 6px;font-size:13.5px;color:#b9c0d6;">Likely communal asset to leverage: <b style="color:var(--parchment-2);"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${asset.color};margin-right:5px;"></span>${escapeHtml(asset.label)}</b> (${stats.domains[assetKey].mean === null ? 'insufficient evidence' : stats.domains[assetKey].mean + '/100 evidenced mean'}).</p>
-        <p style="margin:0;font-size:13px;color:#8890ac;">Discernment: mean ${stats.discernment.mean}, range ${stats.discernment.min}\u2013${stats.discernment.max} across the roster.</p>
-        <p style="margin:4px 0 0;font-size:13px;color:#8890ac;">Spatial scope: mean ${stats.spatial.mean}, range ${stats.spatial.min}\u2013${stats.spatial.max} across the roster.</p>
       </div>
       <div class="rec-section">
-        <h3>2 · Where the community divides</h3>
-        ${rec.mechanism_summary ? `<p style="margin-bottom:12px;">${escapeHtml(rec.mechanism_summary)}</p>` : ''}
-        ${(rec.fault_lines || []).length ? `<div class="fn-list">${rec.fault_lines.map(f => `<div class="fn-card"><div class="fn-title">${escapeHtml(f.name)}${f.mechanism ? ` <span class="tag ev-mixed">${escapeHtml(MECHANISMS[f.mechanism].label)}</span>` : ''}</div><div class="fn-app">${escapeHtml(f.statement)}</div>${f.bridge ? `<div class="fn-app" style="margin-top:4px;"><b style="color:var(--parchment-2);">Bridge:</b> ${escapeHtml(f.bridge)}</div>` : ''}</div>`).join('')}</div><p style="margin:10px 0 0;font-size:13px;color:#8890ac;">The Fault Lines panel shows which residents sit on each side.</p>` : `<p style="margin:0;font-size:14px;color:#b9c0d6;">No fault line was named. The roster may be too small or too uniform; check the Fault Lines panel for computed candidates.</p>`}
-      </div>
-      <div class="rec-section">
-        <h3>3 · What we don't yet know</h3>
+        <h3>2 · What we don't yet know</h3>
         ${gapHtml}
       </div>
       <div class="rec-section">
-        <h3>4 · What the team should investigate</h3>
+        <h3>3 · What the team should investigate</h3>
         ${questionsHtml}
         <p class="deficit-line">${deficit === null ? 'No focus-domain deficit is calculated because the roster lacks usable evidence for that domain.' : 'Focus-domain deficit (inferred from evidenced profiles, not measured): ' + deficit + '/100 — a community-level hypothesis for audit, not a cost figure.'} Real cost-of-distrust requires the administrative and behavioral data a field audit collects.</p>
       </div>
       <div class="rec-section">
-        <h3>5 · What might work</h3>
+        <h3>4 · What might work</h3>
         <p style="margin-bottom:10px;">${escapeHtml(rec.cohort_recommendation || '')}</p>
         <p style="margin-bottom:14px;">${escapeHtml(rec.trusted_messenger_strategy || '')}</p>
         <div class="fn-list">${fnHtml}</div>
@@ -3468,6 +3514,7 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
   renderRoster();
   clearOutputPanels();
   setupValidationStage();
+  autoLoadDemo();
 
 })();
 
