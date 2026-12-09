@@ -1,3 +1,5 @@
+-- APPLIED to the live database on 2026-12-09 (04:35 UTC); see CHANGELOG.md. Do not run again.
+-- Undo: supabase/backup_2026-12-09_story_text_before.json holds the earlier text.
 -- Carmel demo: add a closing paragraph to 30 stories that shows each storyteller's
 -- connection to the community (the basis for the cube's Y position). Demo data only.
 -- Run once in the SQL Editor of the community-trust-profile project.
