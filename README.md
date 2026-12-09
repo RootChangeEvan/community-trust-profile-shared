@@ -70,6 +70,9 @@ Prompt rules already in place:
 | `tests/` | Browser tests with Playwright (see below) |
 | `figure/` | Scripts that draw the publication figure of the cube (SVG, PNG, PDF) |
 | `docs/ui-review/` | Six role-based reviews of the interface (December 2026) |
+| `docs/BACKGROUNDER.md` | One-file briefing to attach to a new Claude chat about this project |
+| `CHANGELOG.md` | What changed each time the live site was updated, and how to roll back |
+| `preview/` | Preview pages: work-in-progress versions published beside the live app |
 
 ## Running the tests
 
@@ -89,8 +92,16 @@ Each test also checks its numbers against an independent Python calculation.
 
 ## Working together
 
-- **Never work directly on `main`.** `main` is the live app. Make a branch (`evan/...` or `<name>/...`), push it, and open a pull request.
-- **One file means collisions.** Two people editing `index.html` at once will conflict. Agree who is changing what before starting, and keep pull requests small.
+Evan and Beryl can both post to the live site in the same way.
+
+- **Do the work on a branch.** `main` is the live site. Make a branch (`evan/...` or `beryl/...`) and push your work there.
+- **Two ways to go live:**
+    - **A preview page** for something you want others to see without replacing the live app. Copy the version to `preview/<name>/index.html` on `main` and list it in `preview/README.md`. It appears at `https://rootchangeevan.github.io/community-trust-profile-shared/preview/<name>/`.
+    - **The live app itself.** Merge the branch into `main`, through a pull request or directly, once the two of you have agreed. This replaces what everyone sees.
+- **Every time the live site changes, add an entry at the top of `CHANGELOG.md` in the same commit.** It says what changed compared with the previous live version, who posted it, where it came from, and the commit id to roll back to.
+- **Nothing is lost.** Every posted version stays in the history and can be restored by reverting. Never force-push to `main`, because that erases history.
+- **The database is shared and isn't in git.** Agree before running any SQL against the Supabase project. A revert in GitHub doesn't undo a database change. Record database changes in `CHANGELOG.md` too.
+- **One file means collisions.** Two people editing `index.html` at once will conflict. Agree who is changing what before starting, and keep changes small.
 - **Run the tests before merging.** Add or update a test for anything that changes numbers.
 - **Bump the version** in the file's title and the export `schema` string when the data shape changes.
 
