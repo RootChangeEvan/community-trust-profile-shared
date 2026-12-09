@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-08 · rev10.4 · Beryl
+
+- **Explore by Background: a Clear button is always shown** next to the story count ("Clear: show all 25 stories"). It removes every choice and brings every story back into the cube. It is greyed out when nothing is picked.
+- **Gender choices are now** Woman, Man, Non-binary, Transgender woman, Transgender man, plus "Not stated". "Genderqueer or gender non-conforming", "Two-Spirit" and "Prefer to self-describe" were removed. No demo story used them; an old saved "another identity" answer now shows as Not stated.
+- Source: branch `beryl/background-explorer`.
+- To roll back: `aa480f6`. No database change.
+
 ## 2026-12-08 · rev10.3 · Beryl
 
 - **Explore by Background redesigned.** Eight questions in this order: Age, Gender, Years in community, Children at home, Education, Community embeddedness, Language, Income source. Each answer is a button showing how many stories gave it. Pick several and choose whether stories must match any of them (OR) or all of them (AND). Matching stories appear as cards that open the full story. A caution appears when fewer than 5 stories match.

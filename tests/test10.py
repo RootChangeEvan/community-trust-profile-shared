@@ -55,9 +55,9 @@ with sync_playwright() as pw:
     check('Add Profile form shown, its button hidden', pg.locator('section.profile-step').is_visible() and pg.locator('#analyze-btn').is_hidden())
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     gopts = pg.locator('#bg-entry-grid select[data-bg-new="gender"] option').all_text_contents()
-    check('gender options', gopts == ['Not stated', 'Woman', 'Man', 'Non-binary', 'Transgender woman', 'Transgender man', 'Genderqueer or gender non-conforming', 'Two-Spirit', 'Prefer to self-describe…'], gopts)
+    check('gender options', gopts == ['Not stated', 'Woman', 'Man', 'Non-binary', 'Transgender woman', 'Transgender man'], gopts)
     gchips = [re.sub(r'\s*\d+$', '', t) for t in pg.locator('.bgx-card', has=pg.locator('h4', has_text='Gender')).locator('.bgx-chip').all_inner_texts()]
-    check('gender chips in Explore', 'Non-binary' in gchips and 'Prefer to self-describe' in gchips and gchips[-1].startswith('Not stated'), gchips)
+    check('gender chips in Explore', gchips == ['Woman', 'Man', 'Non-binary', 'Transgender woman', 'Transgender man', 'Not stated'], gchips)
     check('change over time panel removed', pg.locator('#change-panel').is_hidden())
     # switching wave from the untouched demo needs no confirmation
     pg.click('#demo-btn'); pg.wait_for_timeout(300)

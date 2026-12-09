@@ -853,6 +853,10 @@
   .bgx-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 0; border-top:1px solid rgba(245,245,245,.12); border-bottom:1px solid rgba(245,245,245,.12); margin-bottom:16px; font-size:13.5px; color:#dcdfec; }
   .bgx-bar b{ color:var(--parchment-2); }
   .bgx-bar .clear-link{ margin-left:auto; }
+  .bgx-clear{ margin-left:auto; background:var(--brass); border:1px solid var(--brass); color:#14203a; font-weight:600; font-size:13px; padding:7px 14px; min-height:36px; border-radius:999px; cursor:pointer; }
+  .bgx-clear:hover{ background:var(--brass-2); }
+  .bgx-clear:disabled{ background:transparent; color:#9aa3c0; border-color:rgba(245,245,245,.2); font-weight:400; cursor:default; }
+  .bgx-clear:focus-visible{ outline:2px solid var(--brass-2); outline-offset:2px; }
   .bgx-k{ font:11px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--brass-2); margin:20px 0 8px; }
   .bgx-summary{ font-size:15px; line-height:1.65; color:#eef0f6; margin:0; }
   .bgx-summary b{ color:var(--parchment-2); }
@@ -1410,7 +1414,7 @@
   // free:true lets the person type an "Other (specify)" answer.
   const BACKGROUND_VARS = [
     { key:'age_band', label:'Age', options:[['18_29','18–29'],['30_44','30–44'],['45_64','45–64'],['65_plus','65+']] },
-    { key:'gender', label:'Gender', free:true, otherLabel:'Prefer to self-describe', options:[['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['trans_woman','Transgender woman'],['trans_man','Transgender man'],['genderqueer','Genderqueer or gender non-conforming'],['two_spirit','Two-Spirit']] },
+    { key:'gender', label:'Gender', options:[['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['trans_woman','Transgender woman'],['trans_man','Transgender man']] },
     { key:'years_here', label:'Years in community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
     { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['hs_diploma','High school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
@@ -1422,7 +1426,7 @@
   ];
   // Older answers carried over to the current options.
   const BG_LEGACY = {
-    gender: { another:'Another identity' },
+    gender: { another: BG_NS, genderqueer: BG_NS, two_spirit: BG_NS, 'Another identity': BG_NS },
     education: { ba_plus:'college_degree', hs_or_less:'hs_diploma' },
     language: { vietnamese:'Vietnamese' },
     work: { not_paid: BG_NS }
@@ -1612,7 +1616,7 @@
         <span class="expl">${bgMode === 'or' ? 'A story appears if it matches any answer you pick.' : 'A story appears only if it matches every question you pick from. Two answers to the same question still count as either.'}</span>
       </div>
       <div class="bgx-cards">${cards}</div>
-      <div class="bgx-bar"><span class="cnt"><b>${active ? sub.length : profiles.length}</b> of ${profiles.length} stories</span>${picked ? `<span class="bgx-picks">${picked}</span>` : '<span class="bgx-none">No answers picked yet</span>'}${active ? '<button class="clear-link" id="bgx-clear">Clear all</button>' : ''}</div>
+      <div class="bgx-bar"><span class="cnt"><b>${active ? sub.length : profiles.length}</b> of ${profiles.length} stories</span>${picked ? `<span class="bgx-picks">${picked}</span>` : '<span class="bgx-none">No answers picked yet</span>'}<button type="button" class="bgx-clear" id="bgx-clear"${active ? '' : ' disabled'} title="Remove every choice and show all stories in the cube">Clear: show all ${profiles.length} stories</button></div>
       ${results}`;
     els.bgxContent.querySelectorAll('[data-bgx-key]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.bgxKey, v = b.dataset.bgxVal;

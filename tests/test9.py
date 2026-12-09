@@ -60,6 +60,7 @@ with sync_playwright() as pw:
     print('after removing first pick:', pg.locator('.bgx-bar .cnt').inner_text())
     pg.click('#bgx-clear'); pg.wait_for_timeout(150)
     print('cleared:', pg.locator('.bgx-bar .cnt').inner_text(), '| faded:', pg.locator('#marker-layer .marker.filtered-out').count())
+    print('clear button always shown, off when nothing picked:', pg.locator('#bgx-clear').is_visible(), pg.locator('#bgx-clear').is_disabled(), pg.locator('#bgx-clear').inner_text())
     # Graduate degree alone; Other education (typed answers)
     card('Education').locator('.bgx-chip', has_text='Graduate degree').click(); pg.wait_for_timeout(150)
     print('graduate:', pg.locator('.bgx-bar .cnt').inner_text(), pg.locator('.bgx-story .nm').all_inner_texts(), '| inferred tag:', pg.locator('.bgx-story .bgx-tag.inf').count())
