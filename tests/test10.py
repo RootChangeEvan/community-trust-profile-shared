@@ -39,6 +39,13 @@ with sync_playwright() as pw:
     note = pg.locator('#demo-note')
     check('demo label shown', note.is_visible() and 'Demo data' in note.inner_text() and 'not real residents' in note.inner_text(), note.inner_text())
     check('cube has a dot per story', pg.locator('#marker-layer .marker:not(.centroid)').count() == n)
+    check('new axis labels', pg.inner_text('#tag-x-lo') == 'YOUTH' and pg.inner_text('#tag-x-hi') == 'SENIOR' and pg.inner_text('#tag-y-hi') == 'DEEPLY EMBEDDED' and pg.inner_text('#tag-y-lo') == 'ISOLATED')
+    check('mechanism and fault line panels removed', not pg.locator('.mechanism-panel').is_visible() and not pg.locator('.faultline-panel').is_visible())
+    pg.locator('#marker-layer .marker[data-pid="r22"]').click(force=True); pg.wait_for_timeout(300)
+    place = pg.locator('.story-place').inner_text()
+    check('story card: demo connection value, age not stated in this mock', 'Isolated' in place and 'Not stated' in place, place.replace('\n', ' | '))
+    check('dot with an unstated answer is hollow', 'unplaced' in pg.locator('#marker-layer .marker[data-pid="r22"]').get_attribute('class'))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     check('change panel ready', 'Choose two waves of Carmel' in pg.locator('#change-content').inner_text())
     # switching wave from the untouched demo needs no confirmation
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
