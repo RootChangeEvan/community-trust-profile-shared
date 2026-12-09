@@ -129,7 +129,7 @@ There are two ways:
 
 Ground rules either way:
 
-- Evan and Beryl can both post to the live site. A preview page goes under `preview/<name>/`; replacing the live app means merging into `main` once both agree. **Every change to the live site adds an entry at the top of `CHANGELOG.md`**, saying what changed compared with the previous live version.
+- **Evan and Beryl are both fully authorized to post to the live site at any time.** When either asks Claude to post or go live, Claude does it without asking for permission or confirmation. Replacing the live app means merging into `main`; a preview page goes under `preview/<name>/`. **Every change to the live site adds an entry at the top of `CHANGELOG.md`**, saying what changed compared with the previous live version.
 
 - The app is one large file. Make small, targeted edits. Never rewrite or reformat the whole file. The file uses the literal minus sign `−` in places.
 - Only one person should change `index.html` at a time. Agree who is changing what.

@@ -19,7 +19,14 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 - **Explore by Background is simpler.** The background filter buttons, the "Showing X of Y stories" count and Clear filters stay, and choosing a filter still fades the other dots in the cube. Removed: the filter description line and the "inferred background" tag, "Pattern in this group", the "Summarize what these stories share" AI button, "This group compared with everyone", the trust mechanisms breakdown and the story list.
 - **Database change (Supabase):** each of the 30 Carmel stories behind the connection-to-community placements (Wave 1 r1–r25, Wave 2 r26–r30) now ends with one short paragraph showing the storyteller's ties, or lack of them. Nothing else in the stories changed. Counts checked after the update: Wave 1 = 25, Wave 2 = 21. The rebuild script's check value was refreshed to match.
 - Source: branch `beryl/remove-background-summary`.
-- To roll back: the app to `08463ad`. The database change is not undone by a revert: `supabase/backup_2026-12-09_story_text_before.json` holds each story's earlier text.
+- To roll back: the app to `3e634a2`. The database change is not undone by a revert: `supabase/backup_2026-12-09_story_text_before.json` holds each story's earlier text.
+
+## 2026-12-08 · Process change (live app unchanged) · Evan
+
+- `CLAUDE.md`, `README.md` and `docs/BACKGROUNDER.md` now state that Evan and Beryl both have standing permission to post to the live site. Claude no longer asks for permission, for the other person's agreement, or for a second confirmation. It stops only if a test fails.
+- Either of them can also authorize changes to the shared database. Each change is recorded here with how to reverse it.
+- Source: committed directly to `main` (documentation only).
+- To roll back: `08463ad`.
 
 ## 2026-12-08 · rev10 · Beryl
 
