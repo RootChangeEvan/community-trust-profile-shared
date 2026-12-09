@@ -853,9 +853,9 @@
   .bgx-bar{ display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:10px 0; border-top:1px solid rgba(245,245,245,.12); border-bottom:1px solid rgba(245,245,245,.12); margin-bottom:16px; font-size:13.5px; color:#dcdfec; }
   .bgx-bar b{ color:var(--parchment-2); }
   .bgx-bar .clear-link{ margin-left:auto; }
-  .bgx-clear{ margin-left:auto; background:var(--brass); border:1px solid var(--brass); color:#14203a; font-weight:600; font-size:13px; padding:7px 14px; min-height:36px; border-radius:999px; cursor:pointer; }
-  .bgx-clear:hover{ background:var(--brass-2); }
-  .bgx-clear:disabled{ background:transparent; color:#9aa3c0; border-color:rgba(245,245,245,.2); font-weight:400; cursor:default; }
+  .bgx-mode .bgx-clear{ margin-left:10px; background:transparent; border:1.5px solid var(--brass); color:var(--brass-2); font-weight:600; font-size:13px; padding:7px 14px; min-height:36px; border-radius:999px; cursor:pointer; }
+  .bgx-mode .bgx-clear:hover{ background:rgba(255,181,0,.14); }
+  .bgx-mode .bgx-clear:disabled{ background:transparent; color:#9aa3c0; border-color:rgba(245,245,245,.2); font-weight:400; cursor:default; }
   .bgx-clear:focus-visible{ outline:2px solid var(--brass-2); outline-offset:2px; }
   .bgx-k{ font:11px 'IBM Plex Mono',monospace; letter-spacing:.08em; text-transform:uppercase; color:var(--brass-2); margin:20px 0 8px; }
   .bgx-summary{ font-size:15px; line-height:1.65; color:#eef0f6; margin:0; }
@@ -1613,10 +1613,11 @@
         <span class="lbl">Show stories that match</span>
         <button type="button" data-bgx-mode="or" aria-pressed="${bgMode === 'or'}" class="${bgMode === 'or' ? 'on' : ''}">Any choice <small>OR</small></button>
         <button type="button" data-bgx-mode="and" aria-pressed="${bgMode === 'and'}" class="${bgMode === 'and' ? 'on' : ''}">All choices <small>AND</small></button>
+        <button type="button" class="bgx-clear" id="bgx-clear"${active ? '' : ' disabled'} title="Remove every choice and show all ${profiles.length} stories in the cube">✕ Clear all choices</button>
         <span class="expl">${bgMode === 'or' ? 'A story appears if it matches any answer you pick.' : 'A story appears only if it matches every question you pick from. Two answers to the same question still count as either.'}</span>
       </div>
       <div class="bgx-cards">${cards}</div>
-      <div class="bgx-bar"><span class="cnt"><b>${active ? sub.length : profiles.length}</b> of ${profiles.length} stories</span>${picked ? `<span class="bgx-picks">${picked}</span>` : '<span class="bgx-none">No answers picked yet</span>'}<button type="button" class="bgx-clear" id="bgx-clear"${active ? '' : ' disabled'} title="Remove every choice and show all stories in the cube">Clear: show all ${profiles.length} stories</button></div>
+      <div class="bgx-bar"><span class="cnt"><b>${active ? sub.length : profiles.length}</b> of ${profiles.length} stories</span>${picked ? `<span class="bgx-picks">${picked}</span>` : '<span class="bgx-none">No answers picked yet</span>'}</div>
       ${results}`;
     els.bgxContent.querySelectorAll('[data-bgx-key]').forEach(b => b.addEventListener('click', () => {
       const k = b.dataset.bgxKey, v = b.dataset.bgxVal;
