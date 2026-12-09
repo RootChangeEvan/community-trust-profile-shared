@@ -17,11 +17,24 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 - **Explore by Background redesigned.** Eight questions in this order: Age, Gender, Years in community, Children at home, Education, Community embeddedness, Language, Income source. Each answer is a button showing how many stories gave it. Pick several and choose whether stories must match any of them (OR) or all of them (AND). Matching stories appear as cards that open the full story. A caution appears when fewer than 5 stories match.
 - **New answer lists.** Education: less than high school diploma, high school diploma, some college, college degree, graduate degree, other (typed). Language: English, Spanish, other (typed). Income source: salaried, hourly, self-employed, gig worker, student, retired, looking for work. Gender: woman, man, non-binary, transgender woman, transgender man, genderqueer or gender non-conforming, Two-Spirit, prefer to self-describe (typed). "Not stated" is always available. Older saved answers carry over: "BA or more" becomes college degree, "not paid" becomes not stated, and Vietnamese becomes a typed language.
-- **Demo only:** five Carmel residents whose jobs need one (physician, pharmacist, epidemiologist, principal, librarian) now show a graduate degree, marked inferred. This is set in `index.html` (`DEMO_GRAD_DEGREE`); Supabase is unchanged.
+- **Demo only:** five Carmel residents whose jobs need one (physician, pharmacist, epidemiologist, principal, librarian) now show a graduate degree, marked inferred. Evan's database alignment of Dec 9 already stores these values; `index.html` (`DEMO_GRAD_DEGREE`) gives the same answer for older copies of the data.
 - **Trust mechanisms hidden everywhere**: story cards, roster and coding review. The coded data is kept.
 - **The "Add Profile to Community" button is hidden.** The Add an Individual Profile form still shows, but it can't add a story until the button comes back.
 - Source: branch `beryl/background-explorer`.
-- To roll back: `80b9248`. No database change.
+- To roll back: `00d4428`. No database change in this version.
+
+## 2026-12-09 · Database alignment (live app unchanged) · Evan
+
+- **What it changes:** the stored background answers in Supabase, so they match the current app. The app looks the same, but its answers now come from the database instead of from placeholders in `index.html`.
+    - Adds "connection to community" (`embeddedness`) for the 30 Carmel storytellers (all 46 stories). These are the same demo values the app already showed, marked inferred.
+    - Moves old answer codes to the current options:
+        - education `ba_plus` becomes `college_degree`, or `graduate_degree` for r2, r8, r12, r21 and r24;
+        - work `not_paid` becomes `not_stated`;
+        - language `vietnamese` becomes `Vietnamese`.
+    - Story text, scores and waves are untouched. Wave 2 stays in the database and stays hidden in the app.
+- **Script:** `supabase/2026-12-09_align_background.sql`, run by Evan in the SQL Editor. Its last query checks the result against the expected values.
+- **Rebuild script:** `supabase/setup_and_demo_data.sql` now builds this aligned state, with refreshed check values.
+- **To reverse:** the script saves the earlier answers in the table `ctp_profiles_background_backup_20261209` (and in `supabase/backup_2026-12-09_background_before.json`). Run: `update public.ctp_profiles p set background = b.background from public.ctp_profiles_background_backup_20261209 b where b.id = p.id;`
 
 ## 2026-12-08 · rev10.2 · Beryl
 
