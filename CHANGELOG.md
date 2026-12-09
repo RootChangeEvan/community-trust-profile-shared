@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-08 · Process change (live app unchanged) · Evan
+
+- `CLAUDE.md`, `README.md` and `docs/BACKGROUNDER.md` now state that Evan and Beryl both have standing permission to post to the live site. Claude no longer asks for permission, for the other person's agreement, or for a second confirmation. It stops only if a test fails.
+- Either of them can also authorize changes to the shared database. Each change is recorded here with how to reverse it.
+- Source: committed directly to `main` (documentation only).
+- To roll back: `08463ad`.
+
 ## 2026-12-08 · rev10 · Beryl
 
 - Evan and Beryl agreed to replace the live app with this version.

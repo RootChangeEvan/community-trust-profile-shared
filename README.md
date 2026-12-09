@@ -92,15 +92,15 @@ Each test also checks its numbers against an independent Python calculation.
 
 ## Working together
 
-Evan and Beryl can both post to the live site in the same way.
+**Evan and Beryl are both fully authorized to post to the live site, at any time, without asking each other or confirming with Claude.** They coordinate between themselves. Claude posts when either asks (see `CLAUDE.md`).
 
 - **Do the work on a branch.** `main` is the live site. Make a branch (`evan/...` or `beryl/...`) and push your work there.
 - **Two ways to go live:**
-    - **A preview page** for something you want others to see without replacing the live app. Copy the version to `preview/<name>/index.html` on `main` and list it in `preview/README.md`. It appears at `https://rootchangeevan.github.io/community-trust-profile-shared/preview/<name>/`.
-    - **The live app itself.** Merge the branch into `main`, through a pull request or directly, once the two of you have agreed. This replaces what everyone sees.
+    - **The live app itself.** Merge the branch into `main`. This replaces what everyone sees at the main link.
+    - **A preview page,** when you want others to see something without replacing the live app. Copy the version to `preview/<name>/index.html` on `main` and list it in `preview/README.md`. It appears at `https://rootchangeevan.github.io/community-trust-profile-shared/preview/<name>/`.
 - **Every time the live site changes, add an entry at the top of `CHANGELOG.md` in the same commit.** It says what changed compared with the previous live version, who posted it, where it came from, and the commit id to roll back to.
 - **Nothing is lost.** Every posted version stays in the history and can be restored by reverting. Never force-push to `main`, because that erases history.
-- **The database is shared and isn't in git.** Agree before running any SQL against the Supabase project. A revert in GitHub doesn't undo a database change. Record database changes in `CHANGELOG.md` too.
+- **The database is shared and isn't in git.** Evan or Beryl can authorize SQL changes. Record each one in `CHANGELOG.md` with how to reverse it, because a revert in GitHub doesn't undo a database change.
 - **One file means collisions.** Two people editing `index.html` at once will conflict. Agree who is changing what before starting, and keep changes small.
 - **Run the tests before merging.** Add or update a test for anything that changes numbers.
 - **Bump the version** in the file's title and the export `schema` string when the data shape changes.
