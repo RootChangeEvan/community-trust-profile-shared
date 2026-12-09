@@ -1,0 +1,738 @@
+[
+ {
+  "id": "783fc8ed-4a99-48a1-b469-272094804afa",
+  "profile_key": "r1",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "45_64",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "f819cb3e-25bf-4cd7-9d63-ca9befb1f1b6",
+  "profile_key": "r2",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "retired",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "97f96c1a-dd47-48dd-afe5-30fc76327a77",
+  "profile_key": "r3",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "608a4bb3-6c26-4392-ab3e-275fafd8970a",
+  "profile_key": "r4",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Valley",
+   "work": "self_employed",
+   "gender": "man",
+   "housing": "own",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "89f1581a-7144-422c-8b80-3fe5d61f104f",
+  "profile_key": "r5",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "student",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "18_29",
+   "language": "english",
+   "education": "some_college",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "385ab849-b7d2-4230-ad26-321640325930",
+  "profile_key": "r6",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Valley",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "a7bedf0a-06af-468d-a838-b9c37cd8f009",
+  "profile_key": "r7",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "self_employed",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "45_64",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "fdfc8150-6b89-4b51-8134-8895c2b52b17",
+  "profile_key": "r8",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "self_employed",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "15_plus",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "b2ecfac8-f070-4c8c-9e00-759b37d82209",
+  "profile_key": "r9",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "d46e0e18-58a8-4cd2-9047-08da6484a90e",
+  "profile_key": "r10",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "not_paid",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "b50fb8a8-d519-42b3-b709-a8105b25090c",
+  "profile_key": "r11",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "under_5",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "b55e01f5-8a4b-46c8-b657-007185cdef73",
+  "profile_key": "r12",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "own",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "0c42e350-56c5-4a30-843b-237e5208f857",
+  "profile_key": "r13",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "baec8f78-3cde-4dc5-bce1-ca7a5ff71991",
+  "profile_key": "r14",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "e9536479-77b8-4120-a9df-233edeb89d8f",
+  "profile_key": "r15",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "5_14",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "21937329-a945-49e8-8b8e-393653c2dff8",
+  "profile_key": "r16",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Coast",
+   "work": "gig",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "18_29",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "3f5f31b7-ee24-421b-b482-39babfa16bba",
+  "profile_key": "r17",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "not_stated",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "5ddbd29e-5460-485d-aa5d-c9a759187df4",
+  "profile_key": "r18",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "d7aac41f-c0a9-4156-9e5b-f448ba3d497c",
+  "profile_key": "r19",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "531591a6-5efc-45f4-9752-83a257a296c5",
+  "profile_key": "r20",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Commutes in",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "not_stated",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "d1bffc50-4869-49f6-ae00-f59f5685d7bd",
+  "profile_key": "r21",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "self_employed",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "not_stated",
+   "education": "ba_plus",
+   "years_here": "5_14",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "7b3cb68a-8f3e-4180-b9b0-cf79d7f16d45",
+  "profile_key": "r22",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "93136628-af75-44b4-b93b-fe09afdcede6",
+  "profile_key": "r23",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Coast",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "5_14",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "2b563713-ae5f-4fac-b429-5552b04e3fae",
+  "profile_key": "r24",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "5_14",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "2548de52-1b4b-447d-b6e6-bfc8b71a595d",
+  "profile_key": "r25",
+  "wave_id": "33a4e6c0-68d0-43ac-9b87-32f95a66b17a",
+  "background": {
+   "area": "Town",
+   "work": "self_employed",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "45_64",
+   "language": "vietnamese",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "9a33604c-3702-4451-92ff-62b2df68686f",
+  "profile_key": "r1",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "45_64",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "ea69b6da-d407-46d2-b8b8-bd8759db6826",
+  "profile_key": "r2",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "retired",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "b30644b2-3918-4eb7-af42-86bc00a908b3",
+  "profile_key": "r4",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Valley",
+   "work": "self_employed",
+   "gender": "man",
+   "housing": "own",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "7e427da6-f567-4111-96d9-b07927ee74f7",
+  "profile_key": "r6",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Valley",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "28abeccd-1a08-4ed1-ae7b-f9950f8b1469",
+  "profile_key": "r7",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "self_employed",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "45_64",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "2f45204c-7991-47da-aeb1-acd91d487678",
+  "profile_key": "r9",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "8a0824d7-b312-4e26-ae29-6e39df07e3ae",
+  "profile_key": "r10",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "not_paid",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "f557e14d-c0d3-4eb2-bdc4-df54c3ecbe09",
+  "profile_key": "r11",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "under_5",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "2a224a0e-7b0a-48d9-8b4f-5d3ca8de1bcb",
+  "profile_key": "r12",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "own",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "15_plus",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "f70145bf-09cb-49eb-9db4-cde5d6aacf84",
+  "profile_key": "r14",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "30_44",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "ede65d0d-aadb-4c6f-b91b-4b96e04dd2d3",
+  "profile_key": "r15",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "5_14",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "9c79564e-af6f-4323-bf07-991c9b11826d",
+  "profile_key": "r19",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "3d8c1a38-9196-4792-ba7c-41c6652b41ad",
+  "profile_key": "r20",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Commutes in",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "rent",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "not_stated",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "189e6662-ee12-4d0f-a0ef-9b847c2e9f84",
+  "profile_key": "r23",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Coast",
+   "work": "hourly",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "5_14",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "f2d4fa29-ff6b-4276-8473-d3f5176528c5",
+  "profile_key": "r24",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "5_14",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "49b78e96-b2c8-4fe2-8d2a-bb290694ac26",
+  "profile_key": "r25",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "self_employed",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "45_64",
+   "language": "vietnamese",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "efefeabe-290c-4c39-9d95-f17f20f15fa8",
+  "profile_key": "r26",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Valley",
+   "work": "hourly",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "30_44",
+   "language": "spanish",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "yes"
+  }
+ },
+ {
+  "id": "b1be1907-5c64-41bb-aa53-0ee655e0dae0",
+  "profile_key": "r27",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "retired",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "65_plus",
+   "language": "english",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "af6e261d-6e65-4eaa-b919-2f02666af05d",
+  "profile_key": "r28",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "not_stated",
+   "work": "gig",
+   "gender": "man",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "english",
+   "education": "some_college",
+   "years_here": "not_stated",
+   "children_home": "not_stated"
+  }
+ },
+ {
+  "id": "141936a6-1dfc-47da-9b06-df8030ef4f95",
+  "profile_key": "r29",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Commutes in",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "18_29",
+   "language": "english",
+   "education": "ba_plus",
+   "years_here": "under_5",
+   "children_home": "no"
+  }
+ },
+ {
+  "id": "4791d892-2802-4402-bf9a-06400f7b42b9",
+  "profile_key": "r30",
+  "wave_id": "bd232da7-4b65-46d6-9791-bc7bc1f5a172",
+  "background": {
+   "area": "Town",
+   "work": "salaried",
+   "gender": "woman",
+   "housing": "not_stated",
+   "age_band": "not_stated",
+   "language": "vietnamese",
+   "education": "not_stated",
+   "years_here": "not_stated",
+   "children_home": "not_stated"
+  }
+ }
+]
