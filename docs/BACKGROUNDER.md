@@ -45,13 +45,13 @@ CPTA training is 60 hours over two to four months. A related tool, the **Trust V
 - **Waves:** stories are collected in rounds. Returning residents keep a panel code (`CAR-P01`) so their change can be tracked.
   - The Change Over Time panel compares the whole community and the returning residents separately.
   - A group change counts as "likely real" only if it is 5 points or more and more than twice its standard error.
-- **Background of the storyteller:** nine coarse variables. "Not stated" is always allowed.
+- **Background of the storyteller (rev11, Dec 10 2026):** eight questions asked by the interviewer: age, gender, years in the community, main income source, language spoken at home, children at home, education, and community connectedness (from the story and "how many people outside your household could you count on to help in person": 6+ deeply, 3–5 moderately, 1–2 lightly, none isolated). The cube shows age on X and connectedness on Y. "Not stated" is always allowed.
   - Background must be **asked of the resident, never guessed by the AI.**
   - Explore by Background filters stories by background and writes a short computed pattern summary.
 
 ## The demo data
 
-**Carmel** is a demo community of invented stories. Wave 1 has 25 stories; Wave 2 is an illustrative follow-up with 21 stories (16 returning residents and 5 new). The background values in the demo were inferred from the story text and are flagged "inferred". **No real resident data is in the system.**
+**Alder Bend** (since rev11, Dec 10 2026) is the demo the app opens with: 40 invented stories written to show patterns across the eight background questions, with reported (invented) background answers. **Carmel**, hidden in the app since rev11 but still in the database, is a demo community of invented stories. Wave 1 has 25 stories; Wave 2 is an illustrative follow-up with 21 stories (16 returning residents and 5 new). The background values in the demo were inferred from the story text and are flagged "inferred". **No real resident data is in the system.**
 
 Known error: in Wave 2, 35 of the 64 domain evidence lines were copied from Wave 1. Some cite things the Wave 2 story never says (for example Marisol's Education and Economic Opportunity lines). These need to be rewritten from each Wave 2 story.
 

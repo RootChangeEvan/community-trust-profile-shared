@@ -894,6 +894,7 @@
   .bgx-cards{ display:grid; grid-template-columns:repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap:12px; margin-bottom:14px; }
   .bgx-card{ background:rgba(255,255,255,.035); border:1px solid rgba(245,245,245,.12); border-radius:6px; padding:12px 12px 10px; }
   .bgx-card.picked{ border-color:rgba(255,181,0,.55); box-shadow:inset 3px 0 0 var(--brass); }
+  .bgx-note{ font-size:12px; line-height:1.45; color:#aab2cc; margin:-4px 0 9px; }
   .bgx-card h4{ font-size:13.5px; font-weight:600; color:var(--parchment-2); margin:0 0 9px; letter-spacing:0; text-transform:none; font-family:inherit; }
   .bgx-card .bgx-chip{ border-radius:999px; padding:5px 11px; min-height:32px; font-size:13px; }
   .bgx-card .bgx-chip:hover{ border-color:rgba(245,245,245,.5); }
@@ -1041,11 +1042,11 @@
       <section class="panel evidence-panel cube-panel">
         <p class="section-kicker">Pattern view</p>
         <h2>Community Trust Map</h2>
-        <p class="sub">Each resident appears as a point. Rotate the cube to inspect how age (youth to senior), connection to the community (isolated to deeply embedded), and primary trust domain combine. Both come from the storyteller's background, which is asked, never guessed. A hollow dot means that answer is not stated, so the dot sits in the middle of that axis.</p>
+        <p class="sub">Each resident appears as a point. Rotate the cube to inspect how age (youth to senior), community connectedness (isolated to deeply connected), and primary trust domain combine. Both come from the storyteller's background, which is asked, never guessed. A hollow dot means that answer is not stated, so the dot sits in the middle of that axis.</p>
 
         <div class="axis-key">
           <div class="axis-key-row"><span class="axis-key-letter">X</span><span class="axis-key-text"><b>Age</b> — youth <span class="arrow">&rarr;</span> senior</span></div>
-          <div class="axis-key-row"><span class="axis-key-letter">Y</span><span class="axis-key-text"><b>Connection to community</b> — isolated <span class="arrow">&rarr;</span> deeply embedded</span></div>
+          <div class="axis-key-row"><span class="axis-key-letter">Y</span><span class="axis-key-text"><b>Community connectedness</b> — isolated <span class="arrow">&rarr;</span> deeply connected</span></div>
           <div class="axis-key-row z-row"><span class="axis-key-letter">Z</span><span class="axis-key-text"><b>Focus domain</b> — 4 categories, color key below</span></div>
         </div>
 
@@ -1062,12 +1063,12 @@
 
             <div class="axis-tag" id="tag-x-lo" style="transform: translate3d(-40px,181px,176px);">YOUTH</div>
             <div class="axis-tag" id="tag-x-hi" style="transform: translate3d(300px,181px,176px);">SENIOR</div>
-            <div class="axis-tag" id="tag-y-hi" style="transform: translate3d(136px,-20px,176px);">DEEPLY EMBEDDED</div>
+            <div class="axis-tag" id="tag-y-hi" style="transform: translate3d(136px,-20px,176px);">DEEPLY CONNECTED</div>
             <div class="axis-tag" id="tag-y-lo" style="transform: translate3d(142px,351px,176px);">ISOLATED</div>
           </div>
         </div>
 
-        <p class="cube-caption">X — <b>age</b>, youth to senior &nbsp;·&nbsp; Y — <b>connection to community</b>, isolated to deeply embedded &nbsp;·&nbsp; Z — <b class="neutral">each resident's individual focus domain</b>, four non-ordinal compartments. The larger gold marker (once generated) is the community's computed center, not another resident.</p>
+        <p class="cube-caption">X — <b>age</b>, youth to senior &nbsp;·&nbsp; Y — <b>community connectedness</b>, isolated to deeply connected &nbsp;·&nbsp; Z — <b class="neutral">each resident's individual focus domain</b>, four non-ordinal compartments. The larger gold marker (once generated) is the community's computed center, not another resident.</p>
         <p class="cube-click-hint">Click or tap any dot to read the story behind it. Drag to rotate.</p>
 
         <div class="legend">
@@ -1351,13 +1352,13 @@
     }).join('');
   }
 
-  // Cube axes: X = age band (youth to senior), Y = connection to community
-  // (isolated to deeply embedded). Both come from the resident's own background
+  // Cube axes: X = age band (youth to senior), Y = community connectedness
+  // (isolated to deeply connected, Dec 10 2026). Both come from the resident's own background
   // answers. An answer that is not stated puts the dot in the middle of that
   // axis, drawn hollow. The old coded measures (spatial, infoLevel) are kept
   // in the data but no longer place dots.
   const AXIS_X = { key:'age_band', label:'Age', pos:{ '18_29':12.5, '30_44':37.5, '45_64':62.5, '65_plus':87.5 } };
-  const AXIS_Y = { key:'embeddedness', label:'Connection to community', pos:{ isolated:12.5, few_ties:37.5, connected:62.5, deeply_embedded:87.5 } };
+  const AXIS_Y = { key:'connectedness', label:'Community connectedness', pos:{ isolated:12.5, lightly_connected:37.5, moderately_connected:62.5, deeply_connected:87.5 } };
   function axisPos(axis, p){ const v = p.background && p.background[axis.key]; return axis.pos[v] !== undefined ? axis.pos[v] : null; }
   function axisValueLabel(axis, p){ const v = p.background && p.background[axis.key]; return v && v !== BG_NS ? bgLabel(axis.key, v) : 'Not stated'; }
   function cubeCenter(){
@@ -1410,26 +1411,29 @@
   // =====================================================================
   // Coarse categories only (re-identification risk). Never inferred by the AI.
   const BG_NS = 'not_stated';
-  // The first eight are the ones Explore by Background shows, in this order (Dec 2026).
-  // free:true lets the person type an "Other (specify)" answer.
+  // The eight questions the interviewer asks (Beryl, Dec 10 2026), in this order.
+  // Explore by Background shows all eight. catchAll: any other stored answer
+  // (an older typed-in value) counts as that option. legacyKey: older data
+  // stored this answer under another name.
+  const CONNECTEDNESS_QUESTION = 'If you needed help unexpectedly, how many people in your community, outside your household, could you count on to help you in person?';
   const BACKGROUND_VARS = [
     { key:'age_band', label:'Age', options:[['18_29','18–29'],['30_44','30–44'],['45_64','45–64'],['65_plus','65+']] },
-    { key:'gender', label:'Gender', options:[['woman','Woman'],['man','Man'],['nonbinary','Non-binary'],['trans_woman','Transgender woman'],['trans_man','Transgender man']] },
-    { key:'years_here', label:'Years in community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
+    { key:'gender', label:'Gender', catchAll:'other', options:[['man','Man'],['woman','Woman'],['other','Other']] },
+    { key:'years_here', label:'Years in the community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
+    { key:'work', label:'Main income source', options:[['salaried','Salaried employment'],['hourly_gig','Hourly or gig work'],['self_employed','Self-employed'],['looking','Looking for work'],['student','Student'],['retired','Retiree']] },
+    { key:'language', label:'Language spoken at home', catchAll:'other', options:[['english','English'],['spanish','Spanish'],['other','Other']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
-    { key:'education', label:'Education', free:true, options:[['less_than_hs','Less than high school diploma'],['hs_diploma','High school diploma'],['some_college','Some college'],['college_degree','College degree'],['graduate_degree','Graduate degree']] },
-    { key:'embeddedness', label:'Community embeddedness', options:[['isolated','Isolated'],['few_ties','A few ties'],['connected','Connected'],['deeply_embedded','Deeply embedded']] },
-    { key:'language', label:'Language', free:true, options:[['english','English'],['spanish','Spanish']] },
-    { key:'work', label:'Income source', options:[['salaried','Salaried'],['hourly','Hourly'],['self_employed','Self-employed'],['gig','Gig worker'],['student','Student'],['retired','Retired'],['looking','Looking for work']] },
-    { key:'area', label:'Area', free:true, explore:false, options:[['Town','Town'],['Coast','Coast'],['Valley','Valley'],['Commutes in','Commutes in']] },
-    { key:'housing', label:'Housing', explore:false, options:[['own','Own'],['rent','Rent'],['other','Other / unstable']] }
+    { key:'education', label:'Education', options:[['hs_or_less','High school or less'],['some_college','Some college'],['ba_plus','Bachelor’s degree or more']] },
+    { key:'connectedness', label:'Community connectedness', legacyKey:'embeddedness',
+      note:'From the story and the answer to: “' + CONNECTEDNESS_QUESTION + '” 6 or more people: deeply connected. 3–5: moderately. 1–2: lightly. No one: isolated.',
+      options:[['deeply_connected','Deeply connected'],['moderately_connected','Moderately connected'],['lightly_connected','Lightly connected'],['isolated','Isolated']] }
   ];
   // Older answers carried over to the current options.
   const BG_LEGACY = {
-    gender: { another: BG_NS, genderqueer: BG_NS, two_spirit: BG_NS, 'Another identity': BG_NS },
-    education: { ba_plus:'college_degree', hs_or_less:'hs_diploma' },
-    language: { vietnamese:'Vietnamese' },
-    work: { not_paid: BG_NS }
+    gender: { another: 'other', genderqueer: 'other', two_spirit: 'other', nonbinary: 'other', 'Another identity': 'other' },
+    work: { hourly:'hourly_gig', gig:'hourly_gig', not_paid: BG_NS },
+    education: { less_than_hs:'hs_or_less', hs_diploma:'hs_or_less', college_degree:'ba_plus', graduate_degree:'ba_plus' },
+    connectedness: { deeply_embedded:'deeply_connected', connected:'moderately_connected', few_ties:'lightly_connected' }
   };
   const BG_BY_KEY = Object.fromEntries(BACKGROUND_VARS.map(v => [v.key, v]));
   let bgFilter = {};              // { varKey: Set(values) }
@@ -1438,8 +1442,10 @@
   function normalizeBackground(raw){
     const out = {};
     BACKGROUND_VARS.forEach(v => {
-      const val = raw && typeof raw === 'object' && raw[v.key] != null ? String(raw[v.key]).trim() : '';
-      const mapped = val && BG_LEGACY[v.key] && Object.prototype.hasOwnProperty.call(BG_LEGACY[v.key], val) ? BG_LEGACY[v.key][val] : val;
+      const rk = raw && typeof raw === 'object' ? (raw[v.key] != null ? raw[v.key] : v.legacyKey ? raw[v.legacyKey] : null) : null;
+      const val = rk != null ? String(rk).trim() : '';
+      let mapped = val && BG_LEGACY[v.key] && Object.prototype.hasOwnProperty.call(BG_LEGACY[v.key], val) ? BG_LEGACY[v.key][val] : val;
+      if(mapped && mapped !== BG_NS && v.catchAll && !v.options.some(o => o[0] === mapped)) mapped = v.catchAll;
       out[v.key] = mapped ? mapped : BG_NS;
     });
     return out;
@@ -1474,7 +1480,7 @@
   }
   function renderBgEntry(){
     if(!els.bgEntryGrid) return;
-    els.bgEntryGrid.innerHTML = BACKGROUND_VARS.map(v => `<div><label>${escapeHtml(v.label)}</label>${bgSelectHtml(v.key, BG_NS, 'data-bg-new')}</div>`).join('');
+    els.bgEntryGrid.innerHTML = BACKGROUND_VARS.map(v => `<div${v.note ? ` title="${escapeHtml(v.note)}"` : ''}><label>${escapeHtml(v.label)}</label>${bgSelectHtml(v.key, BG_NS, 'data-bg-new')}</div>`).join('');
     wireOtherOption(els.bgEntryGrid, 'data-bg-new');
   }
   function readBgEntry(){
@@ -1577,7 +1583,7 @@
         const tip = others.length ? ` title="${escapeHtml(others.join(', '))}"` : '';
         return `<button type="button" class="bgx-chip${sel.has(val) ? ' on' : ''}${n ? '' : ' zero'}${val === BG_NS ? ' ns' : ''}" data-bgx-key="${v.key}" data-bgx-val="${escapeHtml(val)}" aria-pressed="${sel.has(val)}"${tip}>${escapeHtml(label)}<small>${n}</small></button>`;
       }).join('');
-      return `<div class="bgx-card${sel.size ? ' picked' : ''}"><h4>${escapeHtml(v.label)}</h4><div class="bgx-chips">${chips}</div></div>`;
+      return `<div class="bgx-card${sel.size ? ' picked' : ''}"><h4>${escapeHtml(v.label)}</h4>${v.note ? `<p class="bgx-note">${escapeHtml(v.note)}</p>` : ''}<div class="bgx-chips">${chips}</div></div>`;
     }).join('');
 
     const active = activeFilterCount();
@@ -1708,7 +1714,7 @@ Return ONLY this JSON object:
         <div class="story-title"><h3 id="story-title">Community center</h3><div class="meta">${escapeHtml(els.communityName.value.trim() || 'This community')}${currentWave ? ' · ' + escapeHtml(currentWave.label) : ''}</div></div>
         <div class="story-nav"><button data-story-close aria-label="Close">×</button></div></div>
       <div class="story-body story-center">
-        <p>The gold marker is not a resident. It sits at the average age band (from the ${cubeCenter().nx} stories where age is stated) and average connection to community (from the ${cubeCenter().ny} where it is stated) of the ${profiles.length} stories, placed in the compartment the synthesis chose as the focus domain: <b>${escapeHtml(d.label)}</b>.</p>
+        <p>The gold marker is not a resident. It sits at the average age band (from the ${cubeCenter().nx} stories where age is stated) and average community connectedness (from the ${cubeCenter().ny} where it is stated) of the ${profiles.length} stories, placed in the compartment the synthesis chose as the focus domain: <b>${escapeHtml(d.label)}</b>.</p>
         <p>It summarizes the whole roster, so no single story produced it. Click any colored dot to read an individual story.</p>
       </div>
       <div class="story-foot"><span class="note">Computed from the coded stories</span><button class="btn-secondary" data-story-close>Close</button></div></div>`;
@@ -1757,7 +1763,7 @@ Return ONLY this JSON object:
         <div class="story-k">Where it sits in the cube</div>
         <div class="story-place">
           <div><div class="l">Age (X)</div><div class="v">${escapeHtml(axisValueLabel(AXIS_X, p))}</div></div>
-          <div><div class="l">Connection (Y)</div><div class="v">${escapeHtml(axisValueLabel(AXIS_Y, p))}</div></div>
+          <div><div class="l">Connectedness (Y)</div><div class="v">${escapeHtml(axisValueLabel(AXIS_Y, p))}</div></div>
           <div><div class="l">Focus domain (Z)</div><div class="v">${escapeHtml(d.label)}</div></div>
         </div>
         <div class="story-k">Trust by domain, with the evidence</div>
@@ -2723,7 +2729,7 @@ Return ONLY this JSON object:
   });
 
   // ---- export / import: save the whole working session to a JSON file ----
-  const EXPORT_SCHEMA = 'community-trust-profile-v8-connection';
+  const EXPORT_SCHEMA = 'community-trust-profile-v9-background8';
 
   function slugify(s){
     return (s || 'community').toLowerCase().trim().replace(/[^a-z0-9]+/g,'-').replace(/(^-+|-+$)/g,'') || 'community';
@@ -2869,7 +2875,10 @@ Return ONLY this JSON object:
   const dbLoadBtn = document.getElementById('db-load-btn');
 
   // Waves hidden from the app (kept in Supabase). Carmel Wave 2 (illustrative), hidden Dec 2026.
-  const HIDDEN_WAVE_IDS = ['bd232da7-4b65-46d6-9791-bc7bc1f5a172'];
+  // Carmel Wave 1 hidden Dec 10 2026, replaced by the Alder Bend demo (40 stories).
+  const HIDDEN_WAVE_IDS = ['bd232da7-4b65-46d6-9791-bc7bc1f5a172', '33a4e6c0-68d0-43ac-9b87-32f95a66b17a'];
+  // The invented demo community the app opens with.
+  const DEMO_COMMUNITY_NAME = 'Alder Bend';
   async function dbGet(path){
     const res = await fetch(`${DATA_SUPABASE_URL}/rest/v1/${path}`, {
       headers: { apikey: DATA_SUPABASE_KEY, Authorization: 'Bearer ' + DATA_SUPABASE_KEY, Accept: 'application/json' }
@@ -3004,14 +3013,14 @@ Return ONLY this JSON object:
   dbLoadBtn.addEventListener('click', () => { const o = dbOptions[+dbSelect.value]; if(o) loadWaveFromDb(o); });
   document.getElementById('db-cancel-btn').addEventListener('click', () => { dbPicker.hidden = true; setDbStatus(''); });
 
-  // ---- open with the Carmel demo (Wave 1) already loaded ----
+  // ---- open with the demo community (DEMO_COMMUNITY_NAME, first wave) already loaded ----
   // Runs once when the page opens. It steps aside if the person has already
   // started (added a story, opened the picker or imported a file) or if
   // Supabase can't be reached; the roster then simply starts empty as before.
   let autoDemoCancelled = false, autoDemoSnapshot = null;
   async function autoLoadDemo(){
     try{
-      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&name=eq.Carmel');
+      const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&name=eq.' + encodeURIComponent(DEMO_COMMUNITY_NAME));
       const community = comms.find(c => c.is_demo !== false);
       const wave = community && (community.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number)[0];
       if(!wave || autoDemoCancelled || profiles.length) return;

@@ -4,15 +4,15 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 
 - **Live app:** https://rootchangeevan.github.io/community-trust-profile-shared/
 - **The whole app is `index.html`.** There is no build step. Open it in a browser and it runs.
-- **Current version:** rev10 (December 2026).
+- **Current version:** rev11 (December 10, 2026).
 
-> **Demo data only.** The Carmel stories and their background values are invented. Do not enter real residents' stories until the Tier 1 privacy items in `docs/ui-review/privacy.md` are done (sign-in, consent, public labels instead of names, minimum group sizes).
+> **Demo data only.** The Alder Bend stories (and the hidden Carmel ones) and their background values are invented. Do not enter real residents' stories until the Tier 1 privacy items in `docs/ui-review/privacy.md` are done (sign-in, consent, public labels instead of names, minimum group sizes).
 
 ## What the app does
 
 | Panel | What it shows |
 | --- | --- |
-| Community | Opens with the Carmel demo (Wave 1) loaded and labelled as demo data. Load another wave from Supabase or import a saved file |
+| Community | Opens with the Alder Bend demo (40 invented stories) loaded and labelled as demo data. Load another wave from Supabase or import a saved file. Carmel is hidden (`HIDDEN_WAVE_IDS`) |
 | Add an Individual Profile | Paste a story; the AI codes it. Optional background of the storyteller |
 | Resident Roster | Every story, its coding, human review and editable background |
 | Community Trust Map | The 3D cube. Click any dot to open the story card |
@@ -26,7 +26,7 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 ## The coding scheme
 
 - **Four domains** (in this order everywhere): Public Safety `#A6432F`, Health `#3F6E5B`, Education `#5C7FB8`, Economic Opportunity `#B8863F`. Each story gets a 0-100 trust score per domain and one focus domain.
-- **Cube axes (since December 2026):** X is age band, youth to senior. Y is connection to community, isolated to deeply embedded. Both come from the resident's background answers; a dot whose answer is not stated sits in the middle of that axis and is drawn hollow. The Carmel demo's connection values are placeholders in `index.html` (`DEMO_EMBEDDEDNESS`), not yet in Supabase. The coded measures below are still recorded by the AI coding and kept in exports, but are no longer shown anywhere on screen, sent to the synthesis, or counted in the overall dispersion index (now the average spread of the four domains).
+- **Cube axes (since December 2026):** X is age band, youth to senior. Y is community connectedness, isolated to deeply connected (rev11). Both come from the resident's background answers; a dot whose answer is not stated sits in the middle of that axis and is drawn hollow. The coded measures below are still recorded by the AI coding and kept in exports, but are no longer shown anywhere on screen, sent to the synthesis, or counted in the overall dispersion index (now the average spread of the four domains).
 - **Coded measures (the earlier cube axes)**
   - X, spatial scope (0-100): Hyper-local < 20, Local / county < 45, Regional < 65, National 65-100.
   - Y, information discernment (0-100): Low < 30, Mixed < 70, High. **Under review:** likely to be renamed to how trust gets checked, "by relationship to by record". See Open decisions.
@@ -34,7 +34,7 @@ A single-file web app that supports Root Change's Certified Public Trust Account
 - **Six mechanisms:** competence, candor, fairness, accountability, voice, care. Each is absent, violated (shown as "broken"), affirmed ("earned") or both. Each story also has a pivotal mechanism, a trust basis, a short trust story (event) and a repair condition.
 - **Fault lines:** domain divides compare residents scoring 40 or below with those at 60 or above. Mechanism divides compare broken and earned, with at least two residents on each side.
 - **Change over time:** a resident has moved if they shift 10 points or more. A group change is "likely real" only if it is at least 5 points and more than twice its standard error. The community view uses everyone in each wave; the panel view uses only matched residents (panel codes such as `CAR-P01`).
-- **Background (nine variables, coarse categories):** age band, gender, area, years here, work, children at home, own or rent, main language, education. "Not stated" is always allowed. Background must be **asked of the resident, never inferred by the AI.** The demo values were inferred from the story text and are flagged `inferred`.
+- **Background (eight questions, rev11):** age (18–29, 30–44, 45–64, 65+), gender (man, woman, other), years in the community (under 5, 5–14, 15+), main income source (salaried employment, hourly or gig work, self-employed, looking for work, student, retiree), language spoken at home (English, Spanish, other), children at home, education (high school or less, some college, bachelor's or more), and community connectedness. Connectedness is classified by the interviewer from the story and the answer to "If you needed help unexpectedly, how many people in your community, outside your household, could you count on to help you in person?" (6+ deeply, 3–5 moderately, 1–2 lightly, none isolated). "Not stated" is always allowed. Background must be **asked of the resident, never inferred by the AI.**
 - **Small groups:** no pattern sentence or AI summary below 3 stories, and a caution below 5. The review recommends raising this to 5 (10 in public meetings).
 
 ## Data: Supabase
@@ -63,7 +63,8 @@ Prompt rules already in place:
 | --- | --- |
 | `index.html` | The app (rev10). This is what GitHub Pages serves |
 | `supabase/setup_and_demo_data.sql` | Tables, access rules and demo data for a new project |
-| `data/demo25_coded.json` | Wave 1: 25 coded Carmel stories |
+| `data/alder_bend_stories.py`, `data/build_alder_bend.py` | The 40 invented Alder Bend stories and the script that builds `data/demo40_coded.json` and `supabase/2026-12-10_alder_bend_demo.sql` (run that SQL after the setup script to add Alder Bend) |
+| `data/demo25_coded.json` | Wave 1: 25 coded Carmel stories (hidden in the app since rev11) |
 | `data/wave2.json` | Illustrative Wave 2: 21 stories, 16 returning residents |
 | `data/background.py` | Demo background values for each story |
 | `data/mech_codes.py`, `data/wave2.py` | Scripts that built the demo coding and Wave 2 |
@@ -86,6 +87,7 @@ python tests/test8.py index.html data/demo25_coded.json /tmp          # click a 
 python tests/test6.py index.html data/demo25_coded.json /tmp          # loading waves end to end
 python tests/test10.py index.html data/demo25_coded.json              # app opens with the Carmel demo loaded and labelled
 python tests/test11.py index.html data/demo25_coded.json              # hidden waves (Carmel Wave 2) stay out of the app
+python tests/test12.py index.html data/demo40_coded.json              # rev11: eight questions, connectedness axis, Alder Bend demo
 python tests/screenshots.py                                          # screenshots of every panel at three sizes
 ```
 

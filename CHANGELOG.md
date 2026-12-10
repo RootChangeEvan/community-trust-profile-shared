@@ -13,6 +13,19 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11 · Beryl
+
+- **New background questions.** The interviewer now asks eight things, and Explore by Background shows exactly these, in this order: Age (18–29, 30–44, 45–64, 65+); Gender (man, woman, other); Years in the community (under 5, 5–14, 15+); Main income source (salaried employment, hourly or gig work, self-employed, looking for work, student, retiree); Language spoken at home (English, Spanish, other); Children at home (yes, no); Education (high school or less, some college, bachelor's degree or more); Community connectedness (deeply, moderately, lightly connected, isolated). "Not stated" is always allowed. Any combination can be picked, with the Any/All switch as before. Area and housing are no longer asked.
+- **Community connectedness** is classified from the story and the answer to "If you needed help unexpectedly, how many people in your community, outside your household, could you count on to help you in person?": 6 or more = deeply connected, 3–5 = moderately, 1–2 = lightly, no one = isolated. The question and the rule are shown on its Explore card.
+- **Cube Y-axis** is now community connectedness, isolated (bottom) to deeply connected (top).
+- **New demo: Alder Bend**, an invented town with 40 fictional stories written to show patterns (for example, isolated residents trust police and health care far less than deeply connected ones; residents looking for work or in hourly or gig work have the lowest trust in economic opportunity; Spanish-speaking newcomers struggle at the clinic). The app opens with it.
+- **Carmel is hidden** (both waves). Its stories stay in the database unchanged; the app skips them by `HIDDEN_WAVE_IDS` in `index.html`.
+- Older saved answers carry over: e.g. hourly and gig become "hourly or gig work", college and graduate degrees become "bachelor's degree or more", "connected" becomes "moderately connected", typed-in languages become "other".
+- **Database change (Supabase), added only, nothing changed or deleted:** one community (Alder Bend), one wave (Wave 1 (demo)) and 40 stories, from `supabase/2026-12-10_alder_bend_demo.sql` (built by `data/build_alder_bend.py` from `data/alder_bend_stories.py`). Checked after loading: 40 stories, identical to `data/demo40_coded.json`.
+- **To reverse the database change:** `delete from ctp_profiles where wave_id = 'a1de0b3e-0000-4000-8000-000000000002'; delete from ctp_waves where id = 'a1de0b3e-0000-4000-8000-000000000002'; delete from ctp_communities where id = 'a1de0b3e-0000-4000-8000-000000000001';` (run in the SQL Editor). To bring Carmel back, remove its wave ids from `HIDDEN_WAVE_IDS` and set `DEMO_COMMUNITY_NAME` back to `Carmel`.
+- Source: branch `claude/project-thread-r6wzq5`. Tests: new `tests/test12.py`; `test9` and `test10` updated for the new answer lists.
+- To roll back: `31a74c6`.
+
 ## 2026-12-08 · rev10.5 · Beryl
 
 - **Explore by Background: the Clear button moved** into the "Show stories that match" row, right after the Any/All choices, and is now labelled "✕ Clear all choices". It removes every choice and brings all stories back into the cube. It no longer appears next to the story count.
