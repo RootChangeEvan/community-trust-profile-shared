@@ -69,7 +69,7 @@ with sync_playwright() as pw:
     # rev11.2: background of an existing story is locked (shown as text, no selects)
     print('r3 background locked:', pg.locator('[data-bg-for="r3"] select').count() == 0, pg.locator('[data-bg-for="r3"] [data-bg-value="connectedness"]').inner_text(), '| notes:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('.bg-note').count())
     # add a new story with background
-    pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
+    pg.click('#profile-toggle')  # rev11.7: form opens from its button
     # Storyteller's Background is open by default since rev11.1
     pg.locator('#bg-entry-grid select[data-bg-new="age_band"]').select_option('18_29'); pg.locator('#bg-entry-grid select[data-bg-new="children_home"]').select_option('yes')
     pg.fill('#p-name', 'Test, renter'); pg.fill('#p-desc', 'A young renter talks about the clinic.'); pg.click('#analyze-btn'); pg.wait_for_timeout(600)
