@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.7 · Beryl
+
+- **Section 2 ("Listen to residents") starts closed.** At first it shows only an "Add an Individual Profile" button. Clicking it opens the whole form: the heading and intro, name, profile and Storyteller’s Background. While the form is open the button reads "Hide the profile form" and closes it again. The "Add Profile to Community" button stays hidden, as before.
+- Source: branch `claude/project-thread-r6wzq5`. `test10` checks the closed/open/closed states; `test6`, `test9`, `test12` open the form before using it. No database change.
+- To roll back: `0787b28`.
+
 ## 2026-12-10 · rev11.6 · Beryl
 
 - **Fix: clicking a dot opens its story again, without turning the cube first.** Beryl found that a dot didn't open its story until the cube had been moved a little. Some browsers (Safari in particular) don't recognise a click on a dot in the 3D cube until it has been rotated once. A click is now also matched to the dot at that spot on screen, so it works right away. Clicking empty space still does nothing, and dragging still turns the cube.

@@ -280,7 +280,8 @@
     transition: left .5s cubic-bezier(.4,0,.2,1), top .5s cubic-bezier(.4,0,.2,1), transform .5s cubic-bezier(.4,0,.2,1), background .3s, opacity .2s;
   }
   .marker:hover{ opacity:1; }
-  .panel[hidden], #analyze-btn[hidden]{ display:none !important; }
+  .panel[hidden], #analyze-btn[hidden], #profile-form[hidden]{ display:none !important; }
+  .profile-toggle{ margin-top:6px; }
   .marker.unplaced{ background:transparent !important; border:2px dashed currentColor; }
   .marker.centroid{
     width:30px; height:30px; margin:-15px 0 0 -15px; opacity:1;
@@ -964,6 +965,8 @@
 
       <section class="panel workflow-step profile-step">
         <p class="step-kicker">2 · Listen to residents</p>
+        <button type="button" class="btn-secondary profile-toggle" id="profile-toggle" aria-expanded="false" aria-controls="profile-form">Add an Individual Profile</button>
+        <div id="profile-form" hidden>
         <div class="panel-head">
           <h2>Add an Individual Profile</h2>
         </div>
@@ -980,6 +983,7 @@
         </details>
 
         <button class="btn-primary" id="analyze-btn" disabled hidden>Add Profile to Community</button>
+        </div>
         <div class="error" id="error-box"></div>
       </section>
 
@@ -3639,6 +3643,18 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
 
   renderDomainSlabs();
   initAxisPickers();
+  // rev11.7: section 2 shows only its button until clicked; the button opens and closes the form
+  (function(){
+    const t = document.getElementById('profile-toggle'), f = document.getElementById('profile-form');
+    if(!t || !f) return;
+    t.addEventListener('click', () => {
+      const open = f.hidden;
+      f.hidden = !open;
+      t.setAttribute('aria-expanded', String(open));
+      t.textContent = open ? 'Hide the profile form' : 'Add an Individual Profile';
+      if(open){ const n = document.getElementById('p-name'); if(n && !n.disabled) n.focus(); }
+    });
+  })();
   renderBgEntry();
   renderRoster();
   clearOutputPanels();
