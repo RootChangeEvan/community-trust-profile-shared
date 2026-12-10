@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.8 · Beryl
+
+- **"Reset to default axes" button.** Under the axis drop-downs, a new button puts the cube back to the default axes: X age (youth to senior), Y community connectedness (isolated to deeply connected). It is greyed out while the default is showing. The default appears unless the user changes it; a changed choice is still remembered in that browser until the user resets it.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained reset checks. No database change.
+- To roll back: `b26afea`.
+
 ## 2026-12-10 · rev11.7 · Beryl
 
 - **Section 2 ("Listen to residents") starts closed.** At first it shows only an "Add an Individual Profile" button. Clicking it opens the whole form: the heading and intro, name, profile and Storyteller’s Background. While the form is open the button reads "Hide the profile form" and closes it again. The "Add Profile to Community" save button is back, inside the form: it shows only while the form is open (it was hidden since rev10.3).

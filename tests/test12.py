@@ -129,7 +129,12 @@ with sync_playwright() as pw:
     check('dots open their story on a real click (years x education)', click_sweep() == [])
     pg.reload(); pg.wait_for_timeout(800)
     check('axes: choice remembered after reload', pg.input_value('#axis-x-select') == 'years_here' and pg.input_value('#axis-y-select') == 'education')
-    pg.select_option('#axis-x-select', 'age_band'); pg.select_option('#axis-y-select', 'connectedness'); pg.wait_for_timeout(150)
+    check('rev11.8: reset button enabled when axes differ from default', pg.locator('#axis-reset').is_visible() and pg.locator('#axis-reset').is_enabled())
+    pg.click('#axis-reset'); pg.wait_for_timeout(150)
+    check('rev11.8: reset puts back age and connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
+    check('rev11.8: reset clears the remembered choice and disables itself', pg.evaluate("localStorage.getItem('ctp_axes')") is None and pg.locator('#axis-reset').is_disabled())
+    pg.reload(); pg.wait_for_timeout(800)
+    check('rev11.8: default axes after reload', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
     check('axes: back to defaults', pg.inner_text('#tag-y-hi') == 'DEEPLY CONNECTED' and pg.inner_text('#tag-x-lo') == 'YOUTH')
     check('dots open their story on a real click (default axes)', click_sweep() == [])
     # rev11.6: Safari can miss the dot as the click target until the cube is rotated once.
