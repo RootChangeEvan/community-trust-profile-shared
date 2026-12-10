@@ -97,6 +97,12 @@ with sync_playwright() as pw:
     check('axes: default X age, Y connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
     check('axes: four choices on each picker', pg.locator('#axis-x-select option').all_inner_texts() == ['Age', 'Years in the community', 'Education', 'Community connectedness'])
     check('axes: X labels youth/senior', pg.inner_text('#tag-x-lo') == 'YOUTH' and pg.inner_text('#tag-x-hi') == 'SENIOR')
+    # rev11.10: X labels sit at the vertical midpoint of the Y axis (cube is 340 tall, so centre 170), one on each side
+    def tagbox(i):
+        return pg.evaluate(f"(() => {{ const e = document.getElementById('{i}'); const m = new DOMMatrix(getComputedStyle(e).transform); return [m.m41, m.m42, m.m43, e.offsetWidth, e.offsetHeight]; }})()")
+    xl, xh = tagbox('tag-x-lo'), tagbox('tag-x-hi')
+    check('rev11.10: X labels centred on the Y midpoint', abs(xl[1] + xl[4] / 2 - 170) <= 1 and abs(xh[1] + xh[4] / 2 - 170) <= 1, (xl, xh))
+    check('rev11.10: X labels outside the left and right edges, same face as Y labels', xl[0] + xl[3] <= 0 and xh[0] >= 340 and xl[2] == xh[2] == tagbox('tag-y-hi')[2])
     def lefts_tops():
         return {p['id']: pg.locator(f'#marker-layer .marker[data-pid="{p["id"]}"]').evaluate('e => [parseFloat(e.style.left), parseFloat(e.style.top)]') for p in P}
     pg.select_option('#axis-x-select', 'education'); pg.wait_for_timeout(150)
