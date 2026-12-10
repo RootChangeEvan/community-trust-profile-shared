@@ -1,0 +1,116 @@
+"""Dec 10 2026: the eight interviewer questions, the connectedness Y-axis, and the Alder Bend demo (40 stories).
+Usage: python3 tests/test12.py index.html data/demo40_coded.json [outdir]"""
+import json, sys, re, os
+from collections import Counter
+from playwright.sync_api import sync_playwright
+page, coded = os.path.abspath(sys.argv[1]), sys.argv[2]
+outdir = sys.argv[3] if len(sys.argv) > 3 else None
+d = json.load(open(coded)); P = d['profiles']; n = len(P)
+CW1, CW2 = '33a4e6c0-68d0-43ac-9b87-32f95a66b17a', 'bd232da7-4b65-46d6-9791-bc7bc1f5a172'
+wave = lambda i, num, lab, cnt: {"id": i, "wave_number": num, "label": lab, "notes": None, "schema_version": d['schema'], "centroid": d['centroid'], "synthesis": None, "field_validation": None, "ctp_profiles": [{"count": cnt}]}
+carmel = {"id": "c1", "name": "Carmel", "description": "Demo", "is_demo": True, "ctp_waves": [wave(CW1, 1, 'Wave 1', 25), wave(CW2, 2, 'Wave 2 (illustrative)', 21)]}
+legacy = {"id": "c3", "name": "Old answers demo", "description": "x", "is_demo": True, "ctp_waves": [wave("legacy", 1, 'Old', 1)]}
+alder = {"id": "c2", "name": "Alder Bend", "description": "Invented demo", "is_demo": True, "ctp_waves": [wave("ab1", 1, 'Wave 1 (demo)', n)]}
+rows = [{"profile_key": p['id'], "sort_order": i, "panel_code": p['panelCode'], "name": p['name'], "description": p['desc'], "focus_domain": p['focusDomain'],
+         "info_level": p['infoLevel'], "spatial": p['spatial'], "persona_summary": p['personaSummary'], "domain_scores": p['domainScores'],
+         "mechanisms": p['mechanisms'], "pivotal_mechanism": p['pivotalMechanism'], "trust_basis": p['trustBasis'], "trust_story": p['trustStory'],
+         "repair_condition": p['repairCondition'], "human_review": p['humanReview'], "background": p['background'], "background_source": "reported"} for i, p in enumerate(P)]
+# an old Carmel-style row, to check older answers carry over
+legacy_row = dict(rows[0], profile_key='old1', name='Old answers', background={"gender": "nonbinary", "language": "Vietnamese", "work": "gig", "education": "graduate_degree", "embeddedness": "few_ties", "age_band": "65_plus"})
+fails, asked, errs = [], [], []
+def check(name, ok, got=''):
+    print(('PASS ' if ok else 'FAIL ') + name, got if not ok or got else ''); ok or fails.append(name)
+EXPECT = [
+  ('Age', ['18–29', '30–44', '45–64', '65+']),
+  ('Gender', ['Man', 'Woman', 'Other']),
+  ('Years in the community', ['Under 5', '5–14', '15+']),
+  ('Main income source', ['Salaried employment', 'Hourly or gig work', 'Self-employed', 'Looking for work', 'Student', 'Retiree']),
+  ('Language spoken at home', ['English', 'Spanish', 'Other']),
+  ('Children at home', ['Yes', 'No']),
+  ('Education', ['High school or less', 'Some college', 'Bachelor’s degree or more']),
+  ('Community connectedness', ['Deeply connected', 'Moderately connected', 'Lightly connected', 'Isolated'])]
+KEYS = ['age_band', 'gender', 'years_here', 'work', 'language', 'children_home', 'education', 'connectedness']
+VALS = {'age_band': ['18_29', '30_44', '45_64', '65_plus'], 'gender': ['man', 'woman', 'other'], 'years_here': ['under_5', '5_14', '15_plus'],
+        'work': ['salaried', 'hourly_gig', 'self_employed', 'looking', 'student', 'retired'], 'language': ['english', 'spanish', 'other'],
+        'children_home': ['yes', 'no'], 'education': ['hs_or_less', 'some_college', 'ba_plus'],
+        'connectedness': ['deeply_connected', 'moderately_connected', 'lightly_connected', 'isolated']}
+mean = lambda a: sum(a) / len(a)
+with sync_playwright() as pw:
+    b = pw.chromium.launch(); pg = b.new_page(viewport={'width': 1300, 'height': 1000})
+    pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('dialog', lambda dl: dl.accept())
+    pg.route('https://fonts.**', lambda r: r.abort()); pg.route('**/anthropic-proxy', lambda r: r.abort())
+    def rest(r):
+        u = r.request.url; asked.append(u)
+        if 'ctp_communities' in u: body = [alder] if 'name=eq.Alder%20Bend' in u else [alder, carmel, legacy] if 'name=eq' not in u else []
+        elif 'wave_id=eq.legacy' in u: body = [legacy_row]
+        else: body = rows
+        r.fulfill(status=200, content_type='application/json', body=json.dumps(body))
+    pg.route('https://lqlxszrjmmnjpmvamete.supabase.co/rest/v1/**', rest)
+    pg.goto('file://' + page); pg.wait_for_timeout(800)
+    check('opens with the 40 Alder Bend stories', pg.locator('.roster-row').count() == n, pg.locator('.roster-row').count())
+    check('asks for Alder Bend by name', any('name=eq.Alder%20Bend' in u for u in asked))
+    check('community name and demo label', pg.input_value('#community-name') == 'Alder Bend' and 'invented community' in pg.inner_text('#demo-note'))
+    check('Y axis labels', pg.inner_text('#tag-y-hi') == 'DEEPLY CONNECTED' and pg.inner_text('#tag-y-lo') == 'ISOLATED')
+    check('axis key names connectedness', 'Community connectedness' in pg.inner_text('.axis-key'))
+    cards = pg.locator('.bgx-card h4').all_inner_texts()
+    check('eight questions in Beryl\'s order', cards == [e[0] for e in EXPECT], cards)
+    for (title, opts), key in zip(EXPECT, KEYS):
+        card = pg.locator('.bgx-card', has=pg.locator('h4', has_text=re.compile('^' + re.escape(title) + '$')))
+        chips = card.locator('.bgx-chip').evaluate_all("els => els.map(e => [e.firstChild.textContent.trim(), e.querySelector('small').textContent])")
+        labels = [c[0] for c in chips]
+        counts = [int(c[1]) for c in chips]
+        expect_counts = [sum(1 for p in P if p['background'][key] == v) for v in VALS[key]] + [0]
+        check(f'{title}: answers', labels == opts + ['Not stated'], labels)
+        check(f'{title}: counts match Python', counts == expect_counts, (counts, expect_counts))
+    check('connectedness card quotes the question', 'how many people in your community' in pg.locator('.bgx-note').inner_text())
+    ent = pg.locator('#bg-entry-grid select[data-bg-new="connectedness"] option').all_text_contents()
+    check('Add Profile form asks connectedness', ent == ['Not stated'] + EXPECT[7][1], ent)
+    check('Add Profile form has exactly 8 questions', pg.locator('#bg-entry-grid select').count() == 8)
+    # cube placement: deeply connected dots sit higher (smaller top) than isolated ones
+    tops = {p['id']: float(pg.locator(f'#marker-layer .marker[data-pid="{p["id"]}"]').evaluate('e => parseFloat(e.style.top)')) for p in P}
+    deep = [tops[p['id']] for p in P if p['background']['connectedness'] == 'deeply_connected']
+    iso = [tops[p['id']] for p in P if p['background']['connectedness'] == 'isolated']
+    check('cube: deeply connected above isolated', max(deep) < min(iso), (max(deep), min(iso)))
+    check('cube: no hollow dots (all answers stated)', pg.locator('#marker-layer .marker.unplaced').count() == 0)
+    # AND filter: Spanish at home and Under 5 years
+    card = lambda t: pg.locator('.bgx-card', has=pg.locator('h4', has_text=re.compile('^' + re.escape(t) + '$')))
+    card('Language spoken at home').locator('.bgx-chip', has_text='Spanish').click()
+    card('Years in the community').locator('.bgx-chip', has_text='Under 5').click(); pg.wait_for_timeout(150)
+    want = [p['name'] for p in P if p['background']['language'] == 'spanish' and p['background']['years_here'] == 'under_5']
+    got = pg.locator('.bgx-story .nm').all_inner_texts()
+    check('AND: Spanish + under 5 years', got == want, (got, want))
+    check('AND: cube fades the rest', pg.locator('#marker-layer .marker.filtered-out').count() == n - len(want))
+    check('small-group caution', pg.locator('.bgx-warn').count() == (1 if len(want) < 5 else 0))
+    if outdir: pg.locator('#bgx-panel').screenshot(path=outdir + '/explore_and.png')
+    pg.click('[data-bgx-mode="or"]'); pg.wait_for_timeout(150)
+    wor = [p for p in P if p['background']['language'] == 'spanish' or p['background']['years_here'] == 'under_5']
+    check('OR: Spanish or under 5 years', pg.locator('.bgx-story').count() == len(wor), (pg.locator('.bgx-story').count(), len(wor)))
+    pg.click('#bgx-clear'); pg.wait_for_timeout(150)
+    check('clear brings all back', pg.locator('#marker-layer .marker.filtered-out').count() == 0)
+    # story card shows connectedness on Y
+    iso1 = [p for p in P if p['background']['connectedness'] == 'isolated'][0]
+    pg.locator(f'#marker-layer .marker[data-pid="{iso1["id"]}"]').click(force=True); pg.wait_for_timeout(300)
+    place = pg.locator('.story-place').inner_text()
+    check('story card: Connectedness (Y) Isolated', 'connectedness (y)' in place.lower() and 'Isolated' in place, place.replace('\n', ' | '))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    if outdir:
+        pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
+    # picker: Carmel hidden entirely, Alder Bend listed
+    pg.click('#demo-btn'); pg.wait_for_timeout(300)
+    opts = pg.locator('#db-community option').all_inner_texts()
+    check('picker: Carmel hidden, Alder Bend listed', len(opts) == 2 and 'Alder Bend' in opts[0] and not any('Carmel' in o for o in opts), opts)
+    check('never asks for Carmel stories', not any(CW1 in u or CW2 in u for u in asked))
+    # older answers carry over
+    pg.select_option('#db-community', index=1); pg.click('#db-load-btn'); pg.wait_for_timeout(500)
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
+    bg = {k: pg.locator(f'select[data-bg-edit="{k}"]').input_value() for k in KEYS}
+    check('older answers carry over', bg['gender'] == 'other' and bg['language'] == 'other' and bg['work'] == 'hourly_gig' and bg['education'] == 'ba_plus' and bg['connectedness'] == 'lightly_connected', bg)
+    check('no page errors', not errs, errs)
+    b.close()
+# independent summary of the patterns the demo is built to show
+print('\nPYTHON patterns (mean trust):')
+for key, v in [('connectedness', 'deeply_connected'), ('connectedness', 'isolated'), ('work', 'looking'), ('work', 'salaried')]:
+    sub = [p for p in P if p['background'][key] == v]
+    print(f'  {key}={v} n={len(sub)}', {dd[:6]: round(mean([p['domainScores'][dd]['score'] for p in sub])) for dd in ['public_safety', 'health', 'education', 'economic_opportunity']})
+print('ALL PASS' if not fails else 'FAILED: ' + ', '.join(fails))
+sys.exit(1 if fails else 0)
