@@ -314,6 +314,9 @@
   .axis-key-text b{ color: var(--scale-2); }
   .axis-key .arrow{ color: var(--scale-2); font-weight:700; }
   .axis-select{ font:inherit; font-weight:700; color: var(--scale-2); background: rgba(12,20,40,0.8); border:1px solid rgba(185,143,217,0.55); border-radius:2px; padding:2px 4px; margin-bottom:3px; max-width:100%; }
+  .axis-reset-row{ flex:0 0 100%; min-width:0; }
+  .axis-reset{ width:auto; margin:0; padding:5px 12px; font-size:12px; }
+  .axis-reset:disabled{ opacity:.45; cursor:default; }
   .rec-axes-note{ margin:16px 0 0; font-size:12.5px; color:#9aa3c0; line-height:1.5; }
   .axis-key-row.z-row .axis-key-letter{ background: var(--parchment); color: var(--ink); }
   .axis-key-row.z-row .axis-key-text b{ color: var(--parchment-2); }
@@ -1043,6 +1046,7 @@
           <div class="axis-key-row"><span class="axis-key-letter">X</span><span class="axis-key-text"><select class="axis-select" id="axis-x-select" aria-label="What the X axis shows"></select><br><span class="axis-range" id="axis-x-range"></span></span></div>
           <div class="axis-key-row"><span class="axis-key-letter">Y</span><span class="axis-key-text"><select class="axis-select" id="axis-y-select" aria-label="What the Y axis shows"></select><br><span class="axis-range" id="axis-y-range"></span></span></div>
           <div class="axis-key-row z-row"><span class="axis-key-letter">Z</span><span class="axis-key-text"><b>Focus domain</b> — 4 categories, color key below</span></div>
+          <div class="axis-key-row axis-reset-row"><button type="button" class="btn-secondary axis-reset" id="axis-reset">Reset to default axes</button></div>
         </div>
 
         <div class="stage-wrap" id="stage-wrap">
@@ -1390,7 +1394,9 @@
       yKey = (AXIS_X.key !== xKey) ? AXIS_X.key : (AXIS_Y.key !== xKey ? AXIS_Y.key : Object.keys(AXIS_CHOICES).find(k => k !== xKey));
     }
     AXIS_X = AXIS_CHOICES[xKey]; AXIS_Y = AXIS_CHOICES[yKey];
-    try{ localStorage.setItem('ctp_axes', JSON.stringify({ x:xKey, y:yKey })); }catch(e){}
+    const isDefault = xKey === AXIS_DEFAULT.x && yKey === AXIS_DEFAULT.y;
+    try{ if(isDefault) localStorage.removeItem('ctp_axes'); else localStorage.setItem('ctp_axes', JSON.stringify({ x:xKey, y:yKey })); }catch(e){}
+    const rb = document.getElementById('axis-reset'); if(rb) rb.disabled = isDefault;
     const opts = sel => Object.values(AXIS_CHOICES).map(a => `<option value="${a.key}"${a.key === sel ? ' selected' : ''}>${escapeHtml(a.label)}</option>`).join('');
     const xs = document.getElementById('axis-x-select'), ys = document.getElementById('axis-y-select');
     if(xs){ xs.innerHTML = opts(xKey); xs.value = xKey; }
@@ -1417,6 +1423,8 @@
       if(y === x) x = AXIS_Y.key; // swap
       setAxes(x, y);
     });
+    const rb = document.getElementById('axis-reset');
+    if(rb) rb.addEventListener('click', () => setAxes(AXIS_DEFAULT.x, AXIS_DEFAULT.y));
     setAxes(saved && saved.x || AXIS_DEFAULT.x, saved && saved.y || AXIS_DEFAULT.y);
   }
   function axisPos(axis, p){ const v = p.background && p.background[axis.key]; return axis.pos[v] !== undefined ? axis.pos[v] : null; }
