@@ -70,7 +70,7 @@ with sync_playwright() as pw:
     print('edited Priya connectedness -> isolated:', pg.locator('[data-bg-for="r3"] select[data-bg-edit="connectedness"]').input_value(), '| source tag:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('h4').inner_text())
     # add a new story with background
     pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
-    pg.locator('#bg-entry summary').click()
+    # Storyteller's Background is open by default since rev11.1
     pg.locator('#bg-entry-grid select[data-bg-new="age_band"]').select_option('18_29'); pg.locator('#bg-entry-grid select[data-bg-new="children_home"]').select_option('yes')
     pg.fill('#p-name', 'Test, renter'); pg.fill('#p-desc', 'A young renter talks about the clinic.'); pg.click('#analyze-btn'); pg.wait_for_timeout(600)
     last = pg.locator('.roster-row').last; lid = last.get_attribute('data-id'); last.click(); pg.wait_for_timeout(200)

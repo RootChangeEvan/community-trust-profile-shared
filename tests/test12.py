@@ -105,6 +105,13 @@ with sync_playwright() as pw:
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     bg = {k: pg.locator(f'select[data-bg-edit="{k}"]').input_value() for k in KEYS}
     check('older answers carry over', bg['gender'] == 'other' and bg['language'] == 'other' and bg['work'] == 'hourly_gig' and bg['education'] == 'ba_plus' and bg['connectedness'] == 'lightly_connected', bg)
+    # rev11.1: story form and roster review
+    check('no "What makes a good profile" section', pg.locator('.profile-help').count() == 0 and 'good profile' not in pg.inner_text('body').lower())
+    summ = pg.inner_text('#bg-entry summary')
+    check("background titled Storyteller's Background, not optional, open", summ.lower() == 'storyteller’s background' and pg.locator('#bg-entry[open]').count() == 1, summ)
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(300)
+    wide = pg.evaluate("() => [...document.querySelectorAll('.roster-list, .roster-detail, .review-grid, .human-review-box')].filter(e => e.scrollWidth > e.clientWidth + 2).map(e => e.className)")
+    check('roster review: all scores fit without sideways scrolling', not wide, wide)
     check('no page errors', not errs, errs)
     b.close()
 # independent summary of the patterns the demo is built to show
