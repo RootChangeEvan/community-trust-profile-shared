@@ -106,6 +106,8 @@ with sync_playwright() as pw:
     bg = {k: pg.locator(f'[data-bg-value="{k}"]').inner_text() for k in KEYS}
     check('existing story: background locked (no selects)', pg.locator('[data-bg-for] select').count() == 0 and 'Locked' in pg.locator('.roster-detail .bg-note').first.inner_text())
     check('Add Profile form: background still editable', pg.locator('#bg-entry-grid select').count() == 8 and pg.locator('#bg-entry-grid select:disabled').count() == 0)
+    form_text = pg.locator('#bg-entry').locator('xpath=..').inner_text()
+    check('rev11.3: story form help notes removed', "Ask the resident" not in form_text and 'archetypal' not in form_text and pg.locator('.privacy-note').count() == 0)
     check('older answers carry over', bg['gender'] == 'Other' and bg['language'] == 'Other' and bg['work'] == 'Hourly or gig work' and bg['education'] == 'Bachelor’s degree or more' and bg['connectedness'] == 'Lightly connected', bg)
     # rev11.1: story form and roster review
     check('no "What makes a good profile" section', pg.locator('.profile-help').count() == 0 and 'good profile' not in pg.inner_text('body').lower())
