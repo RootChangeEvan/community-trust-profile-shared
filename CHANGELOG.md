@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.9 · Beryl
+
+- **Every visit starts on the default axes.** The cube always opens with X age and Y community connectedness. A different choice lasts only until the page is closed or reloaded; the browser no longer remembers it. The "Reset to default axes" button stays.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` updated. No database change.
+- To roll back: `656bc68`.
+
 ## 2026-12-10 · rev11.8 · Beryl
 
 - **"Reset to default axes" button.** Under the axis drop-downs, a new button puts the cube back to the default axes: X age (youth to senior), Y community connectedness (isolated to deeply connected). It is greyed out while the default is showing. The default appears unless the user changes it; a changed choice is still remembered in that browser until the user resets it.

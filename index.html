@@ -1395,7 +1395,6 @@
     }
     AXIS_X = AXIS_CHOICES[xKey]; AXIS_Y = AXIS_CHOICES[yKey];
     const isDefault = xKey === AXIS_DEFAULT.x && yKey === AXIS_DEFAULT.y;
-    try{ if(isDefault) localStorage.removeItem('ctp_axes'); else localStorage.setItem('ctp_axes', JSON.stringify({ x:xKey, y:yKey })); }catch(e){}
     const rb = document.getElementById('axis-reset'); if(rb) rb.disabled = isDefault;
     const opts = sel => Object.values(AXIS_CHOICES).map(a => `<option value="${a.key}"${a.key === sel ? ' selected' : ''}>${escapeHtml(a.label)}</option>`).join('');
     const xs = document.getElementById('axis-x-select'), ys = document.getElementById('axis-y-select');
@@ -1415,7 +1414,8 @@
     return `The map currently shows X: ${AXIS_X.label} (${AXIS_X.lo} to ${AXIS_X.hi}) and Y: ${AXIS_Y.label} (${AXIS_Y.lo} to ${AXIS_Y.hi}). The hypothesis above comes from what residents said in their stories, not from their background answers, so it stays the same when you change the axes.`;
   }
   function initAxisPickers(){
-    let saved = null; try{ saved = JSON.parse(localStorage.getItem('ctp_axes') || 'null'); }catch(e){}
+    // rev11.9: every visit starts on the default axes (Beryl); the choice is not remembered
+    try{ localStorage.removeItem('ctp_axes'); }catch(e){}
     const xs = document.getElementById('axis-x-select'), ys = document.getElementById('axis-y-select');
     if(xs) xs.addEventListener('change', () => setAxes(xs.value, AXIS_Y.key));
     if(ys) ys.addEventListener('change', () => {
@@ -1425,7 +1425,7 @@
     });
     const rb = document.getElementById('axis-reset');
     if(rb) rb.addEventListener('click', () => setAxes(AXIS_DEFAULT.x, AXIS_DEFAULT.y));
-    setAxes(saved && saved.x || AXIS_DEFAULT.x, saved && saved.y || AXIS_DEFAULT.y);
+    setAxes(AXIS_DEFAULT.x, AXIS_DEFAULT.y);
   }
   function axisPos(axis, p){ const v = p.background && p.background[axis.key]; return axis.pos[v] !== undefined ? axis.pos[v] : null; }
   function axisValueLabel(axis, p){ const v = p.background && p.background[axis.key]; return v && v !== BG_NS ? bgLabel(axis.key, v) : 'Not stated'; }
