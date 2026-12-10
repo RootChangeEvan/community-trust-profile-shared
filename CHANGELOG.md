@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.4 · Beryl
+
+- **One line removed from the Resident Roster.** The roster intro now reads only "Review the residents included in this provisional picture." The sentence "Aim for difference in experience, perspective, and relationship to institutions." is gone. The old preview page `preview/beryl-axis-mockup/` is unchanged.
+- Source: branch `claude/project-thread-r6wzq5`. Test `test12` gained a check. No database change.
+- To roll back: `b7b8eb3`.
+
 ## 2026-12-10 · rev11.3 · Beryl
 
 - **Two help notes removed from the story form.** Under "Storyteller’s Background" the note "Ask the resident; don't guess from the story…" is gone, and below it the note "Use fictional or archetypal residents where possible…" is gone. Nothing else changed.
