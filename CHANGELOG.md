@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.3 · Beryl
+
+- **Two help notes removed from the story form.** Under "Storyteller’s Background" the note "Ask the resident; don't guess from the story…" is gone, and below it the note "Use fictional or archetypal residents where possible…" is gone. Nothing else changed.
+- Source: branch `claude/project-thread-r6wzq5`. Test `test12` gained a check. No database change.
+- To roll back: `5a90f2f`.
+
 ## 2026-12-10 · rev11.2 · Beryl
 
 - **Background answers are locked on existing stories.** In the Resident Roster, a story's eight background answers now show as plain text with the note "Locked: background answers are recorded when the story is added and can't be changed here." Before, they were dropdowns that saved changes immediately. The Add an Individual Profile form still lets you fill them in for a new story.
