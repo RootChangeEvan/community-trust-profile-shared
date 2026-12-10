@@ -13,6 +13,14 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.1 · Beryl
+
+- **Add an Individual Profile:** the "What makes a good profile?" help section is removed (CPTA training covers it).
+- **"Background of the storyteller (optional)" is now "Storyteller's Background"**, without "optional", and it opens already expanded because the answers are required. (The form doesn't block saving yet; the Add Profile button is still hidden.)
+- **Roster review of a story:** the scores no longer need sideways scrolling. Each domain shows its name and evidence on one line, then its score, evidence and confidence below it.
+- Source: branch `claude/project-thread-r6wzq5`. Test `test12` checks all three changes. No database change.
+- To roll back: `8b2f469`.
+
 ## 2026-12-10 · rev11 · Beryl
 
 - **New background questions.** The interviewer now asks eight things, and Explore by Background shows exactly these, in this order: Age (18–29, 30–44, 45–64, 65+); Gender (man, woman, other); Years in the community (under 5, 5–14, 15+); Main income source (salaried employment, hourly or gig work, self-employed, looking for work, student, retiree); Language spoken at home (English, Spanish, other); Children at home (yes, no); Education (high school or less, some college, bachelor's degree or more); Community connectedness (deeply, moderately, lightly connected, isolated). "Not stated" is always allowed. Any combination can be picked, with the Any/All switch as before. Area and housing are no longer asked.

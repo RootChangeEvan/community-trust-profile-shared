@@ -643,6 +643,12 @@
   .validation-state p{ font-size:14.5px; line-height:1.6; color:#dcdfec; margin:7px 0; }
   .validation-state .meta{ font:11.5px 'IBM Plex Mono',monospace; color:#8890ac; }
   @media(max-width:700px){ .review-grid{ grid-template-columns:1fr 70px; } .review-grid .head:nth-child(3),.review-grid .head:nth-child(4){display:none;} .review-grid select.review-status-select,.review-grid select.review-conf-select{grid-column:span 1;} .review-controls,.validation-form{grid-template-columns:1fr;} .validation-form .full{grid-column:auto;} }
+  /* rev11.1: the roster column is narrow, so each domain takes two lines (name, then score, evidence, confidence) and nothing scrolls sideways. */
+  .review-grid{ grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr); }
+  .review-grid .head:first-child{ display:none; }
+  .review-grid .head{ display:block !important; }
+  .review-grid .domain-name{ grid-column:1 / -1; margin-top:8px; }
+  .review-grid select{ min-width:0; }
   /* ---------- Mechanisms + fault lines ---------- */
   .mech-signals{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 20px; }
   @media(max-width:760px){ .mech-signals{ grid-template-columns:1fr; } }
@@ -957,22 +963,6 @@
         <p class="step-kicker">2 · Listen to residents</p>
         <div class="panel-head">
           <h2>Add an Individual Profile</h2>
-          <details class="profile-help">
-            <summary>What makes a good profile?</summary>
-            <div class="profile-help-body">
-              <ul>
-                <li><b>Education level</b> — schooling completed, since it shapes how claims and evidence get evaluated.</li>
-                <li><b>Political orientation</b> — partisan lean or explicitly independent/apolitical, and how strongly held.</li>
-                <li><b>News &amp; information habits</b> — specific sources or platforms, and whether they cross-check or take one source at face value.</li>
-                <li><b>Geographic / community context</b> — how tied in to this specific community.</li>
-                <li><b>A concrete trust anecdote</b> — one event that shaped their confidence or distrust in an institution. Specifics beat generalities.</li>
-                <li><b>Who they actually trust locally</b> — a neighbor, a pastor, a clinician, a business owner — real relationships, not categories.</li>
-                <li><b>Safety experiences</b> — encounters with police, fire, emergency medical services, or disaster response, and whether they felt protected.</li>
-                <li><b>Economic footing and opportunity</b> — job type or stability, pay, access to credit, and whether they see a path to getting ahead.</li>
-              </ul>
-              <p class="profile-help-note">You don't need every item — three or four specific details produce a sharper placement than a long generic paragraph. Vary these across your stories so the community picture reflects real diversity, not one archetype repeated.</p>
-            </div>
-          </details>
         </div>
         <p class="sub">Capture one resident’s experience in enough detail to reveal how trust is formed, tested, and revised. Up to 500 words.</p>
 
@@ -981,8 +971,8 @@
 
         <label for="p-desc">Profile <span id="word-count" class="word-count">0 / 500 words</span></label>
         <textarea id="p-desc" placeholder="Enter a community name above first." disabled></textarea>
-        <details class="bg-entry" id="bg-entry">
-          <summary>Background of the storyteller (optional)</summary>
+        <details class="bg-entry" id="bg-entry" open>
+          <summary>Storyteller’s Background</summary>
           <div class="bg-grid" id="bg-entry-grid"></div>
           <p class="bg-note">Ask the resident; don't guess from the story. Coarse categories only, so no one can be identified. "Not stated" is always fine.</p>
         </details>
