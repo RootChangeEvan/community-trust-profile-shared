@@ -66,8 +66,8 @@ with sync_playwright() as pw:
     pg.click('#bgx-clear'); pg.wait_for_timeout(150)
     # edit background in roster detail
     pg.locator('.roster-row[data-id="r3"]').click(); pg.wait_for_timeout(200)
-    pg.locator('[data-bg-for="r3"] select[data-bg-edit="connectedness"]').select_option('isolated'); pg.wait_for_timeout(150)
-    print('edited Priya connectedness -> isolated:', pg.locator('[data-bg-for="r3"] select[data-bg-edit="connectedness"]').input_value(), '| source tag:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('h4').inner_text())
+    # rev11.2: background of an existing story is locked (shown as text, no selects)
+    print('r3 background locked:', pg.locator('[data-bg-for="r3"] select').count() == 0, pg.locator('[data-bg-for="r3"] [data-bg-value="connectedness"]').inner_text(), '| note:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('.bg-note').inner_text())
     # add a new story with background
     pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
     # Storyteller's Background is open by default since rev11.1
@@ -75,7 +75,7 @@ with sync_playwright() as pw:
     pg.fill('#p-name', 'Test, renter'); pg.fill('#p-desc', 'A young renter talks about the clinic.'); pg.click('#analyze-btn'); pg.wait_for_timeout(600)
     last = pg.locator('.roster-row').last; lid = last.get_attribute('data-id'); last.click(); pg.wait_for_timeout(200)
     g = pg.locator(f'[data-bg-for="{lid}"]')
-    print('new story background:', pg.locator('.roster-row').last.locator('.roster-name').inner_text(), '| age', g.locator('select[data-bg-edit="age_band"]').input_value(), '| children', g.locator('select[data-bg-edit="children_home"]').input_value(), '| connectedness', g.locator('select[data-bg-edit="connectedness"]').input_value(), '| tag', g.locator('xpath=..').locator('h4').inner_text())
+    print('new story background:', pg.locator('.roster-row').last.locator('.roster-name').inner_text(), '| age', g.locator('[data-bg-value="age_band"]').inner_text(), '| children', g.locator('[data-bg-value="children_home"]').inner_text(), '| connectedness', g.locator('[data-bg-value="connectedness"]').inner_text(), '| tag', g.locator('xpath=..').locator('h4').inner_text())
     print('entry reset:', pg.locator('#bg-entry-grid select[data-bg-new="age_band"]').input_value())
     with pg.expect_download() as dl: pg.click('#export-btn')
     data = json.loads(open(dl.value.path()).read())

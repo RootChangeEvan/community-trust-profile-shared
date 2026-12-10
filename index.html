@@ -844,6 +844,7 @@
   .bg-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr)); gap:8px 12px; margin-top:10px; }
   .bg-grid label{ display:block; font:10.5px 'IBM Plex Mono',monospace; letter-spacing:.05em; text-transform:uppercase; color:#9aa3c0; margin-bottom:3px; }
   .bg-grid select, .bg-grid input{ width:100%; padding:6px 7px; min-height:31px; font-size:12.5px; background:rgba(255,255,255,.045); color:var(--parchment-2); border:1px solid rgba(245,245,245,.2); border-radius:0; box-sizing:border-box; }
+  .bg-value{ padding:6px 7px; min-height:31px; font-size:12.5px; color:var(--parchment-2); border:1px solid rgba(245,245,245,.1); box-sizing:border-box; }
   .bg-note{ font-size:12px; color:#9aa3c0; margin:8px 0 0; line-height:1.5; }
   .bg-source{ font:10.5px 'IBM Plex Mono',monospace; color:#9aa3c0; border:1px solid rgba(245,245,245,.2); padding:1px 5px; margin-left:6px; }
   .bg-source.inferred{ border-color:rgba(255,181,0,.5); color:var(--brass-2); }
@@ -1486,8 +1487,8 @@
     const src = p.backgroundSource === 'inferred' ? `<span class="bg-source inferred" title="Read from the story text for the demo; confirm with the resident">inferred from story</span>`
       : p.backgroundSource === 'reported' ? `<span class="bg-source">reported</span>` : '';
     return `<div class="roster-detail-section"><h4>Background${src}</h4>
-      <div class="bg-grid" data-bg-for="${escapeHtml(p.id)}">${BACKGROUND_VARS.map(v => `<div><label>${escapeHtml(v.label)}</label>${bgSelectHtml(v.key, bg[v.key], 'data-bg-edit')}</div>`).join('')}</div>
-      <p class="bg-note">Changes save immediately and mark the background as reported.</p></div>`;
+      <div class="bg-grid bg-locked" data-bg-for="${escapeHtml(p.id)}">${BACKGROUND_VARS.map(v => `<div><label>${escapeHtml(v.label)}</label><div class="bg-value" data-bg-value="${v.key}">${escapeHtml(bgLabel(v.key, bg[v.key]))}</div></div>`).join('')}</div>
+      <p class="bg-note">Locked: background answers are recorded when the story is added and can't be changed here.</p></div>`;
   }
   function wireBackgroundEditors(){
     els.rosterContent.querySelectorAll('[data-bg-for]').forEach(grid => {
