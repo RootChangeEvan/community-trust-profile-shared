@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.13 · Beryl
+
+- **The demo opens with its Community Field Hypothesis filled in.** When Alder Bend loads (on opening, from the Supabase list, or with "Show demo"), the Community Field Hypothesis section is already filled in, along with the gold community center in the cube and the focus domain (Economic Opportunity). The text was written once from the 40 demo stories and is stored in `index.html` as `DEMO_SYNTHESIS`, so no AI call happens when the page opens. It describes what happened in residents' encounters with institutions and never explains views by background; a test checks for background terms. A note says it was prepared in advance; "Synthesize Community Profile" still makes a fresh one. "Hide demo" clears it. Paragraph breaks in the summary now show.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained checks. No database change (Supabase's `synthesis` for the wave stays empty; a stored synthesis there would take priority).
+- To roll back: `b44df8d`.
+
 ## 2026-12-10 · rev11.12 · Beryl
 
 - **"Hide demo" button.** In the Resident Roster header, next to "Load from Supabase" and "Import saved data", a new "Hide demo" button takes the Alder Bend demo out of view: the roster, cube and panels empty, the demo label and community name clear, and Alder Bend is left out of the Supabase list. The button then reads "Show demo", which brings the 40 demo stories back (or, if you have your own stories loaded, just returns Alder Bend to the list). Each visit still opens with the demo shown. Nothing is deleted from Supabase.
