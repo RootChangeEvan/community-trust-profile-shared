@@ -61,6 +61,7 @@ with sync_playwright() as pw:
     pg.click('#generate-btn'); pg.wait_for_timeout(800)
     print('named:', pg.locator('.fl-card.named .nm-title').all_inner_texts(), '| rec h3:', pg.locator('.rec-section h3').all_inner_texts())
     print('scope pill:', [t for t in pg.locator('.coord-pill').all_inner_texts() if 'SCOPE' in t], '| button:', pg.locator('#generate-btn').inner_text())
+    print('axes note:', pg.locator('#rec-axes-note').inner_text() if pg.locator('#rec-axes-note').count() else 'MISSING'); pg.select_option('#axis-x-select', 'education'); pg.wait_for_timeout(100); print('axes note after X=education:', pg.locator('#rec-axes-note').inner_text()[:80])
     # add a new profile through the AI path
     pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
     pg.fill('#p-name', 'Test, tester'); pg.fill('#p-desc', 'A resident with a story about a clinic.')

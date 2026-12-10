@@ -67,7 +67,7 @@ with sync_playwright() as pw:
     # edit background in roster detail
     pg.locator('.roster-row[data-id="r3"]').click(); pg.wait_for_timeout(200)
     # rev11.2: background of an existing story is locked (shown as text, no selects)
-    print('r3 background locked:', pg.locator('[data-bg-for="r3"] select').count() == 0, pg.locator('[data-bg-for="r3"] [data-bg-value="connectedness"]').inner_text(), '| note:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('.bg-note').inner_text())
+    print('r3 background locked:', pg.locator('[data-bg-for="r3"] select').count() == 0, pg.locator('[data-bg-for="r3"] [data-bg-value="connectedness"]').inner_text(), '| notes:', pg.locator('[data-bg-for="r3"]').locator('xpath=..').locator('.bg-note').count())
     # add a new story with background
     pg.evaluate("document.getElementById('analyze-btn').hidden = false")  # Add Profile button hidden Dec 2026; the code still works
     # Storyteller's Background is open by default since rev11.1

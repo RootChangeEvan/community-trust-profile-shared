@@ -13,6 +13,14 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.5 · Beryl
+
+- **Choose the cube's X and Y axes.** Above the Community Trust Map, two drop-downs let you pick what X and Y show from four background questions: age (youth to senior), years in the community (recent arrival to long-term resident), education (high school or less to bachelor's degree or more) and community connectedness (isolated to deeply connected). X and Y can't be the same; picking the same one swaps them. The browser remembers the choice. Default stays X age, Y connectedness. Z (focus domain) can't be changed.
+- Everything tied to the axes follows the choice: the end labels on the cube, the axis key, the caption, the X/Y lines on each story card, the community center explanation, and a new note at the bottom of the Community Field Hypothesis saying which axes the map shows. The hypothesis itself comes from the stories, not from background answers, so it doesn't change and the AI prompts are unchanged.
+- **"Locked" note removed** from the background answers in the Resident Roster (the answers stay read-only).
+- Source: branch `claude/project-thread-r6wzq5`. Tests `test12` (new axis checks), `test9`, `test6` updated. No database change.
+- To roll back: `97811c4`.
+
 ## 2026-12-10 · rev11.4 · Beryl
 
 - **One line removed from the Resident Roster.** The roster intro now reads only "Review the residents included in this provisional picture." The sentence "Aim for difference in experience, perspective, and relationship to institutions." is gone. The old preview page `preview/beryl-axis-mockup/` is unchanged.

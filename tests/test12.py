@@ -93,6 +93,34 @@ with sync_playwright() as pw:
     place = pg.locator('.story-place').inner_text()
     check('story card: Connectedness (Y) Isolated', 'connectedness (y)' in place.lower() and 'Isolated' in place, place.replace('\n', ' | '))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    # rev11.5: choose X and Y axes
+    check('axes: default X age, Y connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
+    check('axes: four choices on each picker', pg.locator('#axis-x-select option').all_inner_texts() == ['Age', 'Years in the community', 'Education', 'Community connectedness'])
+    check('axes: X labels youth/senior', pg.inner_text('#tag-x-lo') == 'YOUTH' and pg.inner_text('#tag-x-hi') == 'SENIOR')
+    def lefts_tops():
+        return {p['id']: pg.locator(f'#marker-layer .marker[data-pid="{p["id"]}"]').evaluate('e => [parseFloat(e.style.left), parseFloat(e.style.top)]') for p in P}
+    pg.select_option('#axis-x-select', 'education'); pg.wait_for_timeout(150)
+    lt = lefts_tops()
+    ed = lambda v: [lt[p['id']][0] for p in P if p['background']['education'] == v]
+    check('axes: X = education places dots left to right', max(ed('hs_or_less')) < min(ed('some_college')) and max(ed('some_college')) < min(ed('ba_plus')), (len(ed('hs_or_less')), len(ed('some_college')), len(ed('ba_plus'))))
+    check('axes: education tags', pg.inner_text('#tag-x-lo') == 'HIGH SCHOOL OR LESS' and pg.inner_text('#tag-x-hi') == 'BACHELOR’S DEGREE OR MORE', (pg.inner_text('#tag-x-lo'), pg.inner_text('#tag-x-hi')))
+    check('axes: caption follows', 'education' in pg.inner_text('.cube-caption') and 'age' not in pg.inner_text('#cap-x'))
+    pg.select_option('#axis-y-select', 'years_here'); pg.wait_for_timeout(150)
+    lt = lefts_tops()
+    yr = lambda v: [lt[p['id']][1] for p in P if p['background']['years_here'] == v]
+    check('axes: Y = years puts long-term residents on top', max(yr('15_plus')) < min(yr('5_14')) and max(yr('5_14')) < min(yr('under_5')))
+    check('axes: years tags', pg.inner_text('#tag-y-hi') == 'LONG-TERM RESIDENT' and pg.inner_text('#tag-y-lo') == 'RECENT ARRIVAL')
+    pg.select_option('#axis-y-select', 'education'); pg.wait_for_timeout(150)
+    check('axes: X and Y never the same (swap)', pg.input_value('#axis-y-select') == 'education' and pg.input_value('#axis-x-select') == 'years_here', (pg.input_value('#axis-x-select'), pg.input_value('#axis-y-select')))
+    pg.locator(f'#marker-layer .marker[data-pid="{P[0]["id"]}"]').click(force=True); pg.wait_for_timeout(300)
+    place = pg.locator('.story-place').inner_text()
+    check('axes: story card follows', 'years in the community (x)' in place.lower() and 'education (y)' in place.lower(), place.replace('\n', ' | '))
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
+    if outdir: pg.locator('.cube-panel').first.screenshot(path=outdir + '/cube_years_education.png')
+    pg.reload(); pg.wait_for_timeout(800)
+    check('axes: choice remembered after reload', pg.input_value('#axis-x-select') == 'years_here' and pg.input_value('#axis-y-select') == 'education')
+    pg.select_option('#axis-x-select', 'age_band'); pg.select_option('#axis-y-select', 'connectedness'); pg.wait_for_timeout(150)
+    check('axes: back to defaults', pg.inner_text('#tag-y-hi') == 'DEEPLY CONNECTED' and pg.inner_text('#tag-x-lo') == 'YOUTH')
     if outdir:
         pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
     # picker: Carmel hidden entirely, Alder Bend listed
@@ -104,7 +132,8 @@ with sync_playwright() as pw:
     pg.select_option('#db-community', index=1); pg.click('#db-load-btn'); pg.wait_for_timeout(500)
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     bg = {k: pg.locator(f'[data-bg-value="{k}"]').inner_text() for k in KEYS}
-    check('existing story: background locked (no selects)', pg.locator('[data-bg-for] select').count() == 0 and 'Locked' in pg.locator('.roster-detail .bg-note').first.inner_text())
+    check('existing story: background locked (no selects)', pg.locator('[data-bg-for] select').count() == 0)
+    check('rev11.5: "Locked" note removed', 'Locked:' not in pg.inner_text('body'))
     check('Add Profile form: background still editable', pg.locator('#bg-entry-grid select').count() == 8 and pg.locator('#bg-entry-grid select:disabled').count() == 0)
     form_text = pg.locator('#bg-entry').locator('xpath=..').inner_text()
     check('rev11.3: story form help notes removed', "Ask the resident" not in form_text and 'archetypal' not in form_text and pg.locator('.privacy-note').count() == 0)
