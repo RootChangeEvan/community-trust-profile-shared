@@ -94,6 +94,15 @@ with sync_playwright() as pw:
     check('story card: Connectedness (Y) Isolated', 'connectedness (y)' in place.lower() and 'Isolated' in place, place.replace('\n', ' | '))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     # rev11.5: choose X and Y axes
+    # rev11.11: Trust by Domain reads each mean on Beryl's four-step scale (0-39, 40-49, 50-59, 60-100)
+    def level(m): return 'high distrust' if m < 40 else 'moderate distrust' if m < 50 else 'moderate trust' if m < 60 else 'high trust'
+    for key in ['public_safety', 'health', 'education', 'economic_opportunity']:
+        vals = [p['domainScores'][key]['score'] for p in P if p['domainScores'][key].get('evidence_status') != 'insufficient']
+        m = int(sum(vals) / len(vals) + 0.5) if vals else None  # JS Math.round
+        summ = pg.locator('.combined-summary', has=pg.locator(f'[data-trust-level="{key}"]')).inner_text()
+        shown = int(re.search(r'mean (\d+)', summ).group(1))
+        check(f'rev11.11: {key} mean {shown} labelled {level(shown)}', shown == m and pg.inner_text(f'[data-trust-level="{key}"]') == level(shown), (summ, m))
+    check('rev11.11: scale key shows the four steps in order', pg.locator('.trust-key span').all_inner_texts() == ['HIGH DISTRUST', 'MODERATE DISTRUST', 'MODERATE TRUST', 'HIGH TRUST'], pg.locator('.trust-key span').all_inner_texts())
     check('axes: default X age, Y connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
     check('axes: four choices on each picker', pg.locator('#axis-x-select option').all_inner_texts() == ['Age', 'Years in the community', 'Education', 'Community connectedness'])
     check('axes: X labels youth/senior', pg.inner_text('#tag-x-lo') == 'YOUTH' and pg.inner_text('#tag-x-hi') == 'SENIOR')
