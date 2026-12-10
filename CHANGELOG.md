@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.12 · Beryl
+
+- **"Hide demo" button.** In the Resident Roster header, next to "Load from Supabase" and "Import saved data", a new "Hide demo" button takes the Alder Bend demo out of view: the roster, cube and panels empty, the demo label and community name clear, and Alder Bend is left out of the Supabase list. The button then reads "Show demo", which brings the 40 demo stories back (or, if you have your own stories loaded, just returns Alder Bend to the list). Each visit still opens with the demo shown. Nothing is deleted from Supabase.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` checks hide, show, the list and that only reads go to Supabase. No database change.
+- To roll back: `2ef87d6`.
+
 ## 2026-12-10 · rev11.11 · Beryl
 
 - **Trust by Domain explains each mean in words.** Each domain's mean now carries a label from a four-step scale: 0–39 high distrust, 40–49 moderate distrust, 50–59 moderate trust, 60–100 high trust (label uses the rounded mean shown). Beryl chose these narrower middle bands over equal quarters because most domain means fall between 35 and 55, where quarters gave every domain the same label. A colour-coded key under the 0–100 scale shows the four steps at their true widths, and "How to read this" lists the band edges. The 25 and 75 tick labels now sit at their true positions.

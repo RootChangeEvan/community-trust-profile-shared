@@ -176,6 +176,21 @@ with sync_playwright() as pw:
     check('rev11.6: click on empty space opens nothing', not pg.locator('#story-dialog').is_visible())
     if outdir:
         pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
+    # rev11.12: Hide demo / Show demo
+    methods = []; pg.on('request', lambda r: methods.append(r.method) if 'supabase.co' in r.url else None)
+    check('rev11.12: Hide demo button shown', pg.inner_text('#hide-demo-btn') == 'Hide demo')
+    pg.click('#hide-demo-btn'); pg.wait_for_timeout(300)
+    check('rev11.12: hiding empties the roster and cube', pg.locator('.roster-row').count() == 0 and pg.locator('#marker-layer .marker').count() == 0, (pg.locator('.roster-row').count(), pg.locator('#marker-layer .marker').count()))
+    check('rev11.12: demo label and name gone', pg.locator('#demo-note').is_hidden() and pg.input_value('#community-name') == '')
+    check('rev11.12: Trust by Domain back to empty state', pg.locator('.dispersion-empty').count() == 1)
+    check('rev11.12: button now says Show demo', pg.inner_text('#hide-demo-btn') == 'Show demo' and pg.get_attribute('#hide-demo-btn', 'aria-pressed') == 'true')
+    pg.click('#demo-btn'); pg.wait_for_timeout(300)
+    hopts = pg.locator('#db-community option').all_inner_texts()
+    check('rev11.12: demo left out of the Supabase list while hidden', not any('Alder Bend' in o for o in hopts), hopts)
+    pg.click('#db-cancel-btn')
+    pg.click('#hide-demo-btn'); pg.wait_for_timeout(600)
+    check('rev11.12: Show demo brings the 40 stories back', pg.locator('.roster-row').count() == n and pg.input_value('#community-name') == 'Alder Bend' and pg.locator('#demo-note').is_visible() and pg.inner_text('#hide-demo-btn') == 'Hide demo')
+    check('rev11.12: nothing written to Supabase', all(m == 'GET' for m in methods), set(methods))
     # picker: Carmel hidden entirely, Alder Bend listed
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     opts = pg.locator('#db-community option').all_inner_texts()
