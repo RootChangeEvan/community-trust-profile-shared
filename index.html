@@ -1309,7 +1309,7 @@
   let currentWave = null; // {id, number, label, ...} when the roster was loaded from a Supabase wave
 
   // ---- cube rotation (drag) ----
-  let rotX = -20, rotY = 35, dragging=false, lastX=0, lastY=0;
+  let rotX = -22, rotY = 0, dragging=false, lastX=0, lastY=0;
   function applyRotation(){
     els.cubeStage.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
   }
@@ -1394,7 +1394,7 @@
     t.textContent = text.toUpperCase();
     const w = t.offsetWidth || (text.length * 7.5 + 21), h = t.offsetHeight || 22;
     // rev11.10: X labels sit at the vertical midpoint of the Y axis, just outside the left and right edges of the front face (same face as the Y labels)
-    const pos = { xlo:[-6 - w, 170 - h/2, 176], xhi:[346, 170 - h/2, 176], yhi:[175 - w/2, -20, 176], ylo:[175 - w/2, 351, 176] }[place];
+    const pos = { xlo:[-6 - w, 170 - h/2, 176], xhi:[346, 170 - h/2, 176], yhi:[170 - w/2, -20, 176], ylo:[170 - w/2, 351, 176] }[place];
     t.style.transform = `translate3d(${Math.round(pos[0])}px,${Math.round(pos[1])}px,${pos[2]}px)`;
   }
   function setAxes(xKey, yKey){

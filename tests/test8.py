@@ -25,6 +25,9 @@ def run(mobile):
         pg.click('#demo-btn'); pg.wait_for_timeout(300); pg.click('#db-load-btn'); pg.wait_for_timeout(700)
         print(('MOBILE ' if mobile else 'DESKTOP ') + 'markers:', pg.locator('#marker-layer .marker').count())
         if not mobile:
+            # rev11.14: the cube opens facing front, where dots at different depths can overlap; turn it first, as a user would
+            sb = pg.locator('#stage-wrap').bounding_box(); sx, sy = sb['x'] + 20, sb['y'] + 20
+            pg.mouse.move(sx, sy); pg.mouse.down(); pg.mouse.move(sx + 44, sy - 2, steps=4); pg.mouse.move(sx + 88, sy - 5, steps=4); pg.mouse.up(); pg.wait_for_timeout(200)
             # 1. click a dot (Rosa)
             mk = pg.locator('#marker-layer .marker[data-pid="r1"]'); mk.scroll_into_view_if_needed()
             box = mk.bounding_box(); pg.mouse.move(box['x']+box['width']/2, box['y']+box['height']/2); pg.mouse.down(); pg.mouse.up(); pg.wait_for_timeout(300)
