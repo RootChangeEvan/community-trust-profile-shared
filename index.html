@@ -354,8 +354,8 @@
   .trust-scale{ display:grid; grid-template-columns: 12.5% 25% 25% 25% 12.5%; margin:2px 0 14px; color:#7c85a3; font:11px 'IBM Plex Mono',monospace; }
   .trust-scale span:nth-child(2), .trust-scale span:nth-child(3), .trust-scale span:nth-child(4){ text-align:center; }
   .trust-scale span:last-child{ text-align:right; }
-  .trust-key{ display:grid; grid-template-columns:repeat(4,1fr); gap:3px; margin:-8px 0 16px; font:10.5px 'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.03em; }
-  .trust-key span{ padding:4px 4px; text-align:center; color:#dcdfec; border-top:3px solid; background:rgba(255,255,255,.03); }
+  .trust-key{ display:grid; grid-template-columns:40fr 10fr 10fr 40fr; gap:3px; margin:-8px 0 16px; font:10.5px 'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.03em; }
+  .trust-key span{ padding:4px 2px; line-height:1.25; text-align:center; color:#dcdfec; border-top:3px solid; background:rgba(255,255,255,.03); }
   .trust-key .tk-hd{ border-color:#b4574f; } .trust-key .tk-md{ border-color:#c99a5b; } .trust-key .tk-mt{ border-color:#7fa98a; } .trust-key .tk-ht{ border-color:#4f9a7a; }
   .trust-level{ color:var(--parchment-2); font-weight:700; }
   .combined-row{ margin-bottom:18px; }
@@ -1226,8 +1226,8 @@
     return `rgba(${r},${g},${b},${alpha})`;
   }
 
-  // rev11.11 (Beryl): plain-language reading of a 0–100 domain mean, in four equal quarters
-  const TRUST_LEVELS = [[25,'high distrust'],[50,'moderate distrust'],[75,'moderate trust'],[Infinity,'high trust']];
+  // rev11.11 (Beryl): plain-language reading of a 0–100 domain mean. Bands chosen to discriminate near the middle, where most means fall
+  const TRUST_LEVELS = [[40,'high distrust'],[50,'moderate distrust'],[60,'moderate trust'],[Infinity,'high trust']];
   function trustLevelLabel(mean){ if(mean === null || mean === undefined || isNaN(mean)) return ''; return TRUST_LEVELS.find(t => mean < t[0])[1]; }
   function bandLabel(score){
     if(score < 20) return 'Very low';
@@ -2368,8 +2368,8 @@ Code ONLY the trust mechanisms for this resident, using the TRUST MECHANISMS rub
       </div>`;
     }).join('');
     return `<div class="trust-scale"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
-      <div class="trust-key" aria-label="How to read the mean: 0 to 24 high distrust, 25 to 49 moderate distrust, 50 to 74 moderate trust, 75 to 100 high trust"><span class="tk-hd">High distrust</span><span class="tk-md">Moderate distrust</span><span class="tk-mt">Moderate trust</span><span class="tk-ht">High trust</span></div>${rows}
-      <div class="combined-note"><strong style="color:var(--parchment-2)">How to read this:</strong> the colored band is the observed range among evidenced profiles; the white marker is the evidenced community mean. The mean is read on a four-step scale: 0–24 high distrust, 25–49 moderate distrust, 50–74 moderate trust, 75–100 high trust. A narrow band indicates greater agreement. A wide band indicates greater divergence. Profiles with insufficient evidence for a domain are excluded from both the mean and dispersion calculation.</div>`;
+      <div class="trust-key" aria-label="How to read the mean: 0 to 39 high distrust, 40 to 49 moderate distrust, 50 to 59 moderate trust, 60 to 100 high trust"><span class="tk-hd">High distrust</span><span class="tk-md">Moderate distrust</span><span class="tk-mt">Moderate trust</span><span class="tk-ht">High trust</span></div>${rows}
+      <div class="combined-note"><strong style="color:var(--parchment-2)">How to read this:</strong> the colored band is the observed range among evidenced profiles; the white marker is the evidenced community mean. The mean is read on a four-step scale: 0–39 high distrust, 40–49 moderate distrust, 50–59 moderate trust, 60–100 high trust. A narrow band indicates greater agreement. A wide band indicates greater divergence. Profiles with insufficient evidence for a domain are excluded from both the mean and dispersion calculation.</div>`;
   }
 
   function renderDispersion(){

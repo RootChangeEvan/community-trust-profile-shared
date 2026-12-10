@@ -94,8 +94,8 @@ with sync_playwright() as pw:
     check('story card: Connectedness (Y) Isolated', 'connectedness (y)' in place.lower() and 'Isolated' in place, place.replace('\n', ' | '))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     # rev11.5: choose X and Y axes
-    # rev11.11: Trust by Domain reads each mean on Beryl's four-step scale (0-24, 25-49, 50-74, 75-100)
-    def level(m): return 'high distrust' if m < 25 else 'moderate distrust' if m < 50 else 'moderate trust' if m < 75 else 'high trust'
+    # rev11.11: Trust by Domain reads each mean on Beryl's four-step scale (0-39, 40-49, 50-59, 60-100)
+    def level(m): return 'high distrust' if m < 40 else 'moderate distrust' if m < 50 else 'moderate trust' if m < 60 else 'high trust'
     for key in ['public_safety', 'health', 'education', 'economic_opportunity']:
         vals = [p['domainScores'][key]['score'] for p in P if p['domainScores'][key].get('evidence_status') != 'insufficient']
         m = int(sum(vals) / len(vals) + 0.5) if vals else None  # JS Math.round
