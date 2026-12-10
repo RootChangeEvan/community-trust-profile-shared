@@ -1002,6 +1002,8 @@
             <button class="clear-link" id="demo-btn">Load from Supabase</button>
             <span class="roster-actions-sep">·</span>
             <button class="clear-link" id="import-btn">Import saved data</button>
+            <span class="roster-actions-sep">·</span>
+            <button class="clear-link" id="hide-demo-btn" aria-pressed="false">Hide demo</button>
           </div>
         </div>
         <p class="sub">Review the residents included in this provisional picture.</p>
@@ -2792,7 +2794,8 @@ Return ONLY this JSON object:
     renderMechanisms();
   }
 
-  els.clearBtn.addEventListener('click', ()=>{
+  els.clearBtn.addEventListener('click', ()=> clearAll());
+  function clearAll(){
     profiles = [];
     centroid = null;
     lastCommunityResult = null;
@@ -2802,7 +2805,7 @@ Return ONLY this JSON object:
     setDemoNote(null);
     renderRoster();
     clearOutputPanels();
-  });
+  }
 
   // ---- export / import: save the whole working session to a JSON file ----
   const EXPORT_SCHEMA = 'community-trust-profile-v9-background8';
@@ -2972,7 +2975,9 @@ Return ONLY this JSON object:
   function setDbStatus(msg, isErr){ dbStatus.textContent = msg || ''; dbStatus.classList.toggle('err', !!isErr); }
   // Label demo data clearly. The public API only serves communities marked is_demo.
   const demoNote = document.getElementById('demo-note');
+  let demoShowing = false, demoHidden = false;
   function setDemoNote(community){
+    demoShowing = !!community && community.is_demo !== false && community.name === DEMO_COMMUNITY_NAME;
     if(!community || community.is_demo === false){ demoNote.hidden = true; demoNote.textContent = ''; return; }
     demoNote.textContent = `Demo data: ${community.name} is an invented community. These stories and their background values are made up, not real residents.`;
     demoNote.hidden = false;
@@ -3071,7 +3076,7 @@ Return ONLY this JSON object:
     try{
       const comms = await dbGet('ctp_communities?select=id,name,description,is_demo,ctp_waves(id,wave_number,label,fielded_start,fielded_end,notes,schema_version,centroid,synthesis,field_validation,ctp_profiles(count))&order=name.asc');
       dbOptions = [];
-      comms.forEach(c => (c.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number).forEach(w => dbOptions.push({ community: c, wave: w })));
+      comms.filter(c => !(demoHidden && c.name === DEMO_COMMUNITY_NAME)).forEach(c => (c.ctp_waves || []).slice().sort((a,b)=>a.wave_number-b.wave_number).forEach(w => dbOptions.push({ community: c, wave: w })));
       if(!dbOptions.length){ setDbStatus('No community waves are available in Supabase yet.', true); return; }
       // newest wave first within each community, so the current picture is the default
       dbOptions.sort((a,b) => a.community.name.localeCompare(b.community.name) || b.wave.wave_number - a.wave.wave_number);
@@ -3088,6 +3093,30 @@ Return ONLY this JSON object:
   dbSelect.addEventListener('change', () => setDbStatus(describeOption(dbOptions[+dbSelect.value])));
   dbLoadBtn.addEventListener('click', () => { const o = dbOptions[+dbSelect.value]; if(o) loadWaveFromDb(o); });
   document.getElementById('db-cancel-btn').addEventListener('click', () => { dbPicker.hidden = true; setDbStatus(''); });
+
+  // ---- Hide demo / Show demo (rev11.12, Beryl): takes the Alder Bend demo out of view, or brings it back.
+  // Nothing is deleted from Supabase. Each visit starts with the demo shown.
+  const hideDemoBtn = document.getElementById('hide-demo-btn');
+  hideDemoBtn.addEventListener('click', () => {
+    hideError();
+    demoHidden = !demoHidden;
+    hideDemoBtn.textContent = demoHidden ? 'Show demo' : 'Hide demo';
+    hideDemoBtn.setAttribute('aria-pressed', String(demoHidden));
+    dbPicker.hidden = true; setDbStatus('');
+    if(demoHidden){
+      autoDemoCancelled = true;
+      if(demoShowing){
+        clearAll();
+        els.communityName.value = '';
+        updateCommunityGate();
+      }
+    } else if(!profiles.length){
+      autoDemoCancelled = false;
+      autoLoadDemo();
+    } else {
+      setDbStatus('');
+    }
+  });
 
   // ---- open with the demo community (DEMO_COMMUNITY_NAME, first wave) already loaded ----
   // Runs once when the page opens. It steps aside if the person has already
