@@ -1383,9 +1383,10 @@
   function placeAxisTag(id, text, place){
     const t = document.getElementById(id); if(!t) return;
     t.textContent = text.toUpperCase();
-    const w = t.offsetWidth || (text.length * 7.5 + 21);
-    const pos = { xlo:[18 - w, 181], xhi:[300, 181], yhi:[175 - w/2, -20], ylo:[175 - w/2, 351] }[place];
-    t.style.transform = `translate3d(${Math.round(pos[0])}px,${pos[1]}px,176px)`;
+    const w = t.offsetWidth || (text.length * 7.5 + 21), h = t.offsetHeight || 22;
+    // rev11.10: X labels sit at the vertical midpoint of the Y axis, just outside the left and right edges of the front face (same face as the Y labels)
+    const pos = { xlo:[-6 - w, 170 - h/2, 176], xhi:[346, 170 - h/2, 176], yhi:[175 - w/2, -20, 176], ylo:[175 - w/2, 351, 176] }[place];
+    t.style.transform = `translate3d(${Math.round(pos[0])}px,${Math.round(pos[1])}px,${pos[2]}px)`;
   }
   function setAxes(xKey, yKey){
     if(!AXIS_CHOICES[xKey]) xKey = AXIS_DEFAULT.x;

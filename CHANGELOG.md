@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.10 · Beryl
+
+- **X-axis labels centred on the Y axis midpoint.** The two X-axis end labels (for example YOUTH and SENIOR) now sit exactly halfway up the Y axis, one just outside the left edge and one just outside the right edge of the cube's front face, the same face as the Y labels. Before, the left label sat a little below the middle and the right one overlapped the cube.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` checks the label positions. No database change.
+- To roll back: `efcfb32`.
+
 ## 2026-12-10 · rev11.9 · Beryl
 
 - **Every visit starts on the default axes.** The cube always opens with X age and Y community connectedness. A different choice lasts only until the page is closed or reloaded; the browser no longer remembers it. The "Reset to default axes" button stays.
