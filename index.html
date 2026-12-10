@@ -408,7 +408,7 @@
     font-family:'Spectral', serif; font-style:italic; font-size:18px; color:var(--parchment-2);
     border-left: 2px solid var(--brass); padding-left:12px; margin: 0 0 18px; line-height:1.5;
   }
-  .community-summary-text{
+  .community-summary-text{ white-space:pre-line;
     font-size:15.5px; line-height:1.75; color:var(--parchment-2);
     border-left: 2px solid var(--brass); padding-left:14px; margin:0;
   }
@@ -2916,6 +2916,7 @@ Return ONLY this JSON object:
         const stats = computeDispersion();
         renderCommunityDomainProfile(stats, lastCommunityResult.focus_domain);
         renderCommunityRecommendation(els.communityName.value.trim(), profiles.length, stats, lastCommunityResult);
+        if(!centroid){ centroid = { spatial: stats.spatial.mean, infoLevel: stats.discernment.mean, focusDomain: lastCommunityResult.focus_domain }; renderCubeMarkers(); }
         renderMechanisms();
         setupValidationStage();
       }catch(innerErr){
@@ -3004,13 +3005,36 @@ Return ONLY this JSON object:
     if(community.is_demo !== false && community.name === 'Carmel' && bg.education === 'ba_plus' && DEMO_GRAD_DEGREE.includes(r.profile_key)) bg.education = 'graduate_degree';
     return bg;
   }
+  // rev11.13 (Beryl): a Community Field Hypothesis prepared once from the 40 Alder Bend demo
+  // stories, so the demo opens with it filled in (no AI call on page load). It describes
+  // experiences in the stories, never residents' background. "Synthesize" still makes a fresh one.
+  const DEMO_SYNTHESIS = {
+    prepared_demo: true,
+    focus_domain: 'economic_opportunity',
+    focus_rationale: 'Economic Opportunity has the lowest evidenced mean in Alder Bend (36/100, high distrust), with every story giving evidence (40/40) and high confidence. Its divergence is moderate, so the low level is widely shared rather than driven by a few accounts.',
+    community_summary: 'Alder Bend’s stories describe a community whose trust is middling to low in every domain and lowest where people earn a living. All four evidenced means sit below 50 (Public Safety 49, Health 49, Education 47, Economic Opportunity 36), and each domain shows moderate divergence, so the averages hide real differences between residents.\n\nConvergence is strongest on economic opportunity. Residents describe the cannery’s sudden closing, shifts changed with a day’s notice, app accounts deactivated without explanation, an online job system that never answers and works only in English, and a permit office that seems to favor larger firms. Even residents who trust other institutions describe these systems as opaque. Education shows the most agreement of all (the narrowest spread): the Lincoln Elementary closure, and how families and staff learned about it, runs through many stories, while the community college stands out as a place that kept its word.\n\nDivergence is widest in public safety and health. Some residents trust police officers they know by name through the neighborhood watch or their business; others describe repeated stops, being moved on, or safety reports that went unanswered. In health, some are well served by clinic staff and a promotora, while others describe a phone interpreter that dropped mid-visit, a pharmacy closure and a bus cut that put care out of reach.\n\nThe likely source of the divergence is what happened in each resident’s own encounters: whether an institution explained itself, followed through, and whether someone they trusted helped them through it. Where a known person stood between a resident and a system, trust held; where residents met the system alone and heard nothing back, it broke.',
+    cohort_recommendation: 'An organization that already helps people through layoffs, job searches and small-business permits should nominate a monitor, because the focus domain’s distrust is concentrated in employment, job-search and permit systems.',
+    trusted_messenger_strategy: 'Carry questions about jobs and permits through channels residents already trust: officers and watch volunteers they know by name, clinic staff and promotoras, and the community college, which several stories describe as keeping its word.',
+    monitor_functions: [
+      { function: 'Produce Community Trust Audits', application: 'Audit how the online job system, the response to the cannery closure and the permit office communicate decisions, using residents’ accounts of unanswered applications and unexplained changes.' },
+      { function: 'Calculate the Cost of Distrust', application: 'Estimate what economic distrust costs Alder Bend in missed job placements, permits never filed and workers leaving the formal job system.' }
+    ],
+    risk_note: 'The four domain averages sit close together, which can make Alder Bend look uniformly lukewarm; in public safety and health the spread is wide, and reading the mean as a consensus would miss residents whose trust has broken entirely.',
+    mechanism_summary: '',
+    fault_lines: [],
+    audit_questions: [
+      'How many people who applied through the online job system after the cannery closed received any reply, and in which languages does the system work?',
+      'Over the last two years, how were permit decisions and their reasons communicated to small and large contractors?',
+      'When the clinic’s phone interpreter fails during a visit, what happens next, and how often does it happen?'
+    ]
+  };
   function rowsToPayload(community, wave, rows){
     return {
       schema: wave.schema_version || EXPORT_SCHEMA,
       communityName: community.name,
       wave: { id: wave.id, number: wave.wave_number, label: wave.label, fieldedStart: wave.fielded_start || null, fieldedEnd: wave.fielded_end || null },
       centroid: wave.centroid || null,
-      lastResult: wave.synthesis || null,
+      lastResult: wave.synthesis || (community.is_demo !== false && community.name === DEMO_COMMUNITY_NAME ? JSON.parse(JSON.stringify(DEMO_SYNTHESIS)) : null),
       fieldValidation: wave.field_validation || null,
       profiles: rows.map(r => ({
         id: r.profile_key,
@@ -3653,6 +3677,7 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
           <p style="margin:0;font-size:13px;color:#dcdfec;line-height:1.6;">${escapeHtml(rec.focus_rationale || '')}</p>
         </div>
       </details>
+      ${rec.prepared_demo ? '<p class="rec-axes-note" id="rec-demo-note">Prepared in advance from the demo stories. Click “Synthesize Community Profile” to generate a fresh one.</p>' : ''}
       <p class="rec-axes-note" id="rec-axes-note">${escapeHtml(axesNoteText())}</p>
     `;
   }

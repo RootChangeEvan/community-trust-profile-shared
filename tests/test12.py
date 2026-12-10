@@ -176,6 +176,18 @@ with sync_playwright() as pw:
     check('rev11.6: click on empty space opens nothing', not pg.locator('#story-dialog').is_visible())
     if outdir:
         pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
+    # rev11.13: the demo opens with its Community Field Hypothesis already filled in, with no AI call
+    pg.reload(); pg.wait_for_timeout(900)
+    summ = pg.locator('.community-summary-text').inner_text() if pg.locator('.community-summary-text').count() else ''
+    check('rev11.13: hypothesis filled in on open', 'Alder Bend' in summ and pg.locator('#rec-demo-note').count() == 1, summ[:80])
+    check('rev11.13: focus is Economic Opportunity', any('Economic Opportunity' in x for x in pg.locator('.coord-pill').all_inner_texts()))
+    check('rev11.13: means quoted in the text match the panel', all(f'{lab} {m}' in summ for lab, m in [('Public Safety', 49), ('Health', 49), ('Education', 47), ('Economic Opportunity', 36)]))
+    check('rev11.13: no AI call on open', not any('anthropic-proxy' in u for u in asked))
+    rec_text = pg.evaluate("(() => { const c = document.getElementById('rec-content').cloneNode(true); c.querySelectorAll('#rec-axes-note').forEach(e => e.remove()); return c.textContent; })()")
+    words = re.findall(r"[A-Za-z’']+", rec_text.lower())
+    banned = {'young', 'younger', 'older', 'senior', 'seniors', 'youth', 'elderly', 'women', 'woman', 'men', 'man', 'gender', 'spanish', 'latino', 'latina', 'immigrant', 'immigrants', 'newcomer', 'newcomers', 'isolated', 'connected', 'connectedness', 'retiree', 'retirees', 'retired', 'student', 'students', 'salaried', 'gig', 'degree', 'age', 'aged'}
+    check('rev11.13: hypothesis never explains views by background', not (set(words) & banned), set(words) & banned)
+    check('rev11.13: community center shown', pg.locator('#marker-layer .marker.centroid').count() == 1)
     # rev11.12: Hide demo / Show demo
     methods = []; pg.on('request', lambda r: methods.append(r.method) if 'supabase.co' in r.url else None)
     check('rev11.12: Hide demo button shown', pg.inner_text('#hide-demo-btn') == 'Hide demo')
@@ -183,6 +195,7 @@ with sync_playwright() as pw:
     check('rev11.12: hiding empties the roster and cube', pg.locator('.roster-row').count() == 0 and pg.locator('#marker-layer .marker').count() == 0, (pg.locator('.roster-row').count(), pg.locator('#marker-layer .marker').count()))
     check('rev11.12: demo label and name gone', pg.locator('#demo-note').is_hidden() and pg.input_value('#community-name') == '')
     check('rev11.12: Trust by Domain back to empty state', pg.locator('.dispersion-empty').count() == 1)
+    check('rev11.13: hiding the demo clears the hypothesis', pg.locator('.community-summary-text').count() == 0 and pg.locator('.rec-empty').count() == 1)
     check('rev11.12: button now says Show demo', pg.inner_text('#hide-demo-btn') == 'Show demo' and pg.get_attribute('#hide-demo-btn', 'aria-pressed') == 'true')
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     hopts = pg.locator('#db-community option').all_inner_texts()
