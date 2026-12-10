@@ -1308,25 +1308,40 @@
     lastX = x; lastY = y;
     applyRotation();
   }
-  function pointerUp(target){
+  // Find the dot under a point from its on-screen box. Some browsers (Safari)
+  // don't report a 3D-placed dot as the click target until the cube has been
+  // rotated once, so a click is matched by position too (rev11.6).
+  function markerAt(x, y){
+    let best = null, bestD = Infinity;
+    els.markerLayer.querySelectorAll('.marker').forEach(m => {
+      const r = m.getBoundingClientRect();
+      if(!r.width || x < r.left - 3 || x > r.right + 3 || y < r.top - 3 || y > r.bottom + 3) return;
+      const d = Math.hypot(x - (r.left + r.right) / 2, y - (r.top + r.bottom) / 2);
+      if(d < bestD){ bestD = d; best = m; }
+    });
+    return best;
+  }
+  function pointerUp(target, x, y){
     const wasDragging = dragging;
     dragging=false; els.stageWrap.classList.remove('grabbing');
-    if(!wasDragging || dragMoved || !target || !target.closest) return;
-    const mk = target.closest('.marker');
+    if(!wasDragging || dragMoved) return;
+    let mk = target && target.closest ? target.closest('.marker') : null;
+    if(!mk || !els.markerLayer.contains(mk)) mk = markerAt(x === undefined ? lastX : x, y === undefined ? lastY : y);
     if(mk && els.markerLayer.contains(mk)){
       // other residents whose dots sit under the same point
-      storyStacked = (document.elementsFromPoint ? document.elementsFromPoint(lastX, lastY) : [])
-        .filter(e => e.classList && e.classList.contains('marker') && e !== mk && e.dataset.pid && e.dataset.pid !== '__center__')
+      const px = x === undefined ? lastX : x, py = y === undefined ? lastY : y;
+      storyStacked = Array.from(els.markerLayer.querySelectorAll('.marker'))
+        .filter(e => { if(e === mk || !e.dataset.pid || e.dataset.pid === '__center__') return false; const r = e.getBoundingClientRect(); return r.width && px >= r.left && px <= r.right && py >= r.top && py <= r.bottom; })
         .map(e => e.dataset.pid);
       openStoryFromMarker(mk);
     }
   }
   els.stageWrap.addEventListener('mousedown', e=>pointerDown(e.clientX,e.clientY));
   window.addEventListener('mousemove', e=>pointerMove(e.clientX,e.clientY));
-  window.addEventListener('mouseup', e=>pointerUp(e.target));
+  window.addEventListener('mouseup', e=>pointerUp(e.target, e.clientX, e.clientY));
   els.stageWrap.addEventListener('touchstart', e=>{ const t=e.touches[0]; pointerDown(t.clientX,t.clientY); }, {passive:true});
   els.stageWrap.addEventListener('touchmove', e=>{ const t=e.touches[0]; pointerMove(t.clientX,t.clientY); }, {passive:true});
-  els.stageWrap.addEventListener('touchend', e=>{ pointerUp(e.target); if(!dragMoved && e.target.closest && e.target.closest('.marker')) e.preventDefault(); });
+  els.stageWrap.addEventListener('touchend', e=>{ const t = e.changedTouches && e.changedTouches[0]; const wasTap = dragging && !dragMoved; pointerUp(e.target, t ? t.clientX : lastX, t ? t.clientY : lastY); if(wasTap && storyDialog.open) e.preventDefault(); });
 
   function hash(str){ let h=0; for(let i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0; } return h; }
   function jitter(id, seed){ const h = hash(id+':'+seed); return ((h%100)/100 - 0.5) * 13; }

@@ -117,10 +117,42 @@ with sync_playwright() as pw:
     check('axes: story card follows', 'years in the community (x)' in place.lower() and 'education (y)' in place.lower(), place.replace('\n', ' | '))
     pg.keyboard.press('Escape'); pg.wait_for_timeout(200)
     if outdir: pg.locator('.cube-panel').first.screenshot(path=outdir + '/cube_years_education.png')
+    # real mouse clicks (not forced) on every dot must open its story, for each axis choice
+    def click_sweep():
+        bad = []
+        for i in range(pg.locator('#marker-layer .marker').count()):
+            m = pg.locator('#marker-layer .marker').nth(i); m.scroll_into_view_if_needed(); bb = m.bounding_box()
+            pg.mouse.click(bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2); pg.wait_for_timeout(100)
+            if not pg.locator('#story-dialog').is_visible(): bad.append(i)
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(60)
+        return bad
+    check('dots open their story on a real click (years x education)', click_sweep() == [])
     pg.reload(); pg.wait_for_timeout(800)
     check('axes: choice remembered after reload', pg.input_value('#axis-x-select') == 'years_here' and pg.input_value('#axis-y-select') == 'education')
     pg.select_option('#axis-x-select', 'age_band'); pg.select_option('#axis-y-select', 'connectedness'); pg.wait_for_timeout(150)
     check('axes: back to defaults', pg.inner_text('#tag-y-hi') == 'DEEPLY CONNECTED' and pg.inner_text('#tag-x-lo') == 'YOUTH')
+    check('dots open their story on a real click (default axes)', click_sweep() == [])
+    # rev11.6: Safari can miss the dot as the click target until the cube is rotated once.
+    # Simulate that: the click lands on the cube background at the dot's position, no drag first.
+    def miss_sweep():
+        bad = []
+        for i in range(pg.locator('#marker-layer .marker').count()):
+            m = pg.locator('#marker-layer .marker').nth(i); bb = m.bounding_box()
+            x, y = bb['x'] + bb['width'] / 2, bb['y'] + bb['height'] / 2
+            pg.evaluate('''([x, y]) => { const w = document.getElementById('stage-wrap');
+                w.dispatchEvent(new MouseEvent('mousedown', {clientX:x, clientY:y, bubbles:true}));
+                w.dispatchEvent(new MouseEvent('mouseup', {clientX:x, clientY:y, bubbles:true})); }''', [x, y])
+            pg.wait_for_timeout(80)
+            if not pg.locator('#story-dialog').is_visible(): bad.append(i)
+            pg.keyboard.press('Escape'); pg.wait_for_timeout(50)
+        return bad
+    pg.reload(); pg.wait_for_timeout(800)
+    check('rev11.6: click on a dot before any rotation opens it even when the browser misses the dot', miss_sweep() == [])
+    pg.evaluate('''() => { const w = document.getElementById('stage-wrap'); const r = w.getBoundingClientRect();
+        w.dispatchEvent(new MouseEvent('mousedown', {clientX:r.left+5, clientY:r.top+5, bubbles:true}));
+        w.dispatchEvent(new MouseEvent('mouseup', {clientX:r.left+5, clientY:r.top+5, bubbles:true})); }''')
+    pg.wait_for_timeout(100)
+    check('rev11.6: click on empty space opens nothing', not pg.locator('#story-dialog').is_visible())
     if outdir:
         pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
     # picker: Carmel hidden entirely, Alder Bend listed

@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.6 · Beryl
+
+- **Fix: clicking a dot opens its story again, without turning the cube first.** Beryl found that a dot didn't open its story until the cube had been moved a little. Some browsers (Safari in particular) don't recognise a click on a dot in the 3D cube until it has been rotated once. A click is now also matched to the dot at that spot on screen, so it works right away. Clicking empty space still does nothing, and dragging still turns the cube.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained checks: a real click on every dot opens its story, a click that the browser doesn't register on the dot (the Safari case) still opens it, and a click on empty space opens nothing. No database change.
+- To roll back: `f1b197c`.
+
 ## 2026-12-10 · rev11.5 · Beryl
 
 - **Choose the cube's X and Y axes.** Above the Community Trust Map, two drop-downs let you pick what X and Y show from four background questions: age (youth to senior), years in the community (recent arrival to long-term resident), education (high school or less to bachelor's degree or more) and community connectedness (isolated to deeply connected). X and Y can't be the same; picking the same one swaps them. The browser remembers the choice. Default stays X age, Y connectedness. Z (focus domain) can't be changed.
