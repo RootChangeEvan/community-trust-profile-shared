@@ -15,7 +15,7 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ## 2026-12-10 · rev11.7 · Beryl
 
-- **Section 2 ("Listen to residents") starts closed.** At first it shows only an "Add an Individual Profile" button. Clicking it opens the whole form: the heading and intro, name, profile and Storyteller’s Background. While the form is open the button reads "Hide the profile form" and closes it again. The "Add Profile to Community" button stays hidden, as before.
+- **Section 2 ("Listen to residents") starts closed.** At first it shows only an "Add an Individual Profile" button. Clicking it opens the whole form: the heading and intro, name, profile and Storyteller’s Background. While the form is open the button reads "Hide the profile form" and closes it again. The "Add Profile to Community" save button is back, inside the form: it shows only while the form is open (it was hidden since rev10.3).
 - Source: branch `claude/project-thread-r6wzq5`. `test10` checks the closed/open/closed states; `test6`, `test9`, `test12` open the form before using it. No database change.
 - To roll back: `0787b28`.
 
