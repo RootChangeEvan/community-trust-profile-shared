@@ -103,8 +103,10 @@ with sync_playwright() as pw:
     # older answers carry over
     pg.select_option('#db-community', index=1); pg.click('#db-load-btn'); pg.wait_for_timeout(500)
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
-    bg = {k: pg.locator(f'select[data-bg-edit="{k}"]').input_value() for k in KEYS}
-    check('older answers carry over', bg['gender'] == 'other' and bg['language'] == 'other' and bg['work'] == 'hourly_gig' and bg['education'] == 'ba_plus' and bg['connectedness'] == 'lightly_connected', bg)
+    bg = {k: pg.locator(f'[data-bg-value="{k}"]').inner_text() for k in KEYS}
+    check('existing story: background locked (no selects)', pg.locator('[data-bg-for] select').count() == 0 and 'Locked' in pg.locator('.roster-detail .bg-note').first.inner_text())
+    check('Add Profile form: background still editable', pg.locator('#bg-entry-grid select').count() == 8 and pg.locator('#bg-entry-grid select:disabled').count() == 0)
+    check('older answers carry over', bg['gender'] == 'Other' and bg['language'] == 'Other' and bg['work'] == 'Hourly or gig work' and bg['education'] == 'Bachelor’s degree or more' and bg['connectedness'] == 'Lightly connected', bg)
     # rev11.1: story form and roster review
     check('no "What makes a good profile" section', pg.locator('.profile-help').count() == 0 and 'good profile' not in pg.inner_text('body').lower())
     summ = pg.inner_text('#bg-entry summary')
