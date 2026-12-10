@@ -106,6 +106,14 @@ with sync_playwright() as pw:
     check('axes: default X age, Y connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
     check('axes: four choices on each picker', pg.locator('#axis-x-select option').all_inner_texts() == ['Age', 'Years in the community', 'Education', 'Community connectedness'])
     check('axes: X labels youth/senior', pg.inner_text('#tag-x-lo') == 'YOUTH' and pg.inner_text('#tag-x-hi') == 'SENIOR')
+    # rev11.14: on opening, the cube faces front (no side-to-side turn), so the X labels look level and centred on the Y axis
+    bx1, bx2 = pg.locator('#tag-x-lo').bounding_box(), pg.locator('#tag-x-hi').bounding_box()
+    by1, by2 = pg.locator('#tag-y-hi').bounding_box(), pg.locator('#tag-y-lo').bounding_box()
+    cy = lambda b: b['y'] + b['height'] / 2; cx = lambda b: b['x'] + b['width'] / 2
+    check('rev11.14: X labels level on screen', abs(cy(bx1) - cy(bx2)) <= 2, (cy(bx1), cy(bx2)))
+    gap_l, gap_r = cx(by1) - (bx1['x'] + bx1['width']), bx2['x'] - cx(by1)
+    check('rev11.14: X labels sit the same distance either side of the Y axis', abs(gap_l - gap_r) <= 4 and abs(cx(by1) - cx(by2)) <= 3, (gap_l, gap_r))
+    check('rev11.14: X labels between the Y labels', cy(by1) < cy(bx1) < cy(by2))
     # rev11.10: X labels sit at the vertical midpoint of the Y axis (cube is 340 tall, so centre 170), one on each side
     def tagbox(i):
         return pg.evaluate(f"(() => {{ const e = document.getElementById('{i}'); const m = new DOMMatrix(getComputedStyle(e).transform); return [m.m41, m.m42, m.m43, e.offsetWidth, e.offsetHeight]; }})()")

@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.14 · Beryl
+
+- **The cube opens facing front.** The starting view no longer turns the cube sideways; it only tilts it slightly so the top is visible. The two X-axis labels now appear level, halfway up the Y axis, on either side of it, with the Y labels above and below. The Y labels were also moved 5px to sit exactly on the cube's centre line. Dragging still rotates the cube freely. Facing front, dots at different depths (focus domains) can sit in front of one another until the cube is turned; a click opens the front dot and its story card lists the others there.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` checks the labels are level and centred on opening; `test8` turns the cube before clicking specific dots and `test10` opens its dot from the keyboard, since the front view can stack dots. No database change.
+- To roll back: `884b674`.
+
 ## 2026-12-10 · rev11.13 · Beryl
 
 - **The demo opens with its Community Field Hypothesis filled in.** When Alder Bend loads (on opening, from the Supabase list, or with "Show demo"), the Community Field Hypothesis section is already filled in, along with the gold community center in the cube and the focus domain (Economic Opportunity). The text was written once from the 40 demo stories and is stored in `index.html` as `DEMO_SYNTHESIS`, so no AI call happens when the page opens. It describes what happened in residents' encounters with institutions and never explains views by background; a test checks for background terms. A note says it was prepared in advance; "Synthesize Community Profile" still makes a fresh one. "Hide demo" clears it. Paragraph breaks in the summary now show.
