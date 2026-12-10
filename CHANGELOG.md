@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.11 · Beryl
+
+- **Trust by Domain explains each mean in words.** Each domain's mean now carries a label from a four-step scale: 0–24 high distrust, 25–49 moderate distrust, 50–74 moderate trust, 75–100 high trust (label uses the rounded mean shown). A colour-coded key under the 0–100 scale shows the four steps, and "How to read this" lists the band edges. The 25 and 75 tick labels now sit at their true positions.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` checks each domain's mean against an independent calculation and its label. No database change.
+- To roll back: `961d774`.
+
 ## 2026-12-10 · rev11.10 · Beryl
 
 - **X-axis labels centred on the Y axis midpoint.** The two X-axis end labels (for example YOUTH and SENIOR) now sit exactly halfway up the Y axis, one just outside the left edge and one just outside the right edge of the cube's front face, the same face as the Y labels. Before, the left label sat a little below the middle and the right one overlapped the cube.
