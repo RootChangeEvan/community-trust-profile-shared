@@ -215,12 +215,19 @@ with sync_playwright() as pw:
     check('rev11.15: prompt closes again', pg.locator('#story-prompt').is_hidden())
     wopts = pg.locator('#bg-entry-grid select[data-bg-new="work"] option').all_text_contents()
     check('rev11.15: Add Profile form offers Other income', wopts[-1] == 'Other' and len(wopts) == 8, wopts)
+    # rev11.19: longer stories, within the 500-word limit, shown in full
+    wc = [len(p['desc'].split()) for p in P]
+    check('rev11.19: every story 300-500 words', min(wc) >= 300 and max(wc) <= 500, (min(wc), max(wc)))
+    check('rev11.19: every story ends with the count-on-people answer', all(any(w in p['desc'].strip().split('\n')[-1].lower() for w in ['help', 'count on', 'hurry', 'suddenly']) for p in P))
     # rev11.17: the words "Wave 1 (demo)" are not displayed anywhere
     rc = pg.locator('#roster-count').inner_text()
     check('rev11.17: roster count has no wave label', 'Wave' not in rc and rc.strip().startswith(str(n)), rc)
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     check('rev11.17: page text has no "Wave 1 (demo)"', 'Wave 1 (demo)' not in pg.inner_text('body'))
     pg.locator('.marker:not(.centroid)').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
+    st = pg.locator('#story-dialog .story-text').inner_text() if pg.locator('#story-dialog .story-text').count() else ''
+    first = next((p for p in P if p['panelCode'] in pg.locator('#story-dialog .meta').inner_text()), None)
+    check('rev11.19: story card shows the whole story', first is not None and ' '.join(st.split()) == ' '.join(first['desc'].split()), len(st.split()))
     smeta = pg.locator('#story-dialog .meta').inner_text() if pg.locator('#story-dialog .meta').count() else ''
     check('rev11.17: story meta has no wave label', 'Wave' not in smeta, smeta)
     pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
