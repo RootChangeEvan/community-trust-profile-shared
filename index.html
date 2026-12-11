@@ -741,6 +741,18 @@
   .db-picker .btn-secondary{ width:auto; margin:0; padding:7px 12px; font-size:12.5px; }
   .db-picker-status{ font:12px 'IBM Plex Mono',monospace; color:#9aa3c0; margin-top:6px; min-height:1em; }
   .db-picker-status.err{ color:#f0b8ab; }
+  /* rev11.20: spreadsheet (CSV) import */
+  .csv-panel{ border:1px solid rgba(245,245,245,.16); background:rgba(255,255,255,.03); padding:10px 12px; margin:0 0 12px; font-size:13.5px; line-height:1.55; color:#dcdfec; }
+  .csv-panel h3{ margin:0 0 6px; font:11px 'IBM Plex Mono',monospace; letter-spacing:.06em; text-transform:uppercase; color:var(--brass-2); }
+  .csv-panel p{ margin:0 0 8px; }
+  .csv-panel ul{ margin:0 0 8px; padding-left:18px; }
+  .csv-panel li{ margin-bottom:3px; }
+  .csv-panel .csv-row{ display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:8px 0 4px; }
+  .csv-panel .btn-secondary{ width:auto; margin:0; padding:7px 12px; font-size:12.5px; }
+  .csv-panel input[type=text]{ flex:1 1 200px; min-width:0; padding:7px 8px; font-size:13px; background:rgba(255,255,255,.045); color:var(--parchment-2); border:1px solid rgba(245,245,245,.2); }
+  .csv-panel .csv-status{ font:12px 'IBM Plex Mono',monospace; color:#9aa3c0; margin-top:6px; }
+  .csv-panel .csv-warn{ color:#f0b8ab; }
+  .csv-panel details summary{ cursor:pointer; color:var(--brass-2); }
   .demo-note{ font-size:13px; color:var(--brass-2); border:1px solid rgba(245,245,245,.16); background:rgba(255,255,255,.03); padding:7px 10px; margin:0 0 12px; line-height:1.5; }
   .panel-code{ font:10.5px 'IBM Plex Mono',monospace; letter-spacing:.04em; color:#9aa3c0; border:1px solid rgba(245,245,245,.18); padding:0 4px; margin-left:4px; vertical-align:1px; }
 
@@ -1021,11 +1033,15 @@
             <span class="roster-actions-sep">·</span>
             <button class="clear-link" id="import-btn">Import saved data</button>
             <span class="roster-actions-sep">·</span>
+            <button class="clear-link" id="csv-import-btn" aria-expanded="false">Import spreadsheet (CSV)</button>
+            <span class="roster-actions-sep">·</span>
             <button class="clear-link" id="hide-demo-btn" aria-pressed="false">Hide demo</button>
           </div>
         </div>
         <p class="sub">Review the residents included in this provisional picture.</p>
         <input type="file" id="import-file" accept="application/json,.json" style="display:none;">
+        <input type="file" id="csv-file" accept=".csv,text/csv" style="display:none;">
+        <div class="csv-panel" id="csv-panel" hidden></div>
         <p class="demo-note" id="demo-note" hidden></p>
         <div class="db-picker" id="db-picker" hidden>
           <label for="db-community">Community and wave in Supabase</label>
@@ -2965,6 +2981,177 @@ Return ONLY this JSON object:
     reader.readAsText(file);
   });
 
+  // ---- spreadsheet (CSV) import (rev11.20, Beryl): one row per resident, the story plus the
+  // eight background answers as the resident gave them. The AI codes each story as it loads;
+  // background answers are taken from the sheet only, never inferred.
+  const CSV_COLUMNS = [['name','Name'], ['story','Story']].concat(BACKGROUND_VARS.map(v => [v.key, v.label]));
+  const csvPanel = document.getElementById('csv-panel');
+  const csvFile = document.getElementById('csv-file');
+  const csvBtn = document.getElementById('csv-import-btn');
+  let csvPending = null, csvStop = false, csvRunning = false;
+  const csvNorm = x => String(x == null ? '' : x).toLowerCase().replace(/[‐-―−]/g, '-').replace(/[‘’]/g, "'").replace(/\s+/g, ' ').trim();
+  const csvKeyNorm = x => csvNorm(x).replace(/[^a-z0-9+]/g, '');
+  function parseCsv(text){
+    text = String(text).replace(/^﻿/, '');
+    const first = text.split(/\r?\n/, 1)[0] || '';
+    const count = ch => first.split(ch).length - 1;
+    const delim = count(',') ? ',' : count(';') ? ';' : count('\t') ? '\t' : ',';
+    const rows = []; let row = [], f = '', q = false;
+    for(let i = 0; i < text.length; i++){
+      const c = text[i];
+      if(q){ if(c === '"'){ if(text[i+1] === '"'){ f += '"'; i++; } else q = false; } else f += c; }
+      else if(c === '"') q = true;
+      else if(c === delim){ row.push(f); f = ''; }
+      else if(c === '\n' || c === '\r'){ if(c === '\r' && text[i+1] === '\n') i++; row.push(f); rows.push(row); row = []; f = ''; }
+      else f += c;
+    }
+    if(f !== '' || row.length){ row.push(f); rows.push(row); }
+    return rows.filter(r => r.some(x => String(x).trim() !== ''));
+  }
+  function csvMatchAnswer(v, raw){
+    const t = csvNorm(raw);
+    if(!t || t === 'not stated' || t === 'prefer not to say' || t === 'n/a' || t === 'na') return { value: BG_NS };
+    const hit = v.options.find(o => csvNorm(o[0]) === t || csvNorm(o[1]) === t || csvKeyNorm(o[0]) === csvKeyNorm(t) || csvKeyNorm(o[1]) === csvKeyNorm(t));
+    if(hit) return { value: hit[0] };
+    if(v.key === 'children_home' && (t === 'y' || t === 'n')) return { value: t === 'y' ? 'yes' : 'no' };
+    if(v.catchAll) return { value: v.catchAll, note: `"${raw}" recorded as ${bgLabel(v.key, v.catchAll)}` };
+    return { value: BG_NS, problem: `"${raw}" isn't one of the answers, so it was recorded as Not stated` };
+  }
+  function readCsvRows(text){
+    const rows = parseCsv(text);
+    if(rows.length < 2) throw new Error('The file needs a header row and at least one resident.');
+    const head = rows[0].map(csvKeyNorm);
+    const colOf = {};
+    CSV_COLUMNS.forEach(([key, label]) => {
+      const i = head.findIndex(h => h === csvKeyNorm(key) || h === csvKeyNorm(label));
+      if(i >= 0) colOf[key] = i;
+    });
+    if(colOf.story == null) throw new Error('No "Story" column was found. Use the template\'s column names.');
+    const missing = CSV_COLUMNS.filter(([key]) => colOf[key] == null && key !== 'story').map(c => c[1]);
+    const ready = [], skipped = [], notes = [];
+    rows.slice(1).forEach((r, i) => {
+      const line = i + 2, cell = key => colOf[key] == null ? '' : String(r[colOf[key]] == null ? '' : r[colOf[key]]).trim();
+      const name = cell('name'), story = cell('story');
+      const who = name ? `Row ${line} (${name})` : `Row ${line}`;
+      if(!story){ skipped.push(`${who}: no story`); return; }
+      const words = countWords(story);
+      if(words > MAX_WORDS){ skipped.push(`${who}: story is ${words} words; the limit is ${MAX_WORDS}`); return; }
+      const raw = {}; let any = false;
+      BACKGROUND_VARS.forEach(v => {
+        const m = csvMatchAnswer(v, cell(v.key));
+        raw[v.key] = m.value; if(m.value !== BG_NS) any = true;
+        if(m.problem) notes.push(`${who}, ${v.label}: ${m.problem}`);
+        else if(m.note) notes.push(`${who}, ${v.label}: ${m.note}`);
+      });
+      ready.push({ line, name, story, bg: { background: normalizeBackground(raw), any } });
+    });
+    return { ready, skipped, notes, missing };
+  }
+  function csvAnswerHelp(){
+    return BACKGROUND_VARS.map(v => `<li><b>${escapeHtml(v.label)}</b>: ${v.options.map(o => escapeHtml(o[1])).join(', ')}, or leave blank for Not stated</li>`).join('');
+  }
+  function csvTemplateText(){
+    const q = x => /[",\n]/.test(x) ? '"' + x.replace(/"/g, '""') + '"' : x;
+    const rows = [CSV_COLUMNS.map(c => c[1]),
+      ['Example resident (delete this row)', 'Write or paste the resident\'s own story here, up to 500 words. End with their answer to: ' + CONNECTEDNESS_QUESTION,
+       '30–44', 'Woman', '5–14', 'Hourly or gig work', 'Spanish', 'Yes', 'High school or less', 'Lightly connected']];
+    return '﻿' + rows.map(r => r.map(q).join(',')).join('\r\n') + '\r\n';
+  }
+  function renderCsvPanel(state){
+    csvPanel.hidden = false; csvBtn.setAttribute('aria-expanded', 'true');
+    if(!state){
+      csvPanel.innerHTML = `<h3>Import a spreadsheet (CSV)</h3>
+        <p>Use one row per resident: a name, the resident's story (up to ${MAX_WORDS} words) and their answers to the eight background questions. The AI reads and codes each story as it loads. Background answers are taken only from the sheet.</p>
+        <p>Start from the template, fill it in (in Excel or Google Sheets), then save it as CSV.</p>
+        <details><summary>Answers each background column accepts</summary><ul>${csvAnswerHelp()}</ul></details>
+        <div class="csv-row"><button class="btn-secondary" data-csv="template">Download template</button><button class="btn-secondary" data-csv="choose">Choose CSV file…</button><button class="clear-link" data-csv="close">Close</button></div>`;
+      return;
+    }
+    if(state.preview){
+      const r = state.preview, n = r.ready.length;
+      const replaceDemo = demoShowing;
+      const name = replaceDemo ? '' : els.communityName.value.trim();
+      csvPanel.innerHTML = `<h3>Check the spreadsheet</h3>
+        <p><b>${n} resident${n === 1 ? '' : 's'}</b> ready to code from ${escapeHtml(state.fileName)}.${replaceDemo ? ' The demo stories will be cleared first.' : profiles.length ? ` They will be added to the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} already in the roster.` : ''}</p>
+        ${r.missing.length ? `<p class="csv-warn">These columns weren't found, so those answers will be Not stated: ${r.missing.map(escapeHtml).join(', ')}.</p>` : ''}
+        ${r.skipped.length ? `<p class="csv-warn">${r.skipped.length} row${r.skipped.length === 1 ? '' : 's'} will be skipped:</p><ul>${r.skipped.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+        ${r.notes.length ? `<details><summary>${r.notes.length} answer${r.notes.length === 1 ? '' : 's'} to check</summary><ul>${r.notes.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul></details>` : ''}
+        <div class="csv-row"><label for="csv-community" style="font-size:13px;">Community name</label><input type="text" id="csv-community" value="${escapeHtml(name)}" placeholder="Name the community"></div>
+        <div class="csv-row">${n ? `<button class="btn-secondary" data-csv="go">Code and add ${n} resident${n === 1 ? '' : 's'}</button>` : ''}<button class="clear-link" data-csv="cancel">Cancel</button></div>
+        <div class="csv-status" id="csv-status"></div>`;
+      return;
+    }
+  }
+  function closeCsvPanel(){ csvPanel.hidden = true; csvPanel.innerHTML = ''; csvPending = null; csvBtn.setAttribute('aria-expanded', 'false'); }
+  csvBtn.addEventListener('click', () => {
+    hideError(); autoDemoCancelled = true;
+    if(csvRunning) return;
+    if(!csvPanel.hidden){ closeCsvPanel(); return; }
+    renderCsvPanel(null);
+  });
+  csvPanel.addEventListener('click', async (e) => {
+    const b = e.target.closest('[data-csv]'); if(!b) return;
+    const act = b.getAttribute('data-csv');
+    if(act === 'template'){
+      const url = URL.createObjectURL(new Blob([csvTemplateText()], { type: 'text/csv;charset=utf-8' }));
+      const a = document.createElement('a'); a.href = url; a.download = 'trust-cube-residents-template.csv';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } else if(act === 'choose'){ csvFile.click(); }
+    else if(act === 'close' || act === 'cancel'){ closeCsvPanel(); }
+    else if(act === 'stop'){ csvStop = true; b.disabled = true; b.textContent = 'Stopping after this story…'; }
+    else if(act === 'go'){ await runCsvImport(); }
+  });
+  csvFile.addEventListener('change', () => {
+    const file = csvFile.files[0]; if(!file) return;
+    hideError();
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try{
+        csvPending = readCsvRows(e.target.result);
+        renderCsvPanel({ preview: csvPending, fileName: file.name });
+      }catch(err){
+        showError('Could not read this spreadsheet: ' + err.message);
+      }finally{ csvFile.value = ''; }
+    };
+    reader.readAsText(file);
+  });
+  async function runCsvImport(){
+    const r = csvPending; if(!r || !r.ready.length) return;
+    const nameEl = document.getElementById('csv-community');
+    const communityName = nameEl ? nameEl.value.trim() : '';
+    const status = document.getElementById('csv-status');
+    if(!communityName){ status.textContent = 'Enter a community name first.'; status.classList.add('csv-warn'); return; }
+    if(demoShowing) clearAll();
+    els.communityName.value = communityName; updateCommunityGate();
+    csvRunning = true; csvStop = false;
+    const goBtn = csvPanel.querySelector('[data-csv="go"]'); if(goBtn) goBtn.remove();
+    const cancelBtn = csvPanel.querySelector('[data-csv="cancel"]');
+    if(cancelBtn){ cancelBtn.setAttribute('data-csv', 'stop'); cancelBtn.textContent = 'Stop'; }
+    if(nameEl) nameEl.disabled = true;
+    status.classList.remove('csv-warn');
+    let added = 0; const failed = [];
+    for(let i = 0; i < r.ready.length; i++){
+      if(csvStop) break;
+      const row = r.ready[i];
+      status.textContent = `Coding ${i + 1} of ${r.ready.length}${row.name ? ': ' + row.name : ''}…`;
+      try{
+        profiles.push(await codeResident(row.name, row.story, communityName, row.bg));
+        added++;
+        renderRoster();
+      }catch(err){
+        failed.push(`Row ${row.line}${row.name ? ' (' + row.name + ')' : ''}: ${err.message}`);
+      }
+    }
+    csvRunning = false;
+    const notDone = r.ready.length - added - failed.length;
+    csvPanel.innerHTML = `<h3>Spreadsheet import finished</h3>
+      <p><b>Added ${added} resident${added === 1 ? '' : 's'}</b> to ${escapeHtml(communityName)}.${notDone ? ` Stopped before the last ${notDone}.` : ''}${r.skipped.length ? ` ${r.skipped.length} row${r.skipped.length === 1 ? ' was' : 's were'} skipped.` : ''}</p>
+      ${failed.length ? `<p class="csv-warn">${failed.length} stor${failed.length === 1 ? 'y' : 'ies'} could not be coded. You can import just those rows again:</p><ul>${failed.map(x => `<li>${escapeHtml(x)}</li>`).join('')}</ul>` : ''}
+      <p>Each new story is marked unreviewed. Check its coding in the roster below.</p>
+      <div class="csv-row"><button class="clear-link" data-csv="close">Close</button></div>`;
+    csvPending = null;
+  }
+
   // ---- community data in Supabase (read-only) ----
   const DATA_SUPABASE_URL = "https://lqlxszrjmmnjpmvamete.supabase.co";
   const DATA_SUPABASE_KEY = "sb_publishable_eAT79z8KNLhzAIF8qQqFbg_Pk0j6d3v";
@@ -3537,6 +3724,28 @@ Return ONLY this JSON object:
     setupValidationStage();
   });
 
+  // The AI codes one story; the background answers are the resident's own and are never inferred.
+  async function codeResident(name, desc, communityName, bgIn){
+    const result = await callClaude(MONITOR_CONTEXT, buildIndividualPrompt(name, desc, communityName), 1500);
+    validateIndividual(result);
+    const p = {
+      id: 'r' + (nextId++),
+      name, desc,
+      domainScores: result.domain_scores,
+      focusDomain: result.focus_domain,
+      infoLevel: roundAxisToFive(result.info_level),
+      spatial: roundAxisToFive(result.spatial),
+      personaSummary: result.persona_summary,
+      aiCoding: null,
+      humanReview: {status:'unreviewed',note:'',reviewedAt:null}
+    };
+    applyMechanismBlock(p, result._mech);
+    p.background = bgIn.background;
+    p.backgroundSource = bgIn.any ? 'reported' : null;
+    ensureAiCoding(p);
+    return p;
+  }
+
   els.analyzeBtn.addEventListener('click', async () => {
     hideError();
     const communityName = els.communityName.value.trim();
@@ -3548,25 +3757,7 @@ Return ONLY this JSON object:
     els.analyzeBtn.disabled = true;
     els.analyzeBtn.textContent = 'Analyzing…';
     try{
-      const result = await callClaude(MONITOR_CONTEXT, buildIndividualPrompt(name, desc, communityName), 1500);
-      validateIndividual(result);
-      const scores = result.domain_scores;
-      const newProfile = {
-        id: 'r' + (nextId++),
-        name, desc,
-        domainScores: scores,
-        focusDomain: result.focus_domain,
-        infoLevel: roundAxisToFive(result.info_level),
-        spatial: roundAxisToFive(result.spatial),
-        personaSummary: result.persona_summary,
-        aiCoding: null,
-        humanReview: {status:'unreviewed',note:'',reviewedAt:null}
-      };
-      applyMechanismBlock(newProfile, result._mech);
-      const bgIn = readBgEntry();
-      newProfile.background = bgIn.background;
-      newProfile.backgroundSource = bgIn.any ? 'reported' : null;
-      ensureAiCoding(newProfile);
+      const newProfile = await codeResident(name, desc, communityName, readBgEntry());
       profiles.push(newProfile);
       renderRoster();
       els.name.value = '';
