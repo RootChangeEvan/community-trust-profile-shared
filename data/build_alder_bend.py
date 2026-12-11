@@ -1,11 +1,9 @@
 """Build the Alder Bend demo (40 invented stories) as an app export file and as SQL.
-Usage: python3 data/build_alder_bend.py   (writes data/demo40_coded.json and supabase/2026-12-10_alder_bend_demo.sql)"""
+Usage: python3 data/build_alder_bend.py [--report]   (writes data/demo40_coded.json and supabase/2026-12-11_alder_bend_set2_demo.sql)"""
 import json, os, sys, hashlib, statistics
 from collections import Counter
 sys.path.insert(0, os.path.dirname(__file__))
-from alder_bend_stories import STORIES
-from alder_bend_long import TEXTS  # rev11.19: longer story texts replace the short ones
-for _s in STORIES: _s['text'] = TEXTS[_s['key']].strip()
+from alder_bend_set2 import STORIES  # rev11.22: second set, written for clearer patterns
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 DOMS = ['public_safety', 'health', 'education', 'economic_opportunity']
@@ -68,7 +66,7 @@ def q(v): return 'null' if v is None else "'" + str(v).replace("'", "''") + "'"
 def j(v): return q(json.dumps(v, ensure_ascii=False)) + '::jsonb'
 COMM = 'a1de0b3e-0000-4000-8000-000000000001'
 WAVE = 'a1de0b3e-0000-4000-8000-000000000002'
-lines = ["-- Alder Bend demo: 40 invented stories (Dec 10 2026). Adds one community and one wave; changes nothing else.",
+lines = ["-- Alder Bend demo, second set (rev11.22, Dec 11 2026): 40 invented stories, for setting up a fresh database. Adds one community and one wave; changes nothing else.",
          "-- To undo: delete from ctp_profiles where wave_id = '%s'; delete from ctp_waves where id = '%s'; delete from ctp_communities where id = '%s';" % (WAVE, WAVE, COMM),
          "begin;",
          "insert into public.ctp_communities (id, name, description, is_demo, schema_version) values (%s, 'Alder Bend', %s, true, %s);" % (
@@ -82,5 +80,5 @@ for i, p in enumerate(profiles):
         q(p['trustStory']), q(p['repairCondition']), j(p['humanReview']), j(p['background']), q('reported')])))
 lines.append("commit;")
 lines.append("-- Check: select count(*) from ctp_profiles where wave_id = '%s';  -- expect 40" % WAVE)
-open(os.path.join(ROOT, 'supabase', '2026-12-10_alder_bend_demo.sql'), 'w').write('\n'.join(lines) + '\n')
+open(os.path.join(ROOT, 'supabase', '2026-12-11_alder_bend_set2_demo.sql'), 'w').write('\n'.join(lines) + '\n')
 print('wrote', len(profiles), 'profiles; centroid', centroid)

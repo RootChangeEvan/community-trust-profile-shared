@@ -13,6 +13,14 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-11 · rev11.22 · Beryl
+
+- **New set of 40 Alder Bend demo stories, written so patterns are easier to see.** All 40 invented residents are replaced (new names, stories, background answers and scores; panel codes ALB-01 to ALB-40 kept). Trust rises with how many people a resident can count on in every area; the area people choose clusters by age (most 18–29s chose Public Safety, most 45–64s Economic Opportunity, most 65+ Health); scores inside each group are closer together. Stories are 368–441 words (average 412, up from 377). New means: Public Safety 46, Health 48, Education 49, Economic Opportunity 34.
+- **Prepared Community Field Hypothesis rewritten** to match the new numbers and stories. Focus is still Economic Opportunity; no background terms.
+- **Database change (Supabase, data project):** the 40 Alder Bend rows in `ctp_profiles` were updated in place (every field, matched by wave and sort order; nothing deleted) with `supabase/2026-12-11_alder_bend_set2.sql`, and the wave's `centroid` updated. Checked afterwards: all 40 rows match `data/demo40_coded.json` exactly. **To reverse:** run `supabase/2026-12-11_alder_bend_set2_undo.sql` (puts back the first set; the old rows are also saved in `supabase/backup_2026-12-11_alder_bend_set1_before.json`). A git revert alone does not undo this.
+- Source: branch `claude/project-thread-r6wzq5` (PR #29). Stories in `data/alder_bend_set2.py`; `test12` gained pattern checks.
+- To roll back the app: `391c9c4`.
+
 ## 2026-12-10 · rev11.21 · Beryl
 
 - **Story prompt revised** to Beryl's wording: the opening paragraph ("Trust plays an important role…") is removed; the third area now reads "Education." and the fourth "Earning a living or improving your financial well-being."
