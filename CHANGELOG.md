@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.18 · Beryl
+
+- **Confidence explanation reworded.** In the Resident Roster's "Human review of coding", the key and the hover text now say "Confidence: how likely it is that the scoring accurately reflects the story (low, medium, high)." (was "how sure the coding is about the score").
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained a check. No database change.
+- To roll back: `e426dd2`.
+
 ## 2026-12-10 · rev11.17 · Beryl
 
 - **"Wave 1 (demo)" no longer shown.** The roster count now reads "40 profiles", story cards and the community-center card no longer show the wave name, and the community picker reads "Alder Bend · 40 stories". (A wave name still appears in the picker only if a community has more than one wave to choose from.) The wave data itself is unchanged.

@@ -2708,7 +2708,7 @@ Return ONLY this JSON object:
         <label class="rv-cell" title="Evidence: how clearly the story supports the score. Directional = points clearly one way; mixed = points both ways; insufficient = too little to go on (left out of community averages)"><span class="rv-lab">Evidence</span><select class="review-status-select" data-review-status="${key}" aria-label="${escapeHtml(d.label)} evidence">
           ${EVIDENCE_STATUSES.map(v=>`<option value="${v}"${v===e.evidence_status?' selected':''}>${v}</option>`).join('')}
         </select></label>
-        <label class="rv-cell" title="Confidence: how sure the coding is about this score: low, medium or high"><span class="rv-lab">Confidence</span><select class="review-conf-select" data-review-conf="${key}" aria-label="${escapeHtml(d.label)} confidence">
+        <label class="rv-cell" title="Confidence: how likely it is that the scoring accurately reflects the story (low, medium, high)"><span class="rv-lab">Confidence</span><select class="review-conf-select" data-review-conf="${key}" aria-label="${escapeHtml(d.label)} confidence">
           ${['low','medium','high'].map(v=>`<option value="${v}"${v===e.confidence?' selected':''}>${v}</option>`).join('')}
         </select></label>
       </div>`;
@@ -2738,7 +2738,7 @@ Return ONLY this JSON object:
           <div class="review-grid">
             ${domainRows}
           </div>
-          <div class="rv-key"><b>Trust score</b> 0–100: how much this resident trusts the institutions in that domain (0–39 high distrust, 40–49 moderate distrust, 50–59 moderate trust, 60–100 high trust). <b>Evidence</b>: how clearly the story supports the score — <i>directional</i> points clearly one way, <i>mixed</i> points both ways, <i>insufficient</i> is too little to go on and is left out of community averages. <b>Confidence</b>: how sure the coding is about the score (low, medium, high).</div>
+          <div class="rv-key"><b>Trust score</b> 0–100: how much this resident trusts the institutions in that domain (0–39 high distrust, 40–49 moderate distrust, 50–59 moderate trust, 60–100 high trust). <b>Evidence</b>: how clearly the story supports the score — <i>directional</i> points clearly one way, <i>mixed</i> points both ways, <i>insufficient</i> is too little to go on and is left out of community averages. <b>Confidence</b>: how likely it is that the scoring accurately reflects the story (low, medium, high).</div>
           ${mechanismReviewHtml(p)}
           <div class="review-controls">
             <div><label>Focus domain</label><select data-review-focus>${DOMAIN_ORDER.map(k=>`<option value="${k}"${k===p.focusDomain?' selected':''}>${escapeHtml(DOMAINS[k].label)}</option>`).join('')}</select></div>
