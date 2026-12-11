@@ -4,6 +4,8 @@ import json, os, sys, hashlib, statistics
 from collections import Counter
 sys.path.insert(0, os.path.dirname(__file__))
 from alder_bend_stories import STORIES
+from alder_bend_long import TEXTS  # rev11.19: longer story texts replace the short ones
+for _s in STORIES: _s['text'] = TEXTS[_s['key']].strip()
 
 ROOT = os.path.join(os.path.dirname(__file__), '..')
 DOMS = ['public_safety', 'health', 'education', 'economic_opportunity']
