@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-11 · rev11.23 · Beryl
+
+- **Perspective insights.** A new box labelled "Perspective insights" sits directly above "Trust level and difference across residents". It describes what the current cube view highlights and rewrites itself whenever the axes or the Explore by Background choices change: what the view shows, how average trust changes along each axis, which area each group mostly chose to talk about, and, when background groups are picked, how that group differs from everyone (with a caution when fewer than 5 residents match). It is calculated from the data, with no AI, and ends by saying these are patterns, not explanations of why residents hold their views.
+- Source: branch `claude/project-thread-r6wzq5` (PR #30). `test12` gained checks. No database change.
+- To roll back: `6da6412`.
+
 ## 2026-12-11 · rev11.22 · Beryl
 
 - **New set of 40 Alder Bend demo stories, written so patterns are easier to see.** All 40 invented residents are replaced (new names, stories, background answers and scores; panel codes ALB-01 to ALB-40 kept). Trust rises with how many people a resident can count on in every area; the area people choose clusters by age (most 18–29s chose Public Safety, most 45–64s Economic Opportunity, most 65+ Health); scores inside each group are closer together. Stories are 368–441 words (average 412, up from 377). New means: Public Safety 46, Health 48, Education 49, Economic Opportunity 34.
