@@ -219,6 +219,15 @@ with sync_playwright() as pw:
     wc = [len(p['desc'].split()) for p in P]
     check('rev11.19: every story 300-500 words', min(wc) >= 300 and max(wc) <= 500, (min(wc), max(wc)))
     check('rev11.19: every story ends with the count-on-people answer', all(any(w in p['desc'].strip().split('\n')[-1].lower() for w in ['help', 'count on', 'hurry', 'suddenly']) for p in P))
+    # rev11.22: second story set, built for clearer patterns (checked from the data, independently of the app)
+    import statistics as _st
+    from collections import Counter as _C
+    check('rev11.22: new set (b keys), average length not below the old set (377 words)', all(p['id'].startswith('b') for p in P) and _st.mean(wc) >= 377, round(_st.mean(wc)))
+    _lv = ['isolated', 'lightly_connected', 'moderately_connected', 'deeply_connected']
+    _m = {d: [_st.mean(p['domainScores'][d]['score'] for p in P if p['background']['connectedness'] == l) for l in _lv] for d in ['public_safety', 'health', 'education', 'economic_opportunity']}
+    check('rev11.22: trust rises with connectedness in every domain', all(v[0] < v[1] < v[2] < v[3] for v in _m.values()), _m)
+    _top = {a: _C(p['focusDomain'] for p in P if p['background']['age_band'] == a).most_common(1)[0][0] for a in ['18_29', '45_64', '65_plus']}
+    check('rev11.22: focus areas cluster by age band', _top == {'18_29': 'public_safety', '45_64': 'economic_opportunity', '65_plus': 'health'}, _top)
     # rev11.17: the words "Wave 1 (demo)" are not displayed anywhere
     rc = pg.locator('#roster-count').inner_text()
     check('rev11.17: roster count has no wave label', 'Wave' not in rc and rc.strip().startswith(str(n)), rc)
@@ -237,7 +246,7 @@ with sync_playwright() as pw:
     check('rev11.13: hypothesis filled in on open', 'Alder Bend' in summ and pg.locator('#rec-demo-note').count() == 1, summ[:80])
     check('rev11.17: no focus-domain deficit paragraph', 'deficit' not in pg.inner_text('body').lower() and pg.locator('.deficit-line').count() == 0)
     check('rev11.13: focus is Economic Opportunity', any('Economic Opportunity' in x for x in pg.locator('.coord-pill').all_inner_texts()))
-    check('rev11.13: means quoted in the text match the panel', all(f'{lab} {m}' in summ for lab, m in [('Public Safety', 49), ('Health', 49), ('Education', 47), ('Economic Opportunity', 36)]))
+    check('rev11.13: means quoted in the text match the panel', all(f'{lab} {m}' in summ for lab, m in [('Public Safety', 46), ('Health', 48), ('Education', 49), ('Economic Opportunity', 34)]))
     check('rev11.13: no AI call on open', not any('anthropic-proxy' in u for u in asked))
     rec_text = pg.evaluate("(() => { const c = document.getElementById('rec-content').cloneNode(true); c.querySelectorAll('#rec-axes-note').forEach(e => e.remove()); return c.textContent; })()")
     words = re.findall(r"[A-Za-z’']+", rec_text.lower())

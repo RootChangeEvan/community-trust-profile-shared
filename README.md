@@ -63,7 +63,7 @@ Prompt rules already in place:
 | --- | --- |
 | `index.html` | The app (rev10). This is what GitHub Pages serves |
 | `supabase/setup_and_demo_data.sql` | Tables, access rules and demo data for a new project |
-| `data/alder_bend_stories.py`, `data/alder_bend_long.py`, `data/build_alder_bend.py` | The 40 invented Alder Bend stories (coding in `alder_bend_stories.py`; the full 300–500-word story texts, written as answers to the story prompt, in `alder_bend_long.py`) and the script that builds `data/demo40_coded.json` and `supabase/2026-12-10_alder_bend_demo.sql` (run that SQL after the setup script to add Alder Bend) |
+| `data/alder_bend_set2.py`, `data/build_alder_bend.py` | The 40 invented Alder Bend stories now in use (second set, rev11.22: coding, scores and the full 370–440-word story texts, written so that patterns show clearly in the cube) and the script that builds `data/demo40_coded.json` and `supabase/2026-12-11_alder_bend_set2_demo.sql` (run that SQL after the setup script to add Alder Bend to a fresh database). `python3 data/build_alder_bend.py --report` prints the pattern summary. The first set (`data/alder_bend_stories.py` with `data/alder_bend_long.py`) is kept for reference only |
 | `data/demo25_coded.json` | Wave 1: 25 coded Carmel stories (hidden in the app since rev11) |
 | `data/wave2.json` | Illustrative Wave 2: 21 stories, 16 returning residents |
 | `data/background.py` | Demo background values for each story |
