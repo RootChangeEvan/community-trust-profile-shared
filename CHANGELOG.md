@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-11 · rev11.15 · Beryl
+
+- **"Story prompt" button.** Directly under "2 · Listen to residents", a "Story prompt" button opens and closes the interviewer's story prompt, in Beryl's words, with the four areas as a bulleted list. It works while the profile form is closed.
+- **"Other" added to main income source**, in the Add Profile form and in Explore by Background.
+- Source: branch `claude/project-thread-r6wzq5`. `test12` checks the prompt text word for word and the new option. No database change.
+- To roll back: `e227c5b`.
+
 ## 2026-12-10 · rev11.14 · Beryl
 
 - **The cube opens facing front.** The starting view no longer turns the cube sideways; it only tilts it slightly so the top is visible. The two X-axis labels now appear level, halfway up the Y axis, on either side of it, with the Y labels above and below. The Y labels were also moved 5px to sit exactly on the cube's centre line. Dragging still rotates the cube freely. Facing front, dots at different depths (focus domains) can sit in front of one another until the cube is turned; a click opens the front dot and its story card lists the others there.

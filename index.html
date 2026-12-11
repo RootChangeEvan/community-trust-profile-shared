@@ -282,6 +282,10 @@
   .marker:hover{ opacity:1; }
   .panel[hidden], #analyze-btn[hidden], #profile-form[hidden]{ display:none !important; }
   .profile-toggle{ margin-top:6px; }
+  .story-prompt-toggle{ display:block; width:auto; margin:0 0 10px; padding:6px 14px; font-size:13px; }
+  .story-prompt[hidden]{ display:none !important; }
+  .story-prompt{ font-size:14px; line-height:1.6; color:var(--parchment-2); border-left:2px solid var(--brass); padding:2px 0 2px 14px; margin:0 0 14px; }
+  .story-prompt p{ margin:0 0 8px; } .story-prompt ul{ margin:0 0 8px; padding-left:20px; } .story-prompt li{ margin:2px 0; }
   .marker.unplaced{ background:transparent !important; border:2px dashed currentColor; }
   .marker.centroid{
     width:30px; height:30px; margin:-15px 0 0 -15px; opacity:1;
@@ -972,6 +976,19 @@
 
       <section class="panel workflow-step profile-step">
         <p class="step-kicker">2 · Listen to residents</p>
+        <button type="button" class="btn-secondary story-prompt-toggle" id="story-prompt-toggle" aria-expanded="false" aria-controls="story-prompt">Story prompt</button>
+        <div class="story-prompt" id="story-prompt" hidden>
+          <p>Trust plays an important role in our everyday lives. It affects where we turn for help, whose advice we follow, what services we use, and what opportunities we pursue.</p>
+          <p>We would like to hear a story from your own life about a time when trust—or a lack of trust—made a difference.</p>
+          <p>Choose one of the following areas that is meaningful to you:</p>
+          <ul>
+            <li>Feeling safe in your community and getting help when you need it.</li>
+            <li>Getting health care or making decisions about your health.</li>
+            <li>Learning, attending school, or supporting someone else's education.</li>
+            <li>Economic opportunity: Earning a living or improving your financial situation.</li>
+          </ul>
+          <p>Your story can be about a positive or negative experience. It does not need to be dramatic.</p>
+        </div>
         <button type="button" class="btn-secondary profile-toggle" id="profile-toggle" aria-expanded="false" aria-controls="profile-form">Add an Individual Profile</button>
         <div id="profile-form" hidden>
         <div class="panel-head">
@@ -1498,7 +1515,7 @@
     { key:'age_band', label:'Age', options:[['18_29','18–29'],['30_44','30–44'],['45_64','45–64'],['65_plus','65+']] },
     { key:'gender', label:'Gender', catchAll:'other', options:[['man','Man'],['woman','Woman'],['other','Other']] },
     { key:'years_here', label:'Years in the community', options:[['under_5','Under 5'],['5_14','5–14'],['15_plus','15+']] },
-    { key:'work', label:'Main income source', options:[['salaried','Salaried employment'],['hourly_gig','Hourly or gig work'],['self_employed','Self-employed'],['looking','Looking for work'],['student','Student'],['retired','Retiree']] },
+    { key:'work', label:'Main income source', options:[['salaried','Salaried employment'],['hourly_gig','Hourly or gig work'],['self_employed','Self-employed'],['looking','Looking for work'],['student','Student'],['retired','Retiree'],['other','Other']] },
     { key:'language', label:'Language spoken at home', catchAll:'other', options:[['english','English'],['spanish','Spanish'],['other','Other']] },
     { key:'children_home', label:'Children at home', options:[['yes','Yes'],['no','No']] },
     { key:'education', label:'Education', options:[['hs_or_less','High school or less'],['some_college','Some college'],['ba_plus','Bachelor’s degree or more']] },
@@ -3714,6 +3731,12 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
 
   renderDomainSlabs();
   initAxisPickers();
+  // rev11.15: "Story prompt" button opens and closes the interviewer's story prompt
+  (function(){
+    const t = document.getElementById('story-prompt-toggle'), f = document.getElementById('story-prompt');
+    if(!t || !f) return;
+    t.addEventListener('click', () => { const open = f.hidden; f.hidden = !open; t.setAttribute('aria-expanded', String(open)); });
+  })();
   // rev11.7: section 2 shows only its button until clicked; the button opens and closes the form
   (function(){
     const t = document.getElementById('profile-toggle'), f = document.getElementById('profile-form');

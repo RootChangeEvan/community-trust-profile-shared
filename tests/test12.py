@@ -24,14 +24,14 @@ EXPECT = [
   ('Age', ['18–29', '30–44', '45–64', '65+']),
   ('Gender', ['Man', 'Woman', 'Other']),
   ('Years in the community', ['Under 5', '5–14', '15+']),
-  ('Main income source', ['Salaried employment', 'Hourly or gig work', 'Self-employed', 'Looking for work', 'Student', 'Retiree']),
+  ('Main income source', ['Salaried employment', 'Hourly or gig work', 'Self-employed', 'Looking for work', 'Student', 'Retiree', 'Other']),
   ('Language spoken at home', ['English', 'Spanish', 'Other']),
   ('Children at home', ['Yes', 'No']),
   ('Education', ['High school or less', 'Some college', 'Bachelor’s degree or more']),
   ('Community connectedness', ['Deeply connected', 'Moderately connected', 'Lightly connected', 'Isolated'])]
 KEYS = ['age_band', 'gender', 'years_here', 'work', 'language', 'children_home', 'education', 'connectedness']
 VALS = {'age_band': ['18_29', '30_44', '45_64', '65_plus'], 'gender': ['man', 'woman', 'other'], 'years_here': ['under_5', '5_14', '15_plus'],
-        'work': ['salaried', 'hourly_gig', 'self_employed', 'looking', 'student', 'retired'], 'language': ['english', 'spanish', 'other'],
+        'work': ['salaried', 'hourly_gig', 'self_employed', 'looking', 'student', 'retired', 'other'], 'language': ['english', 'spanish', 'other'],
         'children_home': ['yes', 'no'], 'education': ['hs_or_less', 'some_college', 'ba_plus'],
         'connectedness': ['deeply_connected', 'moderately_connected', 'lightly_connected', 'isolated']}
 mean = lambda a: sum(a) / len(a)
@@ -184,6 +184,23 @@ with sync_playwright() as pw:
     check('rev11.6: click on empty space opens nothing', not pg.locator('#story-dialog').is_visible())
     if outdir:
         pg.locator('.cube-panel, #cube-panel, .map-panel').first.screenshot(path=outdir + '/cube.png') if pg.locator('.cube-panel, #cube-panel, .map-panel').count() else None
+    # rev11.15: Story prompt button directly under "2 · Listen to residents", text verbatim
+    kick = pg.locator('section.profile-step .step-kicker')
+    check('rev11.15: Story prompt button right after the section 2 heading', pg.evaluate("document.querySelector('section.profile-step .step-kicker').nextElementSibling.id") == 'story-prompt-toggle' and pg.inner_text('#story-prompt-toggle') == 'Story prompt')
+    check('rev11.15: prompt hidden until clicked', pg.locator('#story-prompt').is_hidden())
+    pg.click('#story-prompt-toggle'); pg.wait_for_timeout(100)
+    sp = pg.inner_text('#story-prompt')
+    want = ["Trust plays an important role in our everyday lives. It affects where we turn for help, whose advice we follow, what services we use, and what opportunities we pursue.",
+            "We would like to hear a story from your own life about a time when trust—or a lack of trust—made a difference.",
+            "Choose one of the following areas that is meaningful to you:",
+            "Feeling safe in your community and getting help when you need it.", "Getting health care or making decisions about your health.",
+            "Learning, attending school, or supporting someone else's education.", "Economic opportunity: Earning a living or improving your financial situation.",
+            "Your story can be about a positive or negative experience. It does not need to be dramatic."]
+    check('rev11.15: prompt text verbatim, four areas as a list', all(w in sp for w in want) and pg.locator('#story-prompt li').count() == 4 and pg.locator('#profile-form').is_hidden())
+    pg.click('#story-prompt-toggle'); pg.wait_for_timeout(100)
+    check('rev11.15: prompt closes again', pg.locator('#story-prompt').is_hidden())
+    wopts = pg.locator('#bg-entry-grid select[data-bg-new="work"] option').all_text_contents()
+    check('rev11.15: Add Profile form offers Other income', wopts[-1] == 'Other' and len(wopts) == 8, wopts)
     # rev11.13: the demo opens with its Community Field Hypothesis already filled in, with no AI call
     pg.reload(); pg.wait_for_timeout(900)
     summ = pg.locator('.community-summary-text').inner_text() if pg.locator('.community-summary-text').count() else ''
