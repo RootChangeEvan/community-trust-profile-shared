@@ -228,6 +228,33 @@ with sync_playwright() as pw:
     check('rev11.22: trust rises with connectedness in every domain', all(v[0] < v[1] < v[2] < v[3] for v in _m.values()), _m)
     _top = {a: _C(p['focusDomain'] for p in P if p['background']['age_band'] == a).most_common(1)[0][0] for a in ['18_29', '45_64', '65_plus']}
     check('rev11.22: focus areas cluster by age band', _top == {'18_29': 'public_safety', '45_64': 'economic_opportunity', '65_plus': 'health'}, _top)
+    # rev11.23: Perspective insights above "Trust level and difference across residents", recomputed when the view changes
+    import statistics as _st2
+    def _grp(key, rows):
+        out = {}
+        for p in rows:
+            v = p['background'][key]; out.setdefault(v, []).append(_st2.mean(p['domainScores'][d]['score'] for d in ['public_safety', 'health', 'education', 'economic_opportunity']))
+        return {k: int(_st2.mean(v) + 0.5) for k, v in out.items()}  # JS Math.round, not banker's rounding
+    pi = pg.inner_text('#perspective-text') if pg.locator('#perspective-text').count() else ''
+    order = pg.evaluate("(() => { const k = [...document.querySelectorAll('.dispersion-panel .section-kicker')].map(e => e.textContent.trim()); return k; })()")
+    check('rev11.23: "Perspective insights" label sits directly above "Trust level and difference across residents"', order[:2] == ['Perspective insights', 'Trust level and difference across residents'] and pg.evaluate("document.getElementById('perspective-insights').nextElementSibling.textContent.trim()") == 'Trust level and difference across residents', order)
+    gc = _grp('connectedness', P)
+    check('rev11.23: default view describes trust by connectedness (numbers checked independently)', f"from {gc['isolated']} (Isolated) to {gc['deeply_connected']} (Deeply connected)" in pi and 'by age (left to right) and community connectedness (bottom to top)' in pi, pi[:300])
+    check('rev11.23: default view names the age clusters', '18–29: mostly Public Safety (7 of 10)' in pi and '65+: mostly Health (7 of 8)' in pi, pi)
+    check('rev11.23: says it describes, not explains', 'do not explain why' in pg.inner_text('#perspective-insights'))
+    pg.select_option('#axis-x-select', 'education'); pg.wait_for_timeout(200)
+    pi2 = pg.inner_text('#perspective-text'); ge = _grp('education', P)
+    check('rev11.23: changing an axis rewrites the insights', pi2 != pi and 'by education (left to right)' in pi2 and f"from {ge['hs_or_less']} (High school or less) to {ge['ba_plus']} (Bachelor’s degree or more)" in pi2, pi2[:300])
+    pg.click('#axis-reset'); pg.wait_for_timeout(200)
+    check('rev11.23: resetting the axes restores the default insights', pg.inner_text('#perspective-text') == pi)
+    pg.click('.bgx-chip[data-bgx-key="age_band"][data-bgx-val="65_plus"]'); pg.wait_for_timeout(200)
+    pi3 = pg.inner_text('#perspective-text'); old = [p for p in P if p['background']['age_band'] == '65_plus']
+    eo_all = round(_st2.mean(p['domainScores']['economic_opportunity']['score'] for p in P)); eo_old = round(_st2.mean(p['domainScores']['economic_opportunity']['score'] for p in old))
+    check('rev11.23: a background filter rewrites the insights for that group', f'highlights {len(old)} of {len(P)} residents (Age: 65+)' in pi3 and 'Most of them chose to talk about Health (7 of 8)' in pi3 and f'Economic Opportunity: {eo_old} against {eo_all} overall' in pi3 and 'fewer than 5 residents' in pi3, pi3)
+    pg.click('.bgx-chip[data-bgx-key="work"][data-bgx-val="student"]'); pg.wait_for_timeout(200)
+    check('rev11.23: no match gives a plain message', pg.inner_text('#perspective-text').startswith('No residents match'), pg.inner_text('#perspective-text'))
+    pg.click('#bgx-clear'); pg.wait_for_timeout(200)
+    check('rev11.23: clearing the filter restores the default insights', pg.inner_text('#perspective-text') == pi)
     # rev11.17: the words "Wave 1 (demo)" are not displayed anywhere
     rc = pg.locator('#roster-count').inner_text()
     check('rev11.17: roster count has no wave label', 'Wave' not in rc and rc.strip().startswith(str(n)), rc)
