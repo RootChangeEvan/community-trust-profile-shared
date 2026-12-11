@@ -153,6 +153,18 @@ with sync_playwright() as pw:
     pg.reload(); pg.wait_for_timeout(800)
     check('rev11.9: every visit starts on the default axes', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness' and pg.locator('#axis-reset').is_disabled())
     pg.select_option('#axis-x-select', 'years_here'); pg.select_option('#axis-y-select', 'education'); pg.wait_for_timeout(150)
+    # rev11.16: each review value is labelled and explained
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
+    det = pg.locator('.roster-detail').first
+    labs = det.locator('.rv-lab').all_inner_texts()
+    check('rev11.16: every score row labelled', labs.count('TRUST (0–100)') == 4 and labs.count('EVIDENCE') == 4 and labs.count('CONFIDENCE') == 4, labs[:3])
+    p0 = P[0]['domainScores']
+    def lvl(m): return 'high distrust' if m < 40 else 'moderate distrust' if m < 50 else 'moderate trust' if m < 60 else 'high trust'
+    check('rev11.16: band word under each score', [det.locator(f'[data-review-band="{k}"]').inner_text() for k in ['public_safety','health','education','economic_opportunity']] == [lvl(p0[k]['score']) for k in ['public_safety','health','education','economic_opportunity']])
+    det.locator('[data-review-score="health"]').select_option('70'); pg.wait_for_timeout(100)
+    check('rev11.16: band word follows a changed score', det.locator('[data-review-band="health"]').inner_text() == 'high trust')
+    check('rev11.16: key explains the terms', all(w in det.locator('.rv-key').inner_text() for w in ['directional', 'mixed', 'insufficient', 'low, medium, high']))
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     check('rev11.8: reset button enabled when axes differ from default', pg.locator('#axis-reset').is_visible() and pg.locator('#axis-reset').is_enabled())
     pg.click('#axis-reset'); pg.wait_for_timeout(150)
     check('rev11.8: reset puts back age and connectedness', pg.input_value('#axis-x-select') == 'age_band' and pg.input_value('#axis-y-select') == 'connectedness')
@@ -194,10 +206,11 @@ with sync_playwright() as pw:
             "We would like to hear a story from your own life about a time when trust—or a lack of trust—made a difference.",
             "Choose one of the following areas that is meaningful to you:",
             "Feeling safe in your community and getting help when you need it.", "Getting health care or making decisions about your health.",
-            "Learning, attending school, or supporting someone else's education.", "Economic opportunity: Earning a living or improving your financial situation.",
+            "Learning, attending school, or supporting someone else's education.", "Earning a living or improving your financial situation.",
             "Your story can be about a positive or negative experience. It does not need to be dramatic."]
     check('rev11.15: prompt text verbatim, four areas as a list', all(w in sp for w in want) and pg.locator('#story-prompt li').count() == 4 and pg.locator('#profile-form').is_hidden())
     pg.click('#story-prompt-toggle'); pg.wait_for_timeout(100)
+    check('rev11.16: fourth area no longer starts with "Economic opportunity"', 'Economic opportunity' not in sp)
     check('rev11.15: prompt closes again', pg.locator('#story-prompt').is_hidden())
     wopts = pg.locator('#bg-entry-grid select[data-bg-new="work"] option').all_text_contents()
     check('rev11.15: Add Profile form offers Other income', wopts[-1] == 'Other' and len(wopts) == 8, wopts)

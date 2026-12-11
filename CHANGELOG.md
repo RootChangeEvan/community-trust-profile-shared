@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-11 · rev11.16 · Beryl
+
+- **Clearer coding values in the Resident Roster.** In each story's "Human review of coding", every domain row now labels its three drop-downs: "Trust (0–100)", "Evidence" and "Confidence". Under each trust score is its band word (for example "high distrust"), which updates if the score is changed. A short key under the rows explains each term, and hovering a value shows the same explanation.
+- **Story prompt:** the fourth area now reads "Earning a living or improving your financial situation." (without "Economic opportunity:").
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained checks. No database change.
+- To roll back: `7e6f4ed`.
+
 ## 2026-12-11 · rev11.15 · Beryl
 
 - **"Story prompt" button.** Directly under "2 · Listen to residents", a "Story prompt" button opens and closes the interviewer's story prompt, in Beryl's words, with the four areas as a bulleted list. It works while the profile form is closed.

@@ -658,11 +658,16 @@
   .validation-state .meta{ font:11.5px 'IBM Plex Mono',monospace; color:#8890ac; }
   @media(max-width:700px){ .review-grid{ grid-template-columns:1fr 70px; } .review-grid .head:nth-child(3),.review-grid .head:nth-child(4){display:none;} .review-grid select.review-status-select,.review-grid select.review-conf-select{grid-column:span 1;} .review-controls,.validation-form{grid-template-columns:1fr;} .validation-form .full{grid-column:auto;} }
   /* rev11.1: the roster column is narrow, so each domain takes two lines (name, then score, evidence, confidence) and nothing scrolls sideways. */
-  .review-grid{ grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr) minmax(0,1fr); }
+  .review-grid{ grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr); align-items:start; }
   .review-grid .head:first-child{ display:none; }
   .review-grid .head{ display:block !important; }
   .review-grid .domain-name{ grid-column:1 / -1; margin-top:8px; }
-  .review-grid select{ min-width:0; }
+  .review-grid select{ min-width:0; padding-left:8px; padding-right:4px; }
+  .rv-cell{ display:flex; flex-direction:column; gap:2px; min-width:0; margin:0; }
+  .rv-lab{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font:10px 'IBM Plex Mono',monospace; text-transform:uppercase; letter-spacing:.04em; color:#9aa3c0; }
+  .rv-band{ font-size:11px; color:var(--parchment-2); font-style:italic; text-transform:none; letter-spacing:0; font-family:inherit; }
+  .rv-key{ margin:10px 0 4px; font-size:11.5px; line-height:1.5; color:#9aa3c0; }
+  .rv-key b{ color:#dcdfec; font-weight:600; }
   /* ---------- Mechanisms + fault lines ---------- */
   .mech-signals{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:16px; margin:4px 0 20px; }
   @media(max-width:760px){ .mech-signals{ grid-template-columns:1fr; } }
@@ -985,7 +990,7 @@
             <li>Feeling safe in your community and getting help when you need it.</li>
             <li>Getting health care or making decisions about your health.</li>
             <li>Learning, attending school, or supporting someone else's education.</li>
-            <li>Economic opportunity: Earning a living or improving your financial situation.</li>
+            <li>Earning a living or improving your financial situation.</li>
           </ul>
           <p>Your story can be about a positive or negative experience. It does not need to be dramatic.</p>
         </div>
@@ -2703,13 +2708,13 @@ Return ONLY this JSON object:
       const isFocus = key === p.focusDomain;
       return `<div class="review-grid-row" style="display:contents;">
         <div class="domain-name"><span class="domain-swatch" style="background:${d.color};margin-top:4px;"></span><span>${escapeHtml(d.label)}${isFocus?' <span class="tag focus">Focus</span>':''}<span class="domain-evidence">${escapeHtml(e.evidence)}</span></span></div>
-        <select data-review-score="${key}" aria-label="${escapeHtml(d.label)} score">${scoreOptions(e.score)}</select>
-        <select class="review-status-select" data-review-status="${key}" aria-label="${escapeHtml(d.label)} evidence status">
+        <label class="rv-cell" title="Trust score: 0 = no trust at all, 100 = complete trust in this domain's institutions"><span class="rv-lab">Trust (0–100)</span><select data-review-score="${key}" aria-label="${escapeHtml(d.label)} trust score, 0 to 100">${scoreOptions(e.score)}</select><span class="rv-band" data-review-band="${key}">${escapeHtml(trustLevelLabel(e.score))}</span></label>
+        <label class="rv-cell" title="Evidence: how clearly the story supports the score. Directional = points clearly one way; mixed = points both ways; insufficient = too little to go on (left out of community averages)"><span class="rv-lab">Evidence</span><select class="review-status-select" data-review-status="${key}" aria-label="${escapeHtml(d.label)} evidence">
           ${EVIDENCE_STATUSES.map(v=>`<option value="${v}"${v===e.evidence_status?' selected':''}>${v}</option>`).join('')}
-        </select>
-        <select class="review-conf-select" data-review-conf="${key}" aria-label="${escapeHtml(d.label)} evidence confidence">
+        </select></label>
+        <label class="rv-cell" title="Confidence: how sure the coding is about this score: low, medium or high"><span class="rv-lab">Confidence</span><select class="review-conf-select" data-review-conf="${key}" aria-label="${escapeHtml(d.label)} confidence">
           ${['low','medium','high'].map(v=>`<option value="${v}"${v===e.confidence?' selected':''}>${v}</option>`).join('')}
-        </select>
+        </select></label>
       </div>`;
     }).join('');
     const ai=p.aiCoding;
@@ -2735,9 +2740,9 @@ Return ONLY this JSON object:
           <h4>Human review of coding</h4>
           <p class="roster-detail-meta" style="margin:0 0 8px;">Accept the coding as a reasonable working read, or revise any value using your field knowledge. A saved revision is used in all community statistics and synthesis.</p>
           <div class="review-grid">
-            <div class="head">Domain</div><div class="head">Score</div><div class="head">Evidence</div><div class="head">Confidence</div>
             ${domainRows}
           </div>
+          <div class="rv-key"><b>Trust score</b> 0–100: how much this resident trusts the institutions in that domain (0–39 high distrust, 40–49 moderate distrust, 50–59 moderate trust, 60–100 high trust). <b>Evidence</b>: how clearly the story supports the score — <i>directional</i> points clearly one way, <i>mixed</i> points both ways, <i>insufficient</i> is too little to go on and is left out of community averages. <b>Confidence</b>: how sure the coding is about the score (low, medium, high).</div>
           ${mechanismReviewHtml(p)}
           <div class="review-controls">
             <div><label>Focus domain</label><select data-review-focus>${DOMAIN_ORDER.map(k=>`<option value="${k}"${k===p.focusDomain?' selected':''}>${escapeHtml(DOMAINS[k].label)}</option>`).join('')}</select></div>
@@ -2790,6 +2795,7 @@ Return ONLY this JSON object:
         });
       });
       wireBackgroundEditors();
+      els.rosterContent.querySelectorAll('[data-review-score]').forEach(sel=>sel.addEventListener('change',()=>{ const b = sel.parentElement.querySelector('[data-review-band]'); if(b) b.textContent = trustLevelLabel(Number(sel.value)); }));
       els.rosterContent.querySelectorAll('[data-review-save]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();saveHumanReview(btn.dataset.reviewSave);}));
       els.rosterContent.querySelectorAll('[data-review-accept]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();acceptHumanReview(btn.dataset.reviewAccept);}));
       els.rosterContent.querySelectorAll('[data-review-restore]').forEach(btn=>btn.addEventListener('click',e=>{e.stopPropagation();restoreAiCoding(btn.dataset.reviewRestore);}));
