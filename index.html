@@ -1534,7 +1534,8 @@
     if(!sub.length) return [`No residents match these background choices. Change or clear the choices in Explore by Background to see insights.`];
     const r = v => Math.round(v);
     const avgTrust = p => { const v = DOMAIN_ORDER.filter(k => domainEvidenceStatusOf(p.domainScores, k) !== 'insufficient').map(k => domainScoreOf(p.domainScores, k)); return v.length ? mean(v) : null; };
-    const few = n => n < 5 ? ', fewer than 5 residents' : '';
+    const few = n => n < 5 ? ' (fewer than 5 residents)' : '';
+    // rev11.25 (Beryl): plain sentences modelled on "Their biggest difference from all residents is in Economic Opportunity, where their average trust is 8 out of 100, compared with the full group's mean of 34." Never "everyone".
     const groupsOf = axis => Object.keys(axis.pos).sort((a, b) => axis.pos[a] - axis.pos[b]).map(v => {
       const list = sub.filter(p => normalizeBackground(p.background)[axis.key] === v);
       const t = list.map(avgTrust).filter(x => x !== null);
@@ -1544,9 +1545,9 @@
     const filtered = activeFilterCount() > 0;
     if(filtered){
       const desc = Object.keys(bgFilter).filter(k => bgFilter[k].size).map(k => `${BG_BY_KEY[k].label}: ${[...bgFilter[k]].map(v => bgLabel(k, v)).join(' or ')}`).join(bgMode === 'or' ? '; or ' : '; ');
-      out.push(`This view highlights ${sub.length} of ${profiles.length} residents (${desc}), set out by ${AXIS_X.short} (left to right) and ${AXIS_Y.short} (bottom to top).`);
+      out.push(`This view highlights the ${sub.length} residents who match your background choices (${desc}), out of ${profiles.length} in the full group. They are arranged by ${AXIS_X.short} from left to right and by ${AXIS_Y.short} from bottom to top.`);
     } else {
-      out.push(`This view sets all ${profiles.length} residents out by ${AXIS_X.short} (left to right) and ${AXIS_Y.short} (bottom to top).`);
+      out.push(`This view shows all ${profiles.length} residents, arranged by ${AXIS_X.short} from left to right and by ${AXIS_Y.short} from bottom to top.`);
     }
     // Trust level along each axis (Y first: the vertical spread is what the eye reads first)
     [AXIS_Y, AXIS_X].forEach(axis => {
@@ -1555,12 +1556,12 @@
       const hi = g.reduce((a, b) => b.mean > a.mean ? b : a), lo = g.reduce((a, b) => b.mean < a.mean ? b : a);
       const gap = hi.mean - lo.mean;
       const name = axis.label.toLowerCase();
-      if(gap < 8){ out.push(`Average trust across the four areas is similar at every level of ${name} (within ${r(gap)} points).`); return; }
+      if(gap < 8){ out.push(`Average trust across the four areas is about the same in every ${name} group: the highest and lowest group averages are within ${r(gap)} points of each other.`); return; }
       const up = g.length >= 3 && g.every((x, i) => i === 0 || x.mean > g[i-1].mean), down = g.length >= 3 && g.every((x, i) => i === 0 || x.mean < g[i-1].mean);
       if(up || down){
-        out.push(`Average trust across the four areas ${up ? 'rises' : 'falls'} ${gap < 15 ? 'gradually' : 'steadily'} with ${name}: from ${r(g[0].mean)} (${g[0].label}${few(g[0].n)}) to ${r(g[g.length-1].mean)} (${g[g.length-1].label}${few(g[g.length-1].n)}).`);
+        out.push(`Average trust across the four areas ${up ? 'rises' : 'falls'} ${gap < 15 ? 'gradually' : 'steadily'} with ${name}, from ${r(g[0].mean)} out of 100 in the ${g[0].label} group${few(g[0].n)} to ${r(g[g.length-1].mean)} out of 100 in the ${g[g.length-1].label} group${few(g[g.length-1].n)}.`);
       } else {
-        out.push(`By ${name}, average trust across the four areas is highest for ${hi.label} (${r(hi.mean)}${few(hi.n)}) and lowest for ${lo.label} (${r(lo.mean)}${few(lo.n)}).`);
+        out.push(`Looking at ${name}, average trust across the four areas is highest in the ${hi.label} group${few(hi.n)}, at ${r(hi.mean)} out of 100, and lowest in the ${lo.label} group${few(lo.n)}, at ${r(lo.mean)} out of 100.`);
       }
     });
     // Which area people chose to talk about, by group
@@ -1570,9 +1571,9 @@
       const parts = gs.filter(x => x.n >= 4).map(x => {
         const c = {}; x.list.forEach(p => { c[p.focusDomain] = (c[p.focusDomain] || 0) + 1; });
         const top = DOMAIN_ORDER.filter(k => c[k]).sort((a, b) => c[b] - c[a])[0];
-        return top && c[top] / x.n >= 0.6 ? `${x.label}: mostly ${DOMAINS[top].label} (${c[top]} of ${x.n})` : null;
+        return top && c[top] / x.n >= 0.6 ? `in the ${x.label} group, ${c[top]} of ${x.n} chose ${DOMAINS[top].label}` : null;
       }).filter(Boolean);
-      if(parts.length) out.push(`The area residents chose to talk about clusters by ${axis.label.toLowerCase()}. ${parts.join('; ')}.`);
+      if(parts.length) out.push(`Residents in the same ${axis.label.toLowerCase()} group often chose the same area to talk about: ${parts.join('; ')}.`);
     });
     if(filtered){
       const all = {}, mine = {};
@@ -1582,14 +1583,14 @@
       });
       const fc = {}; sub.forEach(p => { fc[p.focusDomain] = (fc[p.focusDomain] || 0) + 1; });
       const topF = DOMAIN_ORDER.filter(k => fc[k]).sort((x, y) => fc[y] - fc[x])[0];
-      if(topF && sub.length >= 2 && fc[topF] / sub.length > 0.5) out.push(`Most of them chose to talk about ${DOMAINS[topF].label} (${fc[topF]} of ${sub.length}).`);
+      if(topF && sub.length >= 2 && fc[topF] / sub.length > 0.5) out.push(fc[topF] === sub.length ? `All ${sub.length} of these residents chose to talk about ${DOMAINS[topF].label}.` : `${fc[topF]} of these ${sub.length} residents chose to talk about ${DOMAINS[topF].label}.`);
       const ks = DOMAIN_ORDER.filter(k => all[k] !== null && mine[k] !== null);
       if(ks.length && sub.length < profiles.length){
         const k = ks.reduce((a, b) => Math.abs(mine[b] - all[b]) > Math.abs(mine[a] - all[a]) ? b : a);
         const d = mine[k] - all[k];
-        out.push(Math.abs(d) < 5 ? `Their trust is close to everyone else’s in all four areas.` : `Compared with all residents, their trust differs most in ${DOMAINS[k].label}: ${r(mine[k])} against ${r(all[k])} overall.`);
+        out.push(Math.abs(d) < 5 ? `In all four areas, their average trust is within 5 points of the full group’s mean.` : `Their biggest difference from all residents is in ${DOMAINS[k].label}, where their average trust is ${r(mine[k])} out of 100, compared with the full group’s mean of ${r(all[k])}.`);
       }
-      if(sub.length < 5) out.push(`Fewer than 5 residents match, so treat these patterns with caution.`);
+      if(sub.length < 5) out.push(`Fewer than 5 residents match your choices, so treat these patterns with caution.`);
     }
     return out;
   }
