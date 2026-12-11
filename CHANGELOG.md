@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.19 · Beryl
+
+- **Longer Alder Bend demo stories.** All 40 invented stories are rewritten as 320–480-word first-person answers to the story prompt: each storyteller picks one area and tells what happened, who was involved, what they did about it and what would change their mind, then touches briefly on the other areas and ends with how many people they could count on. The events, background answers, scores, evidence lines and the prepared Community Field Hypothesis are unchanged, since the longer stories tell the same events in more depth.
+- **Database change (Supabase, data project):** the `description` of the 40 Alder Bend rows in `ctp_profiles` was updated with `supabase/2026-12-10_alder_bend_longer_stories.sql`. Checked afterwards: all 40 texts match the repo exactly. **To reverse:** run `supabase/2026-12-10_alder_bend_longer_stories_undo.sql` (puts back the short texts, also saved in `supabase/backup_2026-12-10_alder_bend_text_before.json`). A git revert alone does not undo this.
+- Source: branch `claude/project-thread-r6wzq5` (PR #26). Story texts in `data/alder_bend_long.py`; `test12` gained checks.
+- To roll back the app: `2fc0beb`.
+
 ## 2026-12-10 · rev11.18 · Beryl
 
 - **Confidence explanation reworded.** In the Resident Roster's "Human review of coding", the key and the hover text now say "Confidence: how likely it is that the scoring accurately reflects the story (low, medium, high)." (was "how sure the coding is about the score").
