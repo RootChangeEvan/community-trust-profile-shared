@@ -529,6 +529,7 @@
   .perspective-insights{ margin:0 0 22px; padding:14px 16px; border:1px solid rgba(201,162,92,.35); border-left:3px solid var(--brass-2); border-radius:6px; background:rgba(201,162,92,.06); }
   #perspective-text p{ margin:0 0 8px; font-size:14.5px; line-height:1.55; color:var(--parchment-2); }
   #perspective-text p:last-child{ margin-bottom:0; }
+  .perspective-insights .pi-scope{ text-transform:none; letter-spacing:.02em; color:#9aa3c0; }
   #perspective-text .pi-note{ font-size:12.5px; color:#9aa3c0; }
   .panel .sub{ margin-bottom:14px; color:#adb7c2; line-height:1.5; }
   label{ margin-top:13px; color:#aeb8c4; font-size:11.5px; }
@@ -1125,7 +1126,7 @@
 
       <section class="panel evidence-panel dispersion-panel">
         <div id="perspective-insights" class="perspective-insights" aria-live="polite" hidden>
-          <p class="section-kicker">Perspective insights</p>
+          <p class="section-kicker">Perspective insights <span class="pi-scope">(reflects selection of axes and background factors)</span></p>
           <div id="perspective-text"></div>
         </div>
         <p class="section-kicker">Trust level and difference across residents</p>
