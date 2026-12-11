@@ -237,7 +237,7 @@ with sync_playwright() as pw:
         return {k: int(_st2.mean(v) + 0.5) for k, v in out.items()}  # JS Math.round, not banker's rounding
     pi = pg.inner_text('#perspective-text') if pg.locator('#perspective-text').count() else ''
     order = pg.evaluate("(() => { const k = [...document.querySelectorAll('.dispersion-panel .section-kicker')].map(e => e.textContent.trim()); return k; })()")
-    check('rev11.23: "Perspective insights" label sits directly above "Trust level and difference across residents"', order[:2] == ['Perspective insights', 'Trust level and difference across residents'] and pg.evaluate("document.getElementById('perspective-insights').nextElementSibling.textContent.trim()") == 'Trust level and difference across residents', order)
+    check('rev11.23: "Perspective insights" label sits directly above "Trust level and difference across residents"', order[:2] == ['Perspective insights (reflects selection of axes and background factors)', 'Trust level and difference across residents'] and pg.evaluate("document.getElementById('perspective-insights').nextElementSibling.textContent.trim()") == 'Trust level and difference across residents', order)
     gc = _grp('connectedness', P)
     check('rev11.23: default view describes trust by connectedness (numbers checked independently)', f"from {gc['isolated']} (Isolated) to {gc['deeply_connected']} (Deeply connected)" in pi and 'by age (left to right) and community connectedness (bottom to top)' in pi, pi[:300])
     check('rev11.23: default view names the age clusters', '18–29: mostly Public Safety (7 of 10)' in pi and '65+: mostly Health (7 of 8)' in pi, pi)
