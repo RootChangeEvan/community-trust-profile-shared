@@ -163,6 +163,7 @@ with sync_playwright() as pw:
     check('rev11.16: band word under each score', [det.locator(f'[data-review-band="{k}"]').inner_text() for k in ['public_safety','health','education','economic_opportunity']] == [lvl(p0[k]['score']) for k in ['public_safety','health','education','economic_opportunity']])
     det.locator('[data-review-score="health"]').select_option('70'); pg.wait_for_timeout(100)
     check('rev11.16: band word follows a changed score', det.locator('[data-review-band="health"]').inner_text() == 'high trust')
+    check('rev11.18: Confidence wording', 'how likely it is that the scoring accurately reflects the story' in det.locator('.rv-key').inner_text() and det.locator('label.rv-cell[title^="Confidence: how likely it is that the scoring accurately reflects the story"]').count() == 4)
     check('rev11.16: key explains the terms', all(w in det.locator('.rv-key').inner_text() for w in ['directional', 'mixed', 'insufficient', 'low, medium, high']))
     pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
     check('rev11.8: reset button enabled when axes differ from default', pg.locator('#axis-reset').is_visible() and pg.locator('#axis-reset').is_enabled())
