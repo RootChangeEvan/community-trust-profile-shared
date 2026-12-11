@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-11 · rev11.24 · Beryl
+
+- The "Perspective insights" label now reads "Perspective insights (reflects selection of axes and background factors)", with the note in regular lettering.
+- Source: branch `claude/project-thread-r6wzq5` (PR #31). `test12` updated. No database change.
+- To roll back: `80aae2d`.
+
 ## 2026-12-11 · rev11.23 · Beryl
 
 - **Perspective insights.** A new box labelled "Perspective insights" sits directly above "Trust level and difference across residents". It describes what the current cube view highlights and rewrites itself whenever the axes or the Explore by Background choices change: what the view shows, how average trust changes along each axis, which area each group mostly chose to talk about, and, when background groups are picked, how that group differs from everyone (with a caution when fewer than 5 residents match). It is calculated from the data, with no AI, and ends by saying these are patterns, not explanations of why residents hold their views.
