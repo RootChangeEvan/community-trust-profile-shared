@@ -24,7 +24,7 @@ with sync_playwright() as pw:
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     opts = pg.locator('#db-community option').all_inner_texts()
     for name, ok in [('opens with Wave 1 (25)', pg.locator('.roster-row').count() == 25),
-                     ('picker lists only Wave 1', len(opts) == 1 and 'Wave 1' in opts[0] and 'Wave 2' not in opts[0]),
+                     ('picker lists only Wave 1 (one option, 25 stories)', len(opts) == 1 and '25 stories' in opts[0] and 'Wave 2' not in opts[0]),
                      ('never asks for Wave 2 stories', not any(W2 in u for u in asked)),
                      ('no page errors', not errs)]:
         print(('PASS ' if ok else 'FAIL ') + name, opts if 'picker' in name else ''); ok or fails.append(name)
