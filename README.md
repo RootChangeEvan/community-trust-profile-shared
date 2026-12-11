@@ -88,6 +88,7 @@ python tests/test6.py index.html data/demo25_coded.json /tmp          # loading 
 python tests/test10.py index.html data/demo25_coded.json              # app opens with the Carmel demo loaded and labelled
 python tests/test11.py index.html data/demo25_coded.json              # hidden waves (Carmel Wave 2) stay out of the app
 python tests/test12.py index.html data/demo40_coded.json              # rev11: eight questions, connectedness axis, Alder Bend demo
+python tests/test13.py index.html data/demo40_coded.json              # rev11.20: spreadsheet (CSV) import
 python tests/screenshots.py                                          # screenshots of every panel at three sizes
 ```
 

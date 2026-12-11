@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.20 · Beryl
+
+- **Spreadsheet (CSV) import.** New "Import spreadsheet (CSV)" button in the Resident Roster header. It offers a template download (columns: Name, Story and the eight background questions), then a check screen listing rows that will be skipped (no story, or over 500 words) and answers it doesn't recognise (recorded as Not stated, or Other where the question has an Other option). After the community name is confirmed, the AI codes each story one at a time, with a Stop button; stories that fail are listed. Background answers come only from the sheet, never from the AI. If the demo is showing it is cleared first; otherwise new residents are added to the roster. "Import saved data" (.json) is unchanged.
+- Source: branch `claude/project-thread-r6wzq5` (PR #27). New `tests/test13.py`. No database change.
+- To roll back: `fbfa752`.
+
 ## 2026-12-10 · rev11.19 · Beryl
 
 - **Longer Alder Bend demo stories.** All 40 invented stories are rewritten as 320–480-word first-person answers to the story prompt: each storyteller picks one area and tells what happened, who was involved, what they did about it and what would change their mind, then touches briefly on the other areas and ends with how many people they could count on. The events, background answers, scores, evidence lines and the prepared Community Field Hypothesis are unchanged, since the longer stories tell the same events in more depth.
