@@ -13,6 +13,12 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.21 · Beryl
+
+- **Story prompt revised** to Beryl's wording: the opening paragraph ("Trust plays an important role…") is removed; the third area now reads "Education." and the fourth "Earning a living or improving your financial well-being."
+- Source: branch `claude/project-thread-r6wzq5` (PR #28). `test12` updated. No database change.
+- To roll back: `384397a`.
+
 ## 2026-12-10 · rev11.20 · Beryl
 
 - **Spreadsheet (CSV) import.** New "Import spreadsheet (CSV)" button in the Resident Roster header. It offers a template download (columns: Name, Story and the eight background questions), then a check screen listing rows that will be skipped (no story, or over 500 words) and answers it doesn't recognise (recorded as Not stated, or Other where the question has an Other option). After the community name is confirmed, the AI codes each story one at a time, with a Stop button; stories that fail are listed. Background answers come only from the sheet, never from the AI. If the demo is showing it is cleared first; otherwise new residents are added to the roster. "Import saved data" (.json) is unchanged.

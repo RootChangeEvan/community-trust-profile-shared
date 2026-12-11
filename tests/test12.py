@@ -203,15 +203,15 @@ with sync_playwright() as pw:
     check('rev11.15: prompt hidden until clicked', pg.locator('#story-prompt').is_hidden())
     pg.click('#story-prompt-toggle'); pg.wait_for_timeout(100)
     sp = pg.inner_text('#story-prompt')
-    want = ["Trust plays an important role in our everyday lives. It affects where we turn for help, whose advice we follow, what services we use, and what opportunities we pursue.",
-            "We would like to hear a story from your own life about a time when trust—or a lack of trust—made a difference.",
+    want = ["We would like to hear a story from your own life about a time when trust—or a lack of trust—made a difference.",
             "Choose one of the following areas that is meaningful to you:",
             "Feeling safe in your community and getting help when you need it.", "Getting health care or making decisions about your health.",
-            "Learning, attending school, or supporting someone else's education.", "Earning a living or improving your financial situation.",
+            "Education.", "Earning a living or improving your financial well-being.",
             "Your story can be about a positive or negative experience. It does not need to be dramatic."]
     check('rev11.15: prompt text verbatim, four areas as a list', all(w in sp for w in want) and pg.locator('#story-prompt li').count() == 4 and pg.locator('#profile-form').is_hidden())
     pg.click('#story-prompt-toggle'); pg.wait_for_timeout(100)
     check('rev11.16: fourth area no longer starts with "Economic opportunity"', 'Economic opportunity' not in sp)
+    check('rev11.21: opening "Trust plays an important role" paragraph removed', 'Trust plays an important role' not in sp and sp.strip().startswith('We would like'))
     check('rev11.15: prompt closes again', pg.locator('#story-prompt').is_hidden())
     wopts = pg.locator('#bg-entry-grid select[data-bg-new="work"] option').all_text_contents()
     check('rev11.15: Add Profile form offers Other income', wopts[-1] == 'Other' and len(wopts) == 8, wopts)
