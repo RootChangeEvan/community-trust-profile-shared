@@ -525,6 +525,11 @@
     color:var(--brass-2);
   }
   .workflow-step h2{ font-size:21px; margin-bottom:6px; }
+  /* rev11.23: Perspective insights, computed from the data each time the cube view changes */
+  .perspective-insights{ margin:0 0 22px; padding:14px 16px; border:1px solid rgba(201,162,92,.35); border-left:3px solid var(--brass-2); border-radius:6px; background:rgba(201,162,92,.06); }
+  #perspective-text p{ margin:0 0 8px; font-size:14.5px; line-height:1.55; color:var(--parchment-2); }
+  #perspective-text p:last-child{ margin-bottom:0; }
+  #perspective-text .pi-note{ font-size:12.5px; color:#9aa3c0; }
   .panel .sub{ margin-bottom:14px; color:#adb7c2; line-height:1.5; }
   label{ margin-top:13px; color:#aeb8c4; font-size:11.5px; }
   input[type=text],textarea,select{
@@ -1119,6 +1124,10 @@
       </section>
 
       <section class="panel evidence-panel dispersion-panel">
+        <div id="perspective-insights" class="perspective-insights" aria-live="polite" hidden>
+          <p class="section-kicker">Perspective insights</p>
+          <div id="perspective-text"></div>
+        </div>
         <p class="section-kicker">Trust level and difference across residents</p>
         <h2>Trust by Domain</h2>
         <p class="sub" id="dispersion-sub">Each line shows the evidenced community mean together with the observed spread across residents, so trust level and disagreement can be read at the same time.</p>
@@ -1513,6 +1522,83 @@
       m.title = `Community center — ${d.label}. Click for what it means.`;
       els.markerLayer.appendChild(m);
     }
+    renderPerspectiveInsights();
+  }
+  // rev11.23 (Beryl): "Perspective insights" — a short description of what the current cube view
+  // highlights, recomputed whenever the axes or the background filters change. Computed from the
+  // data, no AI. It describes patterns in who said what; it never says background causes a view.
+  function perspectiveInsightsText(){
+    const sub = currentSubset();
+    if(profiles.length < 2) return null;
+    if(!sub.length) return [`No residents match these background choices. Change or clear the choices in Explore by Background to see insights.`];
+    const r = v => Math.round(v);
+    const avgTrust = p => { const v = DOMAIN_ORDER.filter(k => domainEvidenceStatusOf(p.domainScores, k) !== 'insufficient').map(k => domainScoreOf(p.domainScores, k)); return v.length ? mean(v) : null; };
+    const few = n => n < 5 ? ', fewer than 5 residents' : '';
+    const groupsOf = axis => Object.keys(axis.pos).sort((a, b) => axis.pos[a] - axis.pos[b]).map(v => {
+      const list = sub.filter(p => normalizeBackground(p.background)[axis.key] === v);
+      const t = list.map(avgTrust).filter(x => x !== null);
+      return { v, label: bgLabel(axis.key, v), list, n: list.length, mean: t.length ? mean(t) : null };
+    }).filter(g => g.n > 0 && g.mean !== null);
+    const out = [];
+    const filtered = activeFilterCount() > 0;
+    if(filtered){
+      const desc = Object.keys(bgFilter).filter(k => bgFilter[k].size).map(k => `${BG_BY_KEY[k].label}: ${[...bgFilter[k]].map(v => bgLabel(k, v)).join(' or ')}`).join(bgMode === 'or' ? '; or ' : '; ');
+      out.push(`This view highlights ${sub.length} of ${profiles.length} residents (${desc}), set out by ${AXIS_X.short} (left to right) and ${AXIS_Y.short} (bottom to top).`);
+    } else {
+      out.push(`This view sets all ${profiles.length} residents out by ${AXIS_X.short} (left to right) and ${AXIS_Y.short} (bottom to top).`);
+    }
+    // Trust level along each axis (Y first: the vertical spread is what the eye reads first)
+    [AXIS_Y, AXIS_X].forEach(axis => {
+      const g = groupsOf(axis);
+      if(g.length < 2) return;
+      const hi = g.reduce((a, b) => b.mean > a.mean ? b : a), lo = g.reduce((a, b) => b.mean < a.mean ? b : a);
+      const gap = hi.mean - lo.mean;
+      const name = axis.label.toLowerCase();
+      if(gap < 8){ out.push(`Average trust across the four areas is similar at every level of ${name} (within ${r(gap)} points).`); return; }
+      const up = g.length >= 3 && g.every((x, i) => i === 0 || x.mean > g[i-1].mean), down = g.length >= 3 && g.every((x, i) => i === 0 || x.mean < g[i-1].mean);
+      if(up || down){
+        out.push(`Average trust across the four areas ${up ? 'rises' : 'falls'} ${gap < 15 ? 'gradually' : 'steadily'} with ${name}: from ${r(g[0].mean)} (${g[0].label}${few(g[0].n)}) to ${r(g[g.length-1].mean)} (${g[g.length-1].label}${few(g[g.length-1].n)}).`);
+      } else {
+        out.push(`By ${name}, average trust across the four areas is highest for ${hi.label} (${r(hi.mean)}${few(hi.n)}) and lowest for ${lo.label} (${r(lo.mean)}${few(lo.n)}).`);
+      }
+    });
+    // Which area people chose to talk about, by group
+    [AXIS_X, AXIS_Y].forEach(axis => {
+      const gs = groupsOf(axis);
+      if(gs.length < 2) return; // a single group on this axis: nothing to compare
+      const parts = gs.filter(x => x.n >= 4).map(x => {
+        const c = {}; x.list.forEach(p => { c[p.focusDomain] = (c[p.focusDomain] || 0) + 1; });
+        const top = DOMAIN_ORDER.filter(k => c[k]).sort((a, b) => c[b] - c[a])[0];
+        return top && c[top] / x.n >= 0.6 ? `${x.label}: mostly ${DOMAINS[top].label} (${c[top]} of ${x.n})` : null;
+      }).filter(Boolean);
+      if(parts.length) out.push(`The area residents chose to talk about clusters by ${axis.label.toLowerCase()}. ${parts.join('; ')}.`);
+    });
+    if(filtered){
+      const all = {}, mine = {};
+      DOMAIN_ORDER.forEach(k => {
+        const m = list => { const v = list.filter(p => domainEvidenceStatusOf(p.domainScores, k) !== 'insufficient').map(p => domainScoreOf(p.domainScores, k)); return v.length ? mean(v) : null; };
+        all[k] = m(profiles); mine[k] = m(sub);
+      });
+      const fc = {}; sub.forEach(p => { fc[p.focusDomain] = (fc[p.focusDomain] || 0) + 1; });
+      const topF = DOMAIN_ORDER.filter(k => fc[k]).sort((x, y) => fc[y] - fc[x])[0];
+      if(topF && sub.length >= 2 && fc[topF] / sub.length > 0.5) out.push(`Most of them chose to talk about ${DOMAINS[topF].label} (${fc[topF]} of ${sub.length}).`);
+      const ks = DOMAIN_ORDER.filter(k => all[k] !== null && mine[k] !== null);
+      if(ks.length && sub.length < profiles.length){
+        const k = ks.reduce((a, b) => Math.abs(mine[b] - all[b]) > Math.abs(mine[a] - all[a]) ? b : a);
+        const d = mine[k] - all[k];
+        out.push(Math.abs(d) < 5 ? `Their trust is close to everyone else’s in all four areas.` : `Compared with all residents, their trust differs most in ${DOMAINS[k].label}: ${r(mine[k])} against ${r(all[k])} overall.`);
+      }
+      if(sub.length < 5) out.push(`Fewer than 5 residents match, so treat these patterns with caution.`);
+    }
+    return out;
+  }
+  function renderPerspectiveInsights(){
+    const box = document.getElementById('perspective-insights'), el = document.getElementById('perspective-text');
+    if(!box || !el) return;
+    const lines = perspectiveInsightsText();
+    if(!lines){ box.hidden = true; el.innerHTML = ''; return; }
+    el.innerHTML = lines.map(t => `<p>${escapeHtml(t)}</p>`).join('') + `<p class="pi-note">These notes describe patterns in the stories and background answers. They do not explain why residents hold their views.</p>`;
+    box.hidden = false;
   }
 
 
