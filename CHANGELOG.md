@@ -13,6 +13,13 @@ Changes to preview pages get a short entry too, but mark them "preview only — 
 
 ---
 
+## 2026-12-10 · rev11.17 · Beryl
+
+- **"Wave 1 (demo)" no longer shown.** The roster count now reads "40 profiles", story cards and the community-center card no longer show the wave name, and the community picker reads "Alder Bend · 40 stories". (A wave name still appears in the picker only if a community has more than one wave to choose from.) The wave data itself is unchanged.
+- **Focus-domain deficit dropped.** The paragraph "Focus-domain deficit (inferred from evidenced profiles, not measured): …/100 … field audit collects." is removed from the Community Field Hypothesis, because the figure suggested false precision. The AI coding instructions no longer use the word "deficit" when choosing a story's focus domain ("where low trust matters most for this individual").
+- Source: branch `claude/project-thread-r6wzq5`. `test12` gained checks; `test11` picker check updated. No database change.
+- To roll back: `6005128`.
+
 ## 2026-12-11 · rev11.16 · Beryl
 
 - **Clearer coding values in the Resident Roster.** In each story's "Human review of coding", every domain row now labels its three drop-downs: "Trust (0–100)", "Evidence" and "Confidence". Under each trust score is its band word (for example "high distrust"), which updates if the score is changed. A short key under the rows explains each term, and hovering a value shows the same explanation.

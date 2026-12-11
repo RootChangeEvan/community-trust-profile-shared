@@ -214,10 +214,20 @@ with sync_playwright() as pw:
     check('rev11.15: prompt closes again', pg.locator('#story-prompt').is_hidden())
     wopts = pg.locator('#bg-entry-grid select[data-bg-new="work"] option').all_text_contents()
     check('rev11.15: Add Profile form offers Other income', wopts[-1] == 'Other' and len(wopts) == 8, wopts)
+    # rev11.17: the words "Wave 1 (demo)" are not displayed anywhere
+    rc = pg.locator('#roster-count').inner_text()
+    check('rev11.17: roster count has no wave label', 'Wave' not in rc and rc.strip().startswith(str(n)), rc)
+    pg.locator('.roster-row').first.click(); pg.wait_for_timeout(200)
+    check('rev11.17: page text has no "Wave 1 (demo)"', 'Wave 1 (demo)' not in pg.inner_text('body'))
+    pg.locator('.marker:not(.centroid)').first.focus(); pg.keyboard.press('Enter'); pg.wait_for_timeout(200)
+    smeta = pg.locator('#story-dialog .meta').inner_text() if pg.locator('#story-dialog .meta').count() else ''
+    check('rev11.17: story meta has no wave label', 'Wave' not in smeta, smeta)
+    pg.keyboard.press('Escape'); pg.wait_for_timeout(100)
     # rev11.13: the demo opens with its Community Field Hypothesis already filled in, with no AI call
     pg.reload(); pg.wait_for_timeout(900)
     summ = pg.locator('.community-summary-text').inner_text() if pg.locator('.community-summary-text').count() else ''
     check('rev11.13: hypothesis filled in on open', 'Alder Bend' in summ and pg.locator('#rec-demo-note').count() == 1, summ[:80])
+    check('rev11.17: no focus-domain deficit paragraph', 'deficit' not in pg.inner_text('body').lower() and pg.locator('.deficit-line').count() == 0)
     check('rev11.13: focus is Economic Opportunity', any('Economic Opportunity' in x for x in pg.locator('.coord-pill').all_inner_texts()))
     check('rev11.13: means quoted in the text match the panel', all(f'{lab} {m}' in summ for lab, m in [('Public Safety', 49), ('Health', 49), ('Education', 47), ('Economic Opportunity', 36)]))
     check('rev11.13: no AI call on open', not any('anthropic-proxy' in u for u in asked))
@@ -245,6 +255,7 @@ with sync_playwright() as pw:
     # picker: Carmel hidden entirely, Alder Bend listed
     pg.click('#demo-btn'); pg.wait_for_timeout(300)
     opts = pg.locator('#db-community option').all_inner_texts()
+    check('rev11.17: picker option has no "Wave 1 (demo)"', not any('Wave 1 (demo)' in o for o in opts), opts)
     check('picker: Carmel hidden, Alder Bend listed', len(opts) == 2 and 'Alder Bend' in opts[0] and not any('Carmel' in o for o in opts), opts)
     check('never asks for Carmel stories', not any(CW1 in u or CW2 in u for u in asked))
     # older answers carry over

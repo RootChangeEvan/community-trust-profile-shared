@@ -437,10 +437,6 @@
   .fn-card .fn-app{ font-size:15px; color:#b9c0d6; line-height:1.55; }
   .gap-list, .question-list{ margin:0; padding-left:18px; }
   .gap-list li, .question-list li{ font-size:15.5px; line-height:1.58; color:#dcdfec; margin-bottom:6px; }
-  .deficit-line{
-    font-family:'IBM Plex Mono', monospace; font-size:13px; color:#9aa3c0;
-    margin:12px 0 0; padding-top:10px; border-top:1px dashed rgba(245,245,245,0.15); line-height:1.6;
-  }
   .full-analysis{ margin-top:18px; border-top:1px solid var(--line); padding-top:14px; }
   .full-analysis summary{
     cursor:pointer; font-family:'IBM Plex Mono', monospace; font-size:12.5px; letter-spacing:.1em;
@@ -1810,7 +1806,7 @@ Return ONLY this JSON object:
     const d = DOMAINS[centroid.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
     storyDialog.innerHTML = `<div class="story-inner">
       <div class="story-head"><span class="sw" style="background:var(--brass)"></span>
-        <div class="story-title"><h3 id="story-title">Community center</h3><div class="meta">${escapeHtml(els.communityName.value.trim() || 'This community')}${currentWave ? ' · ' + escapeHtml(currentWave.label) : ''}</div></div>
+        <div class="story-title"><h3 id="story-title">Community center</h3><div class="meta">${escapeHtml(els.communityName.value.trim() || 'This community')}</div></div>
         <div class="story-nav"><button data-story-close aria-label="Close">×</button></div></div>
       <div class="story-body story-center">
         <p>The gold marker is not a resident. It sits at the average ${escapeHtml(AXIS_X.short)} (X, from the ${cubeCenter().nx} stories where it is stated) and average ${escapeHtml(AXIS_Y.short)} (Y, from the ${cubeCenter().ny} where it is stated) of the ${profiles.length} stories, placed in the compartment the synthesis chose as the focus domain: <b>${escapeHtml(d.label)}</b>.</p>
@@ -1830,7 +1826,7 @@ Return ONLY this JSON object:
     const order = storyOrder(), idx = order.indexOf(id);
     const d = DOMAINS[p.focusDomain] || DOMAINS[DOMAIN_ORDER[0]];
     const hr = p.humanReview && p.humanReview.status ? p.humanReview.status : 'unreviewed';
-    const meta = [p.panelCode, currentWave ? currentWave.label : null, `${idx + 1} of ${order.length}`, `coding ${hr}`].filter(Boolean).map(escapeHtml).join(' · ');
+    const meta = [p.panelCode, `${idx + 1} of ${order.length}`, `coding ${hr}`].filter(Boolean).map(escapeHtml).join(' · ');
     const stacked = storyStacked.filter(x => x !== id).map(x => profiles.find(q => q.id === x)).filter(Boolean);
     const stackedHtml = stacked.length ? `<p class="story-stacked">Also at this spot: ${stacked.map(q => `<button data-story-jump="${escapeHtml(q.id)}">${escapeHtml(String(q.name || 'Unnamed').split(',')[0])}</button>`).join(' ')}</p>` : '';
     const doms = DOMAIN_ORDER.map(k => {
@@ -2555,7 +2551,7 @@ Code this resident using the anchored rubric in the system instructions. For EAC
 Return ONLY this JSON object:
 {
   "domain_scores": { ${domainScoresSchemaHint()} },
-  "focus_domain": "the adequately evidenced domain where this individual's trust deficit is most consequential; do not choose an insufficient-evidence domain",
+  "focus_domain": "the adequately evidenced domain where low trust matters most for this individual; do not choose an insufficient-evidence domain",
   "focus_rationale": "1 sentence explaining why, referencing evidence rather than false precision",
   "info_level": multiple of 5 from 0-100,
   "spatial": multiple of 5 from 0-100,
@@ -2759,7 +2755,7 @@ Return ONLY this JSON object:
   }
 
   function renderRoster(){
-    els.rosterCount.textContent = (currentWave ? currentWave.label + ' \u00b7 ' : '') + profiles.length + (profiles.length===1 ? ' profile' : ' profiles');
+    els.rosterCount.textContent = profiles.length + (profiles.length===1 ? ' profile' : ' profiles');
     if(profiles.length === 0){
       els.rosterContent.innerHTML = `<div class="roster-empty">No profiles yet — name the community and add your first resident above.</div>`;
     }else{
@@ -3095,7 +3091,7 @@ Return ONLY this JSON object:
     if(profiles.length && JSON.stringify(profiles) !== autoDemoSnapshot && !confirm(`Loading ${community.name}, ${wave.label} will replace the ${profiles.length} profile${profiles.length === 1 ? '' : 's'} currently in the roster. Continue?`)) return;
     hideError();
     dbLoadBtn.disabled = true;
-    setDbStatus(`Loading ${community.name}, ${wave.label} (${n} stories)…`);
+    setDbStatus(`Loading ${community.name} (${n} stories)…`);
     try{
       const rows = await dbGet(`ctp_profiles?wave_id=eq.${encodeURIComponent(wave.id)}&select=*&order=sort_order.asc`);
       if(!rows.length) throw new Error(`${wave.label} has no stories yet.`);
@@ -3129,7 +3125,9 @@ Return ONLY this JSON object:
       dbOptions.sort((a,b) => a.community.name.localeCompare(b.community.name) || b.wave.wave_number - a.wave.wave_number);
       dbSelect.innerHTML = dbOptions.map((o,i) => {
         const n = waveCount(o.wave);
-        return `<option value="${i}">${escapeHtml(o.community.name)} · ${escapeHtml(o.wave.label)}${escapeHtml(waveDates(o.wave))} · ${n} stor${n === 1 ? 'y' : 'ies'}</option>`;
+        // rev11.17: wave label shown only when a community has more than one wave to choose from
+        const multi = dbOptions.filter(x => x.community.id === o.community.id).length > 1;
+        return `<option value="${i}">${escapeHtml(o.community.name)}${multi ? ' · ' + escapeHtml(o.wave.label) : ''}${escapeHtml(waveDates(o.wave))} · ${n} stor${n === 1 ? 'y' : 'ies'}</option>`;
       }).join('');
       dbLoadBtn.disabled = false;
       setDbStatus(describeOption(dbOptions[0]));
@@ -3647,8 +3645,6 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
     const d = DOMAINS[rec.focus_domain];
     const assetKey = chooseAssetDomain(stats);
     const asset = DOMAINS[assetKey];
-    const focusScore = stats.domains[rec.focus_domain].mean;
-    const deficit = focusScore === null ? null : 100 - focusScore;
 
     const fnHtml = (rec.monitor_functions||[]).map(f => `
       <div class="fn-card">
@@ -3686,7 +3682,6 @@ Using the GIVEN statistics above (not your own recalculation), identify the comm
       <div class="rec-section">
         <h3>3 · What the team should investigate</h3>
         ${questionsHtml}
-        <p class="deficit-line">${deficit === null ? 'No focus-domain deficit is calculated because the roster lacks usable evidence for that domain.' : 'Focus-domain deficit (inferred from evidenced profiles, not measured): ' + deficit + '/100 — a community-level hypothesis for audit, not a cost figure.'} Real cost-of-distrust requires the administrative and behavioral data a field audit collects.</p>
       </div>
       <div class="rec-section">
         <h3>4 · What might work</h3>
